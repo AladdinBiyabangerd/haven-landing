@@ -552,6 +552,7 @@ export const en: Messages = {
     pickTypeSubtitle: 'Pricing and the demo match the venue type you pick.',
     pickTypeButton: 'pick a venue type',
     typedTitle: 'Next step for this venue type.',
+    trialSubtitle: 'Try Heselo free for two days. No card required.',
     typedSubtitle: 'See the plan first — the demo starts with the same venue type.',
     nextForm: 'Write via the form for a demo',
     nextWhatsapp: 'In a hurry? Message on WhatsApp',

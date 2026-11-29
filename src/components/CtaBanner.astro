@@ -19,6 +19,7 @@ interface Props {
   /** Self-serve 2-day demo (app sign-up), shown beside the demo request. */
   trialHref?: string
   trialLabel?: string
+  trialFirst?: boolean
 }
 
 const {
@@ -36,6 +37,7 @@ const {
   secondaryAttrs = {},
   trialHref,
   trialLabel,
+  trialFirst = false,
 } = Astro.props
 ---
 
@@ -45,8 +47,15 @@ const {
     <p {...bodyAttrs}>{body}</p>
   </div>
   <div class="banner__actions">
+    {
+      trialFirst && trialHref && trialLabel && (
+        <a class="btn banner__trial" href={trialHref} data-track-placement="trial">
+          {trialLabel}
+        </a>
+      )
+    }
     <a
-      class="btn btn-primary"
+      class={trialFirst ? 'link-inline banner__contact' : 'btn btn-primary'}
       href={href}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
@@ -57,7 +66,7 @@ const {
     {
       secondaryHref && secondaryLabel ? (
         <a
-          class="btn btn-ghost"
+          class={trialFirst ? 'link-inline banner__contact' : 'btn btn-ghost'}
           href={secondaryHref}
           target={secondaryExternal ? '_blank' : undefined}
           rel={secondaryExternal ? 'noopener noreferrer' : undefined}
@@ -68,7 +77,7 @@ const {
       ) : null
     }
     {
-      trialHref && trialLabel ? (
+      !trialFirst && trialHref && trialLabel ? (
         <a class="btn btn-ghost" href={trialHref} data-track-placement="trial">
           {trialLabel}
         </a>
@@ -107,6 +116,23 @@ const {
     width: 100%;
     flex-shrink: 0;
   }
+  .banner__trial {
+    color: var(--on-accent);
+    background: var(--accent);
+    text-align: center;
+    line-height: var(--lh-snug);
+  }
+  .banner__trial:hover,
+  .banner__trial:focus-visible {
+    background: var(--accent-deep);
+  }
+  .banner__contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    font-size: var(--text-sm);
+  }
   @media (min-width: 560px) {
     .banner__actions {
       flex-direction: row;
@@ -115,6 +141,10 @@ const {
     }
   }
   @media (min-width: 800px) {
+    .banner:has(.banner__trial) .banner__actions {
+      flex-shrink: 1;
+      justify-content: flex-end;
+    }
     .banner {
       flex-direction: row;
       align-items: center;

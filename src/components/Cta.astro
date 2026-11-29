@@ -12,28 +12,32 @@ interface Props {
   venueType?: string
   /** demo: WhatsApp + contact. next: type first, then price / demo. */
   intent?: 'demo' | 'next'
+  trialFirst?: boolean
 }
 
-const { locale, messages, venueType = '', intent = 'demo' } = Astro.props
+const { locale, messages, venueType = '', intent = 'demo', trialFirst = false } = Astro.props
 const c = messages.cta
 const j = messages.journey
+const contactLabel = trialFirst ? messages.hero.ctaForm : c.button
 const known = venueType
 const contactHref = contactPath(locale, known || undefined)
 const pricingHref = pricingPath(locale, known || undefined)
 const solutionsHref = localePath(locale, '/solutions')
 const waHref = whatsappHrefFor(messages, known || undefined)
-/** Match Hero / HomePricingTeaser: EN form-first, AZ/RU WhatsApp-first. */
-const formFirst = locale === 'en'
+/** The walkthrough leads the assisted options when the self-serve demo is primary. */
+const formFirst = trialFirst || locale === 'en'
 
 const title = known ? c.typedTitle : c.title
+const typedSubtitle = trialFirst ? c.trialSubtitle : c.typedSubtitle
+const defaultSubtitle = trialFirst ? c.trialSubtitle : c.subtitle
 const subtitle =
   intent === 'next'
     ? known
       ? j.priceForType.prompt
       : c.pickTypeSubtitle
     : known
-      ? c.typedSubtitle
-      : c.subtitle
+      ? typedSubtitle
+      : defaultSubtitle
 
 const primaryHref =
   intent === 'next'
@@ -49,12 +53,12 @@ const primaryLabel =
       ? j.priceForType.label
       : c.pickTypeButton
     : formFirst
-      ? c.button
+      ? contactLabel
       : c.whatsapp
 const secondaryHref =
   intent === 'next' ? (known ? contactHref : waHref) : formFirst ? waHref : contactHref
 const secondaryLabel =
-  intent === 'next' ? (known ? c.nextForm : c.nextWhatsapp) : formFirst ? c.whatsapp : c.button
+  intent === 'next' ? (known ? c.nextForm : c.nextWhatsapp) : formFirst ? c.whatsapp : contactLabel
 const primaryExternal = intent === 'demo' && !formFirst
 const secondaryExternal =
   intent === 'next' ? !known : formFirst
@@ -103,7 +107,8 @@ const secondaryExternal =
           primaryAttrs={{ 'data-cta-primary': '' }}
           secondaryAttrs={{ 'data-cta-secondary': '' }}
           trialHref={trialSignupUrl('cta')}
-          trialLabel={messages.trial.cta}
+          trialLabel={trialFirst ? messages.hero.ctaTrial : messages.trial.cta}
+          trialFirst={trialFirst}
         />
       )
     }
@@ -118,12 +123,12 @@ const secondaryExternal =
     copy: {
       title: c.title,
       subtitle: c.subtitle,
-      button: c.button,
+      button: contactLabel,
       whatsapp: c.whatsapp,
       pickTypeSubtitle: c.pickTypeSubtitle,
       pickTypeButton: c.pickTypeButton,
       typedTitle: c.typedTitle,
-      typedSubtitle: c.typedSubtitle,
+      typedSubtitle,
       pricePrompt: j.priceForType.prompt,
       priceLabel: j.priceForType.label,
       nextForm: c.nextForm,

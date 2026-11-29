@@ -19,7 +19,7 @@ const isSolutions =
 const isGuides = currentSlug === '/guides' || currentSlug.startsWith('/guides/')
 
 /**
- * Home lives on the brand mark and Contact lives on the demo button, so
+ * Home lives on the brand mark and Contact lives with the demo actions, so
  * neither gets a second entry here.
  */
 const localeItems = LOCALES.map((loc) => ({
@@ -86,8 +86,8 @@ const links = [
           ))
         }
       </div>
-      <a class="btn btn-ghost header__trial" href={trialSignupUrl('header')} data-track-placement="trial">{messages.trial.ctaShort}</a>
-      <a class="btn btn-primary header__cta" href={localePath(locale, '/contact')} data-journey-link="contact" data-track-placement="header">{m.demo}</a>
+      <a class="btn header__cta demo-start" href={trialSignupUrl('header')} data-track-placement="trial">{messages.trial.ctaShort}</a>
+      <a class="link-inline header__contact" href={localePath(locale, '/contact')} data-journey-link="contact" data-track-placement="header">{messages.hero.ctaForm}</a>
       <button
         class="menu-btn"
         type="button"
@@ -111,8 +111,8 @@ const links = [
         {m.home}
       </a>
       {links.map((link) => <a href={link.href} class="mobile__link">{link.label}</a>)}
-      <a class="btn btn-primary btn-block" href={localePath(locale, '/contact')} data-journey-link="contact" data-track-placement="header">{m.demo}</a>
-      <a class="btn btn-ghost btn-block" href={trialSignupUrl('header-menu')} data-track-placement="trial">{messages.trial.cta}</a>
+      <a class="btn btn-block demo-start" href={trialSignupUrl('header-menu')} data-track-placement="trial">{messages.hero.ctaTrial}</a>
+      <a class="link-inline mobile__contact" href={localePath(locale, '/contact')} data-journey-link="contact" data-track-placement="header">{messages.hero.ctaForm}</a>
       <div class="locales locales--menu" role="navigation" aria-label={m.languageNav}>
         {
           localeItems.map((item) => (
@@ -222,17 +222,30 @@ const links = [
     background: var(--accent-soft);
     color: var(--accent);
   }
-  .header__trial {
-    display: none;
-    min-height: 2.4rem;
-    padding: 0.45rem 0.95rem;
-    font-size: var(--text-sm);
+  .demo-start {
+    color: var(--on-accent);
+    background: var(--accent);
   }
-  /* Wide screens only: the nav needs the room below this width. */
+  .demo-start:hover,
+  .demo-start:focus-visible {
+    background: var(--accent-deep);
+  }
+  .header__contact {
+    display: none;
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
   @media (min-width: 1180px) {
-    .header__trial {
+    .header__contact {
       display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
     }
+  }
+  .mobile__contact {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
   }
   .header__cta {
     display: none;

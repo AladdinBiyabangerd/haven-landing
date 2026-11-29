@@ -385,6 +385,7 @@ export type Messages = {
     pickTypeSubtitle: string
     pickTypeButton: string
     typedTitle: string
+    trialSubtitle: string
     typedSubtitle: string
     nextForm: string
     nextWhatsapp: string

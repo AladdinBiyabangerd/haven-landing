@@ -552,6 +552,7 @@ export const az: Messages = {
     pickTypeSubtitle: 'Qiymət və demo seçdiyiniz məkan tipinə uyğun göstərilir.',
     pickTypeButton: 'məkan tipini seçin',
     typedTitle: 'Bu tip üçün növbəti addım.',
+    trialSubtitle: 'Heselonu 2 gün pulsuz sınayın. Kart tələb olunmur.',
     typedSubtitle: 'Əvvəl tarifi görün — demo eyni məkan tipi ilə başlayır.',
     nextForm: 'Demo üçün forma ilə yazın',
     nextWhatsapp: 'Tələsirsinizsə, WhatsApp ilə yazın',
