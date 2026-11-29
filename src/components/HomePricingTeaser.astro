@@ -31,7 +31,7 @@ const demoExternal = !formFirst
         {h.ctaPricing}
       </a>
       <a
-        class="pricing-teaser__secondary"
+        class="link-inline pricing-teaser__secondary"
         href={demoHref}
         target={demoExternal ? '_blank' : undefined}
         rel={demoExternal ? 'noopener noreferrer' : undefined}
@@ -39,8 +39,8 @@ const demoExternal = !formFirst
       >
         {h.ctaDemo}
       </a>
-      <a class="btn btn-ghost" href={trialSignupUrl('home-pricing')} data-track-placement="trial">
-        {messages.trial.cta}
+      <a class="link-inline pricing-teaser__secondary" href={trialSignupUrl('home-pricing')} data-track-placement="trial">
+        {messages.hero.ctaTrial}
       </a>
     </div>
   </div>
@@ -61,20 +61,23 @@ const demoExternal = !formFirst
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 0.55rem;
+    column-gap: var(--gap);
+  }
+  .pricing-teaser .btn-primary {
+    background: var(--accent);
+  }
+  .pricing-teaser .btn-primary:hover,
+  .pricing-teaser .btn-primary:focus-visible {
+    background: var(--accent-deep);
+    filter: none;
   }
   .pricing-teaser__secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 2.75rem;
-    padding: 0.35rem 0.5rem;
-    font-family: var(--font-body);
     font-size: var(--text-sm);
-    font-weight: 600;
     color: var(--ink-muted);
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
   }
   .pricing-teaser__secondary:hover {
     color: var(--accent-deep);
@@ -96,19 +99,6 @@ const demoExternal = !formFirst
     }
     .pricing-teaser .section-head {
       margin-bottom: 0;
-    }
-    .pricing-teaser__secondary {
-      min-height: 2.85rem;
-      padding: 0.7rem 1.15rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      text-decoration: none;
-      color: var(--ink);
-    }
-    .pricing-teaser__secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent-deep);
-      background: rgba(20, 184, 166, 0.06);
     }
   }
 </style>

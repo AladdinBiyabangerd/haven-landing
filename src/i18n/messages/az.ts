@@ -47,10 +47,10 @@ export const az: Messages = {
   hero: {
     brandHint: 'Heselo',
     title: 'Oyun klubu, karaoke və otaqlı məkanlar üçün rezervasiya və kassa paneli.',
-    subtitle:
-      'Cədvəl, canlı sessiya və növbə bir ekranda — WhatsApp və Excel əvəzinə. Restoran POS və ya mətbəx sistemi deyil.',
-    ctaPrimary: 'Demo istəyin',
-    ctaSecondary: 'WhatsApp ilə yazın',
+    subtitle: 'Bronları cədvəldə görün, qonaq gələndə sessiyanı başladın, vaxt bitəndə ödənişi kassada qeyd edin.',
+    ctaTrial: 'Pulsuz demo hesabı açın',
+    ctaForm: 'Tanışlıq zəngi istəyin',
+    ctaWhatsApp: 'WhatsApp-da yazın',
   },
   liveFloorMock: {
     title: 'Canlı zal',
@@ -274,7 +274,7 @@ export const az: Messages = {
     titleAccent: 'başlayır.',
     lead: '2 günlük demo hesabını özünüz açın, kart tələb olunmur. Tariflər məkan tipinə görə açıqdır.',
     ctaPricing: 'Tariflərə baxın',
-    ctaDemo: 'Demo istəyin',
+    ctaDemo: 'WhatsApp-da yazın',
   },
   how: {
     eyebrow: 'Necə başlanır',

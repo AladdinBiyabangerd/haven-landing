@@ -47,10 +47,10 @@ export const ru: Messages = {
   hero: {
     brandHint: 'Heselo',
     title: 'Панель брони и кассы для игровых клубов, караоке и заведений с комнатами.',
-    subtitle:
-      'Расписание, живой сеанс и смена на одном экране — вместо WhatsApp и Excel. Не ресторанный POS и не кухня.',
-    ctaPrimary: 'Написать в WhatsApp',
-    ctaSecondary: 'Написать через форму',
+    subtitle: 'Смотрите брони в расписании, запускайте сеанс по приходу гостей и принимайте оплату в кассе.',
+    ctaTrial: 'Открыть бесплатное демо',
+    ctaForm: 'Записаться на показ',
+    ctaWhatsApp: 'Написать в WhatsApp',
   },
   liveFloorMock: {
     title: 'Живой зал',

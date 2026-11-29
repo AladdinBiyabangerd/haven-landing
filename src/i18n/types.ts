@@ -72,8 +72,9 @@ export type Messages = {
     brandHint: string
     title: string
     subtitle: string
-    ctaPrimary: string
-    ctaSecondary: string
+    ctaTrial: string
+    ctaForm: string
+    ctaWhatsApp: string
   }
   /** Sparse HTML vignette replacing the hero live-floor marketing image. */
   liveFloorMock: {

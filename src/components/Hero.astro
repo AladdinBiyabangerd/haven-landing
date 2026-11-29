@@ -12,12 +12,11 @@ const { locale, messages } = Astro.props
 const h = messages.hero
 const waHref = whatsappUrl(messages.contact.whatsappPrefill)
 const contactHref = localePath(locale, '/contact')
-/** EN / intl: form-first (PH bounce ~5s). AZ/RU keep WhatsApp primary. */
-const formFirst = locale === 'en'
-const primaryHref = formFirst ? contactHref : waHref
-const secondaryHref = formFirst ? waHref : contactHref
-const primaryIsWhatsApp = !formFirst
-const secondaryIsWhatsApp = formFirst
+const contactLinks = [
+  { href: contactHref, label: h.ctaForm, external: false },
+  { href: waHref, label: h.ctaWhatsApp, external: true },
+]
+if (locale !== 'en') contactLinks.reverse()
 ---
 
 <section class="hero">
@@ -28,31 +27,26 @@ const secondaryIsWhatsApp = formFirst
       <h1 class="type-hero">{h.title}</h1>
       <p class="lead reveal">{h.subtitle}</p>
       <div class="hero__cta reveal">
-        <a
-          class="btn btn-primary hero__cta-primary"
-          href={primaryHref}
-          target={primaryIsWhatsApp ? '_blank' : undefined}
-          rel={primaryIsWhatsApp ? 'noopener noreferrer' : undefined}
-          data-track-placement="hero"
-        >
-          {h.ctaPrimary}
+        <a class="btn hero__cta-primary" href={trialSignupUrl('hero')} data-track-placement="trial">
+          {h.ctaTrial}
         </a>
-        <a class="btn btn-ghost hero__cta-trial" href={trialSignupUrl('hero')} data-track-placement="trial">
-          {messages.trial.cta}
-        </a>
-        <a
-          class="hero__cta-secondary"
-          href={secondaryHref}
-          target={secondaryIsWhatsApp ? '_blank' : undefined}
-          rel={secondaryIsWhatsApp ? 'noopener noreferrer' : undefined}
-          data-track-placement="hero"
-        >
-          {h.ctaSecondary}
-        </a>
+        <ul class="trust">
+          {messages.trust.items.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="hero__contact">
+          {contactLinks.map(({ href, label, external }) => (
+            <a
+              class="link-inline"
+              href={href}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+              data-track-placement="hero"
+            >
+              {label}
+            </a>
+          ))}
+        </div>
       </div>
-      <ul class="trust reveal reveal-delay-3">
-        {messages.trust.items.map((item) => <li>{item}</li>)}
-      </ul>
     </div>
     <div class="hero__visual">
       <LiveFloorMock messages={messages} locale={locale} />
@@ -82,45 +76,51 @@ const secondaryIsWhatsApp = formFirst
     min-width: 0;
   }
   .hero__cta {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.65rem;
-    margin-top: 1.15rem;
+    display: grid;
+    gap: var(--gap);
+    margin-top: var(--gap);
   }
-  .hero__cta-secondary {
+  .hero__cta-primary {
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+  .hero__cta-primary:hover,
+  .hero__cta-primary:focus-visible {
+    background: var(--accent-deep);
+  }
+  .hero__contact {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--gap);
+  }
+  .hero__contact a {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     min-height: 2.75rem;
-    padding: 0.35rem 0.5rem;
-    font-family: var(--font-body);
     font-size: var(--text-sm);
-    font-weight: 600;
     color: var(--ink-muted);
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
   }
-  .hero__cta-secondary:hover {
+  .hero__contact a:hover {
     color: var(--accent-deep);
   }
   .trust {
     list-style: none;
-    margin: 0.85rem 0 0;
+    margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.35rem 0.75rem;
-    max-width: 36rem;
-    font-family: var(--font-body);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--gap) / 4) var(--gap);
+    max-width: var(--max-prose);
     font-size: var(--text-xs);
-    color: var(--ink-subtle);
+    color: var(--ink-muted);
   }
   @media (min-width: 560px) {
+    .hero__cta-primary {
+      justify-self: start;
+    }
     .trust {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.25rem 1.25rem;
       font-size: var(--text-sm);
     }
   }
@@ -133,18 +133,6 @@ const secondaryIsWhatsApp = formFirst
     width: 100%;
     max-width: 100%;
   }
-  /* Desktop: soft scale settle (mobile keeps shared fade-up). */
-  @keyframes settle {
-    from {
-      opacity: 0;
-      transform: scale(1.02);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-  /* Mobile-first: one dominant CTA, smaller type, shot below copy. */
   @media (max-width: 959px) {
     .hero :global(.type-hero) {
       font-size: var(--text-3xl);
@@ -159,34 +147,10 @@ const secondaryIsWhatsApp = formFirst
       margin-inline: auto;
     }
   }
-  @media (min-width: 560px) {
-    .hero__cta {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .hero__cta-primary {
-      flex: 0 1 auto;
-    }
-  }
   @media (min-width: 960px) {
     .hero__grid {
       grid-template-columns: 1.05fr 0.95fr;
       gap: 3rem;
-    }
-    .hero__cta-secondary {
-      min-height: 2.85rem;
-      padding: 0.7rem 1.15rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      text-decoration: none;
-      color: var(--ink);
-      background: transparent;
-    }
-    .hero__cta-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent-deep);
-      background: rgba(20, 184, 166, 0.06);
     }
     .hero__visual {
       max-width: none;

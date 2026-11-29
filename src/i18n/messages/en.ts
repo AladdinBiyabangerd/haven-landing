@@ -47,10 +47,10 @@ export const en: Messages = {
   hero: {
     brandHint: 'Heselo',
     title: 'Booking and cash panel for gaming clubs, karaoke, and room venues.',
-    subtitle:
-      'Schedule, live sessions, and the shift on one screen — instead of WhatsApp and spreadsheets. Not restaurant POS or kitchen software.',
-    ctaPrimary: 'Request a demo',
-    ctaSecondary: 'Message on WhatsApp',
+    subtitle: 'See bookings on the schedule, start a session when guests arrive, and record payment at checkout.',
+    ctaTrial: 'Start your free demo',
+    ctaForm: 'Book a walkthrough',
+    ctaWhatsApp: 'Message on WhatsApp',
   },
   liveFloorMock: {
     title: 'Live floor',
