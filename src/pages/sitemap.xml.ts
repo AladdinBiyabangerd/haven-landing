@@ -8,10 +8,8 @@ type RouteEntry = {
   path: string
   priority: string
   changefreq: 'weekly' | 'monthly' | 'yearly'
-  lastmod?: string
+  guideSlug?: string
 }
-
-const buildDate = new Date().toISOString().slice(0, 10)
 
 const ROUTES: RouteEntry[] = [
   { path: '', priority: '1.0', changefreq: 'weekly' },
@@ -23,15 +21,12 @@ const ROUTES: RouteEntry[] = [
     changefreq: 'monthly' as const,
   })),
   { path: 'guides/', priority: '0.8', changefreq: 'weekly' },
-  ...GUIDE_SLUGS.map((slug) => {
-    const guide = getGuide('az', slug)
-    return {
-      path: `guides/${slug}/`,
-      priority: '0.8',
-      changefreq: 'monthly' as const,
-      lastmod: guide?.dateModified || buildDate,
-    }
-  }),
+  ...GUIDE_SLUGS.map((slug) => ({
+    path: `guides/${slug}/`,
+    priority: '0.8',
+    changefreq: 'monthly' as const,
+    guideSlug: slug,
+  })),
   { path: 'pricing/', priority: '0.8', changefreq: 'monthly' },
   { path: 'tools/tariff-calculator/', priority: '0.6', changefreq: 'monthly' },
   { path: 'tools/pricing-model/', priority: '0.6', changefreq: 'monthly' },
@@ -46,7 +41,6 @@ export const GET: APIRoute = () => {
   const origin = siteUrl()
 
   const urls = ROUTES.flatMap((route) => {
-    const lastmod = route.lastmod || buildDate
     const alternates = LOCALES.map(
       (locale) =>
         `    <xhtml:link rel="alternate" hreflang="${HTML_LANG[locale]}" href="${origin}/${locale}/${route.path}" />`,
@@ -55,14 +49,11 @@ export const GET: APIRoute = () => {
 
     return LOCALES.map((locale) => {
       const loc = `${origin}/${locale}/${route.path}`
-      const entryLastmod =
-        route.path.startsWith('guides/') && route.path !== 'guides/'
-          ? getGuide(locale, route.path.replace(/^guides\/|\/$/g, ''))?.dateModified || lastmod
-          : lastmod
+      const lastmod = route.guideSlug ? getGuide(locale, route.guideSlug)?.dateModified : undefined
       return `  <url>
     <loc>${loc}</loc>
-    <lastmod>${entryLastmod}</lastmod>
-    <changefreq>${route.changefreq}</changefreq>
+${lastmod ? `    <lastmod>${lastmod}</lastmod>
+` : ''}    <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
 ${alternates}
 ${xDefault}
