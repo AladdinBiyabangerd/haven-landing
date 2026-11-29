@@ -161,17 +161,17 @@ const PLAN_FEATURE_PREVIEW = 5
                         {page.planFeaturesMore}
                       </button>
                     ) : null}
+                    <a class="btn plan-trial" href={trialSignupUrl('pricing-plan')} data-track-placement="trial">
+                      {messages.hero.ctaTrial}
+                    </a>
                     <a
-                      class:list={['btn', featured ? 'btn-primary' : 'btn-ghost']}
+                      class="link-inline plan-contact"
                       href={`${localePath(locale, '/contact')}?type=${offer.slug}&plan=${plan.id}&period=monthly`}
                       data-contact-link
                       data-plan={plan.id}
                       data-contact-base={`${localePath(locale, '/contact')}?type=${offer.slug}&plan=${plan.id}`}
                     >
-                      {page.cta}
-                    </a>
-                    <a class="plan-trial" href={trialSignupUrl('pricing-plan')} data-track-placement="trial">
-                      {messages.trial.cta}
+                      {messages.hero.ctaForm}
                     </a>
                   </article>
                 )
@@ -1080,20 +1080,22 @@ const PLAN_FEATURE_PREVIEW = 5
       align-items: end;
     }
   }
-  /* Self-serve 2-day demo under each plan's "request a demo". */
   .plan-trial {
+    font-size: var(--text-sm);
+    line-height: var(--lh-snug);
+    text-align: center;
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+  .plan-trial:hover,
+  .plan-trial:focus-visible {
+    background: var(--accent-deep);
+  }
+  .plan-contact {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 2.5rem;
-    margin-top: 0.35rem;
+    min-height: 2.75rem;
     font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--accent-deep);
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-  }
-  .plan-trial:hover {
-    color: var(--ink);
   }
 </style>

@@ -3,7 +3,6 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import Cta from '@/components/Cta.astro'
 import Faq from '@/components/Faq.astro'
 import PricingOffers from '@/components/PricingOffers.astro'
-import PricingSummary from '@/components/PricingSummary.astro'
 import { resolveLocale } from '@/i18n/config'
 import { loadPricedMessages } from '@/i18n'
 import { localePath } from '@/lib/site'
@@ -55,7 +54,6 @@ const faqMessages = {
           </a>
         </p>
       </div>
-      <PricingSummary locale={locale} messages={messages} />
       <PricingOffers locale={locale} messages={messages} />
     </div>
   </section>

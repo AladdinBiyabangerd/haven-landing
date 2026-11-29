@@ -98,6 +98,11 @@ const faqMessages = {
             ) : null
           }
           <p class="lead">{solution.intro}</p>
+          {persistVenueType && (
+            <a class="btn sol-hero__trial" href={trialSignupUrl('solution-hero')} data-track-placement="trial">
+              {messages.hero.ctaTrial}
+            </a>
+          )}
         </header>
         {
           productShotId ? (
@@ -388,6 +393,15 @@ const faqMessages = {
   }
   .sol-hero__copy .lead {
     margin-top: 0.85rem;
+  }
+  .sol-hero__trial {
+    margin-top: var(--gap);
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+  .sol-hero__trial:hover,
+  .sol-hero__trial:focus-visible {
+    background: var(--accent-deep);
   }
   .sol-hero__visual {
     min-width: 0;

@@ -428,14 +428,9 @@ export type Messages = {
     eyebrow: string
     title: string
     intro: string
-    /** Above the venue tabs — always-visible published from-prices */
-    summaryEyebrow: string
+    /** Name of the structured offer catalog */
     summaryTitle: string
-    summaryLead: string
-    summaryHint: string
-    summaryCustom: string
-    summaryCustomLink: string
-    /** Template: "{price}-dən / ay" for summary rows and solution chips */
+    /** Template: "{price}-dən / ay" for solution chips */
     fromMonthly: string
     chooseType: string
     cta: string
@@ -574,6 +569,7 @@ export type Messages = {
     reservationsPerMonth: string
     criteriaHint: string
     message: string
+    optionalDetails: string
     submit: string
     sending: string
     success: string

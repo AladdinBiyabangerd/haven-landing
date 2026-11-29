@@ -94,7 +94,7 @@ function parseBody(raw: unknown): ContactPayload | null {
   const email = emailRaw
   if (!email && !phone) return null
   if (venue.length > 200) return null
-  if (!message || message.length > 5000) return null
+  if (message.length > 5000 || (intent === 'custom' && !message)) return null
   if (String(data.company ?? '').trim()) return null
   if (venuesCount === 'invalid' || staffCount === 'invalid' || reservationsPerMonth === 'invalid') {
     return null
@@ -233,7 +233,7 @@ export const ALL: APIRoute = async ({ request }) => {
       ok: true,
       endpoint: '/api/contact/',
       usage:
-        'Send POST with JSON: { name, phone?, email?, venue, venueType?, message, locale, intent?, plan?, period?, venuesCount?, staffCount?, reservationsPerMonth?, heardFrom? } — phone or email required',
+        'Send POST with JSON: { name, phone?, email?, venue, venueType?, message?, locale, intent?, plan?, period?, venuesCount?, staffCount?, reservationsPerMonth?, heardFrom? } — phone or email required, message required for custom quotes',
     })
   }
 

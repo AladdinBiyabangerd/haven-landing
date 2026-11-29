@@ -47,45 +47,52 @@ const phoneDisplay = formatPhone(SITE.contactPhone)
   <input type="hidden" name="period" value="" data-period />
   <p class="custom-notice" data-custom-notice hidden>{c.customNotice}</p>
   <p class="plan-chip" data-plan-confirm hidden></p>
+  <label>
+    <span>{c.name}</span>
+    <input name="name" type="text" autocomplete="name" required maxlength="120" />
+  </label>
   <div class="row">
-    <label>
-      <span>{c.name}</span>
-      <input name="name" type="text" autocomplete="name" required maxlength="120" />
-    </label>
     <label>
       <span>{c.phone}</span>
       <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" data-phone />
     </label>
-  </div>
-  <div class="row">
     <label>
       <span>{c.email}</span>
       <input name="email" type="email" autocomplete="email" maxlength="200" data-email />
     </label>
-    <label>
-      <span>{c.venueType}</span>
-      <select name="venueType" data-venue-type>
-        <option value="">{c.venueTypePlaceholder}</option>
-        {c.venueTypes.map((option) => (
-          <option value={option.value}>{option.label}</option>
-        ))}
-      </select>
-    </label>
   </div>
   <p class="hint" data-contact-hint>{c.phoneOrEmailHint}</p>
-  <label>
-    <span>{c.venue}</span>
-    <input name="venue" type="text" autocomplete="organization" maxlength="200" />
-  </label>
-  <label>
-    <span>{c.heardFrom}</span>
-    <select name="heardFrom" data-heard-from>
-      <option value="">{c.heardFromPlaceholder}</option>
-      {c.heardFromOptions.map((option) => (
-        <option value={option.value}>{option.label}</option>
-      ))}
-    </select>
-  </label>
+  <details class="optional" data-form-details>
+    <summary class="link-inline">{c.optionalDetails}</summary>
+    <div class="optional__fields">
+      <label>
+        <span>{c.venueType}</span>
+        <select name="venueType" data-venue-type>
+          <option value="">{c.venueTypePlaceholder}</option>
+          {c.venueTypes.map((option) => (
+            <option value={option.value}>{option.label}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        <span>{c.venue}</span>
+        <input name="venue" type="text" autocomplete="organization" maxlength="200" />
+      </label>
+      <label>
+        <span>{c.heardFrom}</span>
+        <select name="heardFrom" data-heard-from>
+          <option value="">{c.heardFromPlaceholder}</option>
+          {c.heardFromOptions.map((option) => (
+            <option value={option.value}>{option.label}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        <span>{c.message}</span>
+        <textarea name="message" rows="5" data-custom-required maxlength="5000"></textarea>
+      </label>
+    </div>
+  </details>
   <!-- Only a custom quote needs these numbers — hidden until the visitor asks for one. -->
   <fieldset class="criteria" data-criteria hidden>
     <legend class="criteria__hint">{c.criteriaHint}</legend>
@@ -104,10 +111,6 @@ const phoneDisplay = formatPhone(SITE.contactPhone)
       </label>
     </div>
   </fieldset>
-  <label>
-    <span>{c.message}</span>
-    <textarea name="message" rows="5" required maxlength="5000"></textarea>
-  </label>
   <button class="btn btn-primary" type="submit" data-submit>{c.submit}</button>
   <p class="status" data-status hidden></p>
   <p class="alt">
@@ -216,12 +219,17 @@ const phoneDisplay = formatPhone(SITE.contactPhone)
     const introEl = document.querySelector('[data-contact-intro]')
 
     if (isCustom) {
+      const details = form.querySelector('[data-form-details]')
+      if (details instanceof HTMLDetailsElement) {
+        details.open = true
+        details.querySelector('summary')?.setAttribute('hidden', '')
+      }
       if (intentInput instanceof HTMLInputElement) intentInput.value = 'custom'
       if (customNotice instanceof HTMLElement) customNotice.hidden = false
       const criteria = form.querySelector('[data-criteria]')
       if (criteria instanceof HTMLElement) criteria.hidden = false
       customFields.forEach((field) => {
-        if (field instanceof HTMLInputElement) field.required = true
+        if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) field.required = true
       })
       if (submit instanceof HTMLButtonElement) {
         submit.textContent = form.dataset.submitCustom || submit.textContent
@@ -374,6 +382,25 @@ const phoneDisplay = formatPhone(SITE.contactPhone)
     font-size: var(--text-sm);
     font-weight: 600;
     justify-self: start;
+  }
+  .form .btn-primary {
+    background: var(--accent);
+  }
+  .form .btn-primary:hover,
+  .form .btn-primary:focus-visible {
+    background: var(--accent-deep);
+    filter: none;
+  }
+  .optional summary {
+    cursor: pointer;
+  }
+  .optional__fields {
+    display: grid;
+    gap: var(--gap);
+    margin-top: var(--gap);
+  }
+  .optional summary[hidden] + .optional__fields {
+    margin-top: 0;
   }
   .hint {
     margin: -0.25rem 0 0;
