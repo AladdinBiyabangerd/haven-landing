@@ -45,7 +45,7 @@ function formatClock(totalSeconds: number, compact: boolean): string {
 }
 ---
 
-<figure class:list={['lfm', className]} aria-label={m.ariaLabel}>
+<figure class:list={['lfm', locale === 'az' && 'lfm--featured', className]} aria-label={m.ariaLabel}>
   <div class="lfm__panel">
     <header class="lfm__head">
       <div class="lfm__title-row">
@@ -470,6 +470,32 @@ function formatClock(totalSeconds: number, compact: boolean): string {
       font-size: var(--text-xs);
     }
   }
+  .lfm--featured .lfm__grid > :first-child {
+    grid-column: span 2;
+  }
+  .lfm--featured .lfm__grid > :first-child .lfm__card {
+    padding: var(--gap);
+  }
+  .lfm--featured .lfm__grid > :first-child .lfm__name {
+    font-size: var(--text-lg);
+  }
+  .lfm--featured .lfm__grid > :first-child .lfm__badge {
+    font-size: var(--text-sm);
+  }
+  .lfm--featured .lfm__grid > :first-child .lfm__meta-line {
+    gap: calc(var(--gap) / 2);
+    font-size: var(--text-xl);
+  }
+  @media (max-width: 559px) {
+    .lfm--featured .lfm__grid > :not(:first-child),
+    .lfm--featured .lfm__legend {
+      display: none;
+    }
+    .lfm--featured .lfm__hint {
+      display: none;
+    }
+  }
+
 </style>
 
 <script>

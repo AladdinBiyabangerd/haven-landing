@@ -72,6 +72,7 @@ export type Messages = {
     title: string
     subtitle: string
     ctaTrial: string
+    trial?: { label: string; note: string }
     ctaForm: string
     ctaWhatsApp: string
   }

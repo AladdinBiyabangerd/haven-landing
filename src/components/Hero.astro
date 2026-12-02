@@ -20,21 +20,32 @@ const contactLinks = [
 if (locale !== 'en') contactLinks.reverse()
 ---
 
-<section class="hero">
+<section class:list={['hero', h.trial && 'hero--trial-note']}>
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="container hero__grid">
     <div class="hero__copy">
       <h1 class="type-hero">{h.title}</h1>
-      <p class="lead reveal">{h.subtitle}</p>
-      <div class="hero__cta reveal">
-        <a class="btn hero__cta-primary" href={trialSignupUrl('hero')} data-track-placement="trial">
-          {h.ctaTrial}
-        </a>
-        <div class="trust">
-          <p>{messages.trust.demo}</p>
-          <a class="link-inline" href={pricingHref}>{messages.trust.price}</a>
+      <p class:list={['lead', !h.trial && 'reveal']}>{h.subtitle}</p>
+      <div class:list={['hero__cta', !h.trial && 'reveal']}>
+        <div class="hero__trial">
+          <a
+            class="btn hero__cta-primary"
+            href={trialSignupUrl('hero')}
+            data-track-placement="trial"
+            aria-describedby={h.trial ? 'hero-trial-note' : undefined}
+          >
+            {h.trial?.label ?? h.ctaTrial}
+          </a>
+          {h.trial && <p id="hero-trial-note" class="hero__trial-note">{h.trial.note}</p>}
         </div>
+        {!h.trial && (
+          <div class="trust">
+            <p>{messages.trust.demo}</p>
+            <a class="link-inline" href={pricingHref}>{messages.trust.price}</a>
+          </div>
+        )}
         <div class="hero__contact">
+          {h.trial && <a class="link-inline" href={pricingHref}>{messages.trust.price}</a>}
           {contactLinks.map(({ href, label, external }) => (
             <a
               class="link-inline"
@@ -81,6 +92,26 @@ if (locale !== 'en') contactLinks.reverse()
     gap: var(--gap);
     margin-top: var(--gap);
   }
+  .hero__trial {
+    display: contents;
+  }
+  .hero--trial-note .hero__cta {
+    gap: 0;
+  }
+  .hero--trial-note .hero__trial {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--gap) / 2) var(--gap);
+  }
+  .hero__trial-note {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  .hero--trial-note :global(.type-hero) {
+    text-wrap: balance;
+  }
   .hero__cta-primary {
     color: var(--on-accent);
     background: var(--accent);
@@ -114,6 +145,12 @@ if (locale !== 'en') contactLinks.reverse()
   }
   .trust p {
     margin: 0;
+  }
+  @media (max-width: 559px) {
+    .hero--trial-note .hero__cta-primary {
+      width: 100%;
+      min-height: 48px;
+    }
   }
   @media (min-width: 560px) {
     .hero__cta-primary {

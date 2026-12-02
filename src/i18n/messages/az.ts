@@ -45,9 +45,10 @@ export const az: Messages = {
     toolPricingModel: 'Konsol vs klub qiyməti',
   },
   hero: {
-    title: 'Oyun klubu və karaoke üçün rezervasiya və kassa',
-    subtitle: 'Oyun stansiyaları və otaqlı məkanlarda bronu, sessiyanı və ödənişi bir paneldən idarə edin.',
+    title: 'PlayStation klubları, bilyard zalları və antikafelər üçün bron və kassa sistemi',
+    subtitle: 'Bronu, oyun vaxtını və ödənişi bir paneldən idarə edin.',
     ctaTrial: 'Pulsuz demo hesabı açın',
+    trial: { label: 'Pulsuz sınağa başla', note: '2 gün pulsuz sınaq, kart tələb olunmur' },
     ctaForm: 'Tanışlıq zəngi istəyin',
     ctaWhatsApp: 'WhatsApp-da yazın',
   },
