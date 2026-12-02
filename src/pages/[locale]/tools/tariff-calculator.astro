@@ -20,10 +20,10 @@ const copy =
         description:
           'Оцените месячную выручку PS-клуба: число кабинок, цена часа и загрузка. Примерный расчёт на устройстве — не оферта и не цена подписки Heselo.',
         h1: 'Калькулятор тарифов клуба',
-        lead: 'Сколько кабинок, какой час и какая загрузка — получите порядок месячной выручки. Считается в браузере, никуда не отправляется.',
-        booths: 'Число кабинок / станций',
+        lead: 'Укажите число столов, комнат или станций, цену часа и загрузку. Примерная месячная выручка рассчитывается прямо в браузере.',
+        booths: 'Число столов, комнат или станций',
         hourly: 'Цена часа',
-        hours: 'Часов загрузки на кабинку в день',
+        hours: 'Часов загрузки на одно место в день',
         days: 'Рабочих дней в месяц',
         revenue: 'Ориентировочная выручка в месяц',
         cta: 'Запросить демо Heselo',
@@ -41,10 +41,10 @@ const copy =
           description:
             'Estimate monthly club revenue from booths, hourly rate and utilisation. On-device only.',
           h1: 'Club tariff calculator',
-          lead: 'How many booths, what hourly rate, how busy — get a rough monthly revenue figure. Calculated in the browser, nothing is sent.',
-          booths: 'Booths / stations',
+          lead: 'Estimate monthly revenue from the number of tables, rooms or stations, their hourly rate, and booked hours. The calculation runs in your browser.',
+          booths: 'Tables, rooms, or stations',
           hourly: 'Hourly rate',
-          hours: 'Hours per booth per day',
+          hours: 'Booked hours per unit per day',
           days: 'Working days per month',
           revenue: 'Estimated monthly revenue',
           cta: 'Request a Heselo demo',
@@ -61,10 +61,10 @@ const copy =
           description:
             'Kabinka, saat qiyməti və yüklənməyə görə aylıq gəlir təxmini. Hesablama cihazdadır.',
           h1: 'Klub tarif kalkulyatoru',
-          lead: 'Neçə kabinka, saat neçəyə, nə qədər dolu — aylıq gəlirin təxmini. Brauzerdə hesablanır, heç yerə göndərilmir.',
-          booths: 'Kabinka / stansiya sayı',
+          lead: 'Masa, otaq və ya stansiya sayını, saatlıq qiyməti və dolu saatları daxil edin. Təxmini aylıq gəlir brauzerdə hesablanır.',
+          booths: 'Masa, otaq və ya stansiya sayı',
           hourly: 'Saat qiyməti',
-          hours: 'Kabinka başına gündəlik saat',
+          hours: 'Hər yer üçün gündəlik dolu saat',
           days: 'Aylıq iş günü',
           revenue: 'Təxmini aylıq gəlir',
           cta: 'Heselo demo istəyin',
@@ -103,7 +103,7 @@ const copy =
         </label>
         <label>
           <span>{copy.hourly}</span>
-          <input name="hourly" type="number" min="0" step="1" value="1500" required />
+          <input name="hourly" type="number" min="0" step="0.01" value={locale === 'ru' ? 1500 : 10} required />
         </label>
         <label>
           <span>{copy.hours}</span>
@@ -142,21 +142,29 @@ const copy =
                 ))}
               </section>
             ))}
-            {copy.links.length > 0 ? (
-              <ul class="tool__links">
-                {copy.links.map((link) => (
-                  <li>
-                    <a class="link-inline" href={localePath(locale, link.href)}>
-                      {link.label}
-                      {messages.common.linkArrow}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
           </div>
         ) : null
       }
+      <ul class="tool__links">
+        {[
+          ...copy.links,
+          {
+            href: '/solutions/billiards',
+            label: messages.audiences.items.find((item) => item.slug === 'billiards')?.title ?? messages.nav.solutions,
+          },
+          {
+            href: '/pricing#billiards',
+            label: messages.venuePreviews.billiards.pricingLink,
+          },
+        ].map((link) => (
+          <li>
+            <a class="link-inline" href={localePath(locale, link.href)}>
+              {link.label}
+              {messages.common.linkArrow}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </BaseLayout>
@@ -172,8 +180,8 @@ const copy =
       const hours = Number(d.get('hours')) || 0
       const days = Number(d.get('days')) || 0
       const total = booths * hourly * hours * days
-      out.textContent = new Intl.NumberFormat(undefined, {
-        maximumFractionDigits: 0,
+      out.textContent = new Intl.NumberFormat(document.documentElement.lang, {
+        maximumFractionDigits: 2,
       }).format(total)
     }
     form.addEventListener('input', calc)

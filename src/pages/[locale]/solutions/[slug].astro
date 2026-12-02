@@ -40,21 +40,23 @@ if (!solutionRaw) {
   return Astro.redirect(localePath(locale, '/solutions'))
 }
 const solution = applyCatalogPricesDeep(solutionRaw, locale)
-const billiardsPreview = solution.slug === 'billiards' ? messages.billiardsPreview : undefined
+const preview = solution.slug === 'billiards' || solution.slug === 'gaming' || solution.slug === 'karaoke'
+  ? messages.venuePreviews[solution.slug]
+  : undefined
 
-const workflowMessages = billiardsPreview
+const workflowMessages = preview
   ? {
       ...messages,
-      workflow: billiardsPreview.workflow,
+      workflow: preview.workflow,
       scheduleMock: {
         ...messages.scheduleMock,
         rooms: {
-          vip1: `${billiardsPreview.tableName} 1`,
-          karaoke2: `${billiardsPreview.tableName} 2`,
-          vip2: `${billiardsPreview.tableName} 3`,
+          vip1: `${preview.resourceName} 1`,
+          karaoke2: `${preview.resourceName} 2`,
+          vip2: `${preview.resourceName} 3`,
         },
       },
-      sessionsMock: { ...messages.sessionsMock, roomLabel: `${billiardsPreview.tableName} 1` },
+      sessionsMock: { ...messages.sessionsMock, roomLabel: `${preview.resourceName} 1` },
     }
   : undefined
 
@@ -107,7 +109,7 @@ const faqMessages = {
           <p class="eyebrow">{messages.nav.solutions}</p>
           <h1 class="type-page-title">{solution.h1}</h1>
           {
-            offerPrice && !billiardsPreview ? (
+            offerPrice && !preview ? (
               <p class="price-chip">
                 <a href={localePath(locale, `/pricing#${solution.slug}`)} data-pricing-type={solution.slug}>
                   {offerPrice.label}
@@ -116,7 +118,7 @@ const faqMessages = {
             ) : null
           }
           <p class="lead">{solution.intro}</p>
-          {billiardsPreview ? (
+          {preview ? (
             <div class="sol-hero__actions">
               {offerPrice && <p class="sol-hero__price">{offerPrice.label}</p>}
               <div class="sol-hero__links">
@@ -124,7 +126,7 @@ const faqMessages = {
                   {messages.hero.ctaTrial}
                 </a>
                 <a class="link-inline" href={pricingPath(locale, solution.slug)}>
-                  {billiardsPreview.pricingLink}
+                  {preview.pricingLink}
                 </a>
               </div>
             </div>
@@ -144,13 +146,26 @@ const faqMessages = {
       </div>
     </div>
 
-    {workflowMessages && <ProductWorkflow locale={locale} messages={workflowMessages} />}
+    {workflowMessages && (
+      <ProductWorkflow
+        locale={locale}
+        messages={workflowMessages}
+        closingShot={solution.slug === 'gaming' ? 'products' : 'cash'}
+      />
+    )}
 
     <div class="container">
       <div class="narrow">
         <section aria-labelledby="how-title">
           <h2 id="how-title" class="sub">{solution.howTitle}</h2>
           <p class="body">{solution.howBody}</p>
+          {solution.slug === 'billiards' && (
+            <p class="body">
+              <a class="link-inline" href={localePath(locale, '/tools/tariff-calculator')}>
+                {messages.footer.toolTariffCalculator}
+              </a>
+            </p>
+          )}
         </section>
         {
           solution.body?.length ? (

@@ -3,14 +3,17 @@ import ProductShot from '@/components/ProductShot.astro'
 import type { Locale } from '@/i18n/config'
 import type { Messages } from '@/i18n/types'
 
+type Step = 'schedule' | 'sessions' | 'cash'
+
 interface Props {
   locale: Locale
   messages: Messages
+  closingShot?: 'cash' | 'products'
 }
 
-const { locale, messages } = Astro.props
+const { locale, messages, closingShot = 'cash' } = Astro.props
 const workflow = messages.workflow
-const steps = ['schedule', 'sessions', 'cash'] as const
+const steps: Step[] = ['schedule', 'sessions', 'cash']
 ---
 
 <section class="section" aria-labelledby="product-workflow-title">
@@ -23,7 +26,7 @@ const steps = ['schedule', 'sessions', 'cash'] as const
         <li>
           <h3 class="type-card-title">{workflow[id].title}</h3>
           <p>{workflow[id].description}</p>
-          <ProductShot id={id} locale={locale} messages={messages} />
+          <ProductShot id={id === 'cash' ? closingShot : id} locale={locale} messages={messages} />
         </li>
       ))}
     </ol>

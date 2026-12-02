@@ -473,6 +473,8 @@ function formatClock(totalSeconds: number, compact: boolean): string {
 </style>
 
 <script>
+  import { visibleDemoTimer } from '@/lib/visibleDemoTimer'
+
   type Status = 'active' | 'empty' | 'overdue'
 
   function formatClock(totalSeconds: number, compact: boolean): string {
@@ -484,12 +486,6 @@ function formatClock(totalSeconds: number, compact: boolean): string {
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
     }
     return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
-  }
-
-  declare global {
-    interface Window {
-      __heseloLfmTimer?: number
-    }
   }
 
   function syncOverdueClock(card: HTMLButtonElement, seconds: number) {
@@ -543,47 +539,25 @@ function formatClock(totalSeconds: number, compact: boolean): string {
     return 'empty'
   }
 
-  function startLiveFloorTimers() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      if (window.__heseloLfmTimer) {
-        window.clearInterval(window.__heseloLfmTimer)
-        window.__heseloLfmTimer = undefined
-      }
-      return
-    }
-
-    const nodes = document.querySelectorAll<HTMLElement>('.lfm [data-seconds]')
-    if (window.__heseloLfmTimer) {
-      window.clearInterval(window.__heseloLfmTimer)
-      window.__heseloLfmTimer = undefined
-    }
-    if (!nodes.length) return
-
-    for (const el of nodes) {
-      const seconds = Number(el.dataset.seconds) || 0
-      el.textContent = formatClock(seconds, el.dataset.timer === 'remaining')
-    }
-
-    window.__heseloLfmTimer = window.setInterval(() => {
-      for (const el of document.querySelectorAll<HTMLElement>('.lfm [data-seconds]')) {
-        if (!el.isConnected || el.dataset.lfmTick !== '1') continue
-        const remaining = el.dataset.timer === 'remaining'
-        let seconds = Number(el.dataset.seconds) || 0
-        if (remaining) {
-          if (seconds <= 0) {
-            const card = el.closest<HTMLButtonElement>('.lfm__card')
-            if (card && card.dataset.status === 'active') setCardStatus(card, 'overdue')
-            continue
-          }
-          seconds -= 1
-        } else {
-          seconds += 1
+  const observeLiveFloor = visibleDemoTimer('.lfm', (panel) => {
+    for (const el of panel.querySelectorAll<HTMLElement>('[data-lfm-tick="1"]')) {
+      if (!el.isConnected || el.dataset.lfmTick !== '1') continue
+      const remaining = el.dataset.timer === 'remaining'
+      let seconds = Number(el.dataset.seconds) || 0
+      if (remaining) {
+        if (seconds <= 0) {
+          const card = el.closest<HTMLButtonElement>('.lfm__card')
+          if (card && card.dataset.status === 'active') setCardStatus(card, 'overdue')
+          continue
         }
-        el.dataset.seconds = String(seconds)
-        el.textContent = formatClock(seconds, remaining)
+        seconds -= 1
+      } else {
+        seconds += 1
       }
-    }, 1000)
-  }
+      el.dataset.seconds = String(seconds)
+      el.textContent = formatClock(seconds, remaining)
+    }
+  })
 
   function bindLiveFloorCards() {
     for (const root of document.querySelectorAll<HTMLElement>('.lfm')) {
@@ -603,7 +577,7 @@ function formatClock(totalSeconds: number, compact: boolean): string {
 
   function bootLiveFloor() {
     bindLiveFloorCards()
-    startLiveFloorTimers()
+    observeLiveFloor()
   }
 
   bootLiveFloor()

@@ -242,11 +242,11 @@ export type Messages = {
     sessions: { title: string; description: string }
     cash: { title: string; description: string }
   }
-  billiardsPreview: {
-    tableName: string
+  venuePreviews: Record<'billiards' | 'gaming' | 'karaoke', {
+    resourceName: string
     pricingLink: string
     workflow: Messages['workflow']
-  }
+  }>
   demoPromise: {
     eyebrow: string
     title: string

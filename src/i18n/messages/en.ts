@@ -207,22 +207,44 @@ export const en: Messages = {
     sessions: { title: 'Start a session', description: 'Start the session when guests arrive and see how much time is left.' },
     cash: { title: 'Record the payment', description: 'When the session ends, record a cash or card payment at checkout.' },
   },
-  billiardsPreview: {
-    tableName: 'Table',
-    pricingLink: 'Compare billiards plans',
-    workflow: {
-      heading: 'A shift at a billiards club',
-      schedule: {
-        title: 'Book a table',
-        description: 'Choose an available table. The session uses the hourly rates your club sets for daytime, evenings, and weekends.',
+  venuePreviews: {
+    billiards: {
+      resourceName: 'Table',
+      pricingLink: 'Compare billiards plans',
+      workflow: {
+        heading: 'A shift at a billiards club',
+        schedule: {
+          title: 'Book a table',
+          description: 'Choose an available table. The session uses the hourly rates your club sets for daytime, evenings, and weekends.',
+        },
+        sessions: {
+          title: 'Extend a game',
+          description: 'Keep the same session open when guests want to play longer. See elapsed time and charges in the panel.',
+        },
+        cash: {
+          title: 'Record payment at checkout',
+          description: 'When the game ends, record cash or card payment for table time and extras at checkout.',
+        },
       },
-      sessions: {
-        title: 'Extend a game',
-        description: 'Keep the same session open when guests want to play longer. See elapsed time and charges in the panel.',
+    },
+    gaming: {
+      resourceName: 'PS',
+      pricingLink: 'Compare gaming club plans',
+      workflow: {
+        heading: 'A shift at a PlayStation club',
+        schedule: { title: 'Reserve a station', description: 'Pick an available PlayStation station and book the time in the schedule.' },
+        sessions: { title: 'Track play time', description: 'Start the session when guests arrive. See elapsed time and extend the session as needed.' },
+        cash: { title: 'Add extras to the bill', description: 'Add drinks and snacks to the session bill, then record the payment at checkout.' },
       },
-      cash: {
-        title: 'Record payment at checkout',
-        description: 'When the game ends, record cash or card payment for table time and extras at checkout.',
+    },
+    karaoke: {
+      resourceName: 'Room',
+      pricingLink: 'Compare karaoke plans',
+      workflow: {
+        heading: 'From karaoke room booking to payment',
+        schedule: { title: 'Book a room', description: 'Choose an available time and a room that fits the group.' },
+        sessions: { title: 'Extend the room session', description: 'Extend the current session if the group wants to stay longer and check the bill in the dashboard.' },
+        cash: { title: 'Close the room bill', description: 'Record payment for room time and extra orders at checkout.' },
       },
     },
   },

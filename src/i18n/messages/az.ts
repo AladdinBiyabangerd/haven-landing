@@ -207,22 +207,44 @@ export const az: Messages = {
     sessions: { title: 'Sessiyanı başladın', description: 'Qonaq gələndə sessiyanı başladın və qalan vaxtı izləyin.' },
     cash: { title: 'Ödənişi qeyd edin', description: 'Sessiya bitəndə ödənişi kassada nağd və ya kartla qeyd edin.' },
   },
-  billiardsPreview: {
-    tableName: 'Masa',
-    pricingLink: 'Bilyard planlarını müqayisə edin',
-    workflow: {
-      heading: 'Bilyard klubunda bir növbə necə işləyir?',
-      schedule: {
-        title: 'Masanı bron edin',
-        description: 'Boş masanı seçin. Klubun gündüz, gecə və həftəsonu üçün qoyduğu saatlıq tariflər sessiyanın hesablanmasında tətbiq olunur.',
+  venuePreviews: {
+    billiards: {
+      resourceName: 'Masa',
+      pricingLink: 'Bilyard planlarını müqayisə edin',
+      workflow: {
+        heading: 'Bilyard klubunda bir növbə necə işləyir?',
+        schedule: {
+          title: 'Masanı bron edin',
+          description: 'Boş masanı seçin. Klubun gündüz, gecə və həftəsonu üçün qoyduğu saatlıq tariflər sessiyanın hesablanmasında tətbiq olunur.',
+        },
+        sessions: {
+          title: 'Oyun vaxtını uzadın',
+          description: 'Qonaq oyuna davam edirsə, eyni sessiyanı uzadın. Keçən vaxtı və hesabı paneldə görün.',
+        },
+        cash: {
+          title: 'Ödənişi kassada qeyd edin',
+          description: 'Oyunun sonunda masa vaxtının və əlavə satışın ödənişini nağd və ya kartla kassaya yazın.',
+        },
       },
-      sessions: {
-        title: 'Oyun vaxtını uzadın',
-        description: 'Qonaq oyuna davam edirsə, eyni sessiyanı uzadın. Keçən vaxtı və hesabı paneldə görün.',
+    },
+    gaming: {
+      resourceName: 'PS',
+      pricingLink: 'Oyun klubu planlarını müqayisə edin',
+      workflow: {
+        heading: 'PlayStation klubunda bir növbə',
+        schedule: { title: 'Stansiyanı bron edin', description: 'Boş PlayStation stansiyasını seçib qonağın vaxtını cədvəldə qeyd edin.' },
+        sessions: { title: 'Oyun vaxtını izləyin', description: 'Qonaq gəldikdə sessiyanı başladın. Keçən vaxtı görün və ehtiyac olduqda sessiyanı uzadın.' },
+        cash: { title: 'Əlavə satışları hesaba yazın', description: 'İçki və qəlyanaltını oyun hesabına əlavə edin, ödənişi kassada qeyd edin.' },
       },
-      cash: {
-        title: 'Ödənişi kassada qeyd edin',
-        description: 'Oyunun sonunda masa vaxtının və əlavə satışın ödənişini nağd və ya kartla kassaya yazın.',
+    },
+    karaoke: {
+      resourceName: 'Otaq',
+      pricingLink: 'Karaoke planlarını müqayisə edin',
+      workflow: {
+        heading: 'Karaoke otağında brondan ödənişə qədər',
+        schedule: { title: 'Otağı bron edin', description: 'Boş saatı və qonaq sayına uyğun otağı seçin.' },
+        sessions: { title: 'Otaq sessiyasını uzadın', description: 'Qonaqlar qalmaq istəyəndə həmin sessiyanı uzadın və hesabı paneldə izləyin.' },
+        cash: { title: 'Otağın hesabını bağlayın', description: 'Otaq vaxtı və əlavə sifarişlər üzrə ödənişi kassada qeyd edin.' },
       },
     },
   },

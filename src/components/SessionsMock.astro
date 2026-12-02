@@ -306,17 +306,13 @@ function formatHms(totalSeconds: number): string {
 </style>
 
 <script>
+  import { visibleDemoTimer } from '@/lib/visibleDemoTimer'
+
   function formatHms(totalSeconds: number): string {
     const h = Math.floor(totalSeconds / 3600)
     const m = Math.floor((totalSeconds % 3600) / 60)
     const s = totalSeconds % 60
     return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
-  }
-
-  declare global {
-    interface Window {
-      __heseloSmTimer?: number
-    }
   }
 
   type SmState = { seconds: number; paused: boolean; ended: boolean }
@@ -365,25 +361,16 @@ function formatHms(totalSeconds: number): string {
     }
   }
 
-  function tickSessions() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    for (const root of document.querySelectorAll<HTMLElement>('.sm')) {
-      const state = getState(root)
-      if (state.paused || state.ended) continue
-      state.seconds += 1
-      const time = root.querySelector<HTMLElement>('.sm__time')
-      if (time) {
-        time.dataset.startSeconds = String(state.seconds)
-        time.textContent = formatHms(state.seconds)
-      }
+  const observeSessions = visibleDemoTimer('.sm', (root) => {
+    const state = getState(root)
+    if (state.paused || state.ended) return
+    state.seconds += 1
+    const time = root.querySelector<HTMLElement>('.sm__time')
+    if (time) {
+      time.dataset.startSeconds = String(state.seconds)
+      time.textContent = formatHms(state.seconds)
     }
-  }
-
-  function ensureSessionTimer() {
-    if (window.__heseloSmTimer) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    window.__heseloSmTimer = window.setInterval(tickSessions, 1000)
-  }
+  })
 
   function bindSessions() {
     for (const root of document.querySelectorAll<HTMLElement>('.sm')) {
@@ -420,7 +407,7 @@ function formatHms(totalSeconds: number): string {
         }
       })
     }
-    ensureSessionTimer()
+    observeSessions()
   }
 
   bindSessions()

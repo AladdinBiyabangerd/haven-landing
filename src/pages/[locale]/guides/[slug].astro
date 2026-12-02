@@ -155,7 +155,7 @@ const faqMessages = {
               href={pricingPath(locale, persistVenueType || undefined)}
               data-pricing-type={persistVenueType || undefined}
             >
-              {persistVenueType === 'billiards' ? messages.billiardsPreview.pricingLink : messages.guidesPage.pricingCta}
+              {persistVenueType === 'billiards' ? messages.venuePreviews.billiards.pricingLink : messages.guidesPage.pricingCta}
             </a>
           </li>
           <li>
@@ -168,6 +168,13 @@ const faqMessages = {
               {messages.trial.cta}
             </a>
           </li>
+          {guide.slug === 'billiards-hourly-rates' && (
+            <li>
+              <a class="link-inline" href={localePath(locale, '/tools/tariff-calculator')}>
+                {messages.footer.toolTariffCalculator}
+              </a>
+            </li>
+          )}
         </ul>
       </nav>
 
