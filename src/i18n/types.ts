@@ -69,7 +69,6 @@ export type Messages = {
     toolPricingModel: string
   }
   hero: {
-    brandHint: string
     title: string
     subtitle: string
     ctaTrial: string
@@ -234,7 +233,14 @@ export type Messages = {
     ariaLabel: string
   }
   trust: {
-    items: string[]
+    demo: string
+    price: string
+  }
+  workflow: {
+    heading: string
+    schedule: { title: string; description: string }
+    sessions: { title: string; description: string }
+    cash: { title: string; description: string }
   }
   demoPromise: {
     eyebrow: string

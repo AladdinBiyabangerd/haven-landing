@@ -45,9 +45,8 @@ export const en: Messages = {
     toolPricingModel: 'Per-console vs per-club',
   },
   hero: {
-    brandHint: 'Heselo',
-    title: 'Booking and cash panel for gaming clubs, karaoke, and room venues.',
-    subtitle: 'See bookings on the schedule, start a session when guests arrive, and record payment at checkout.',
+    title: 'Booking and checkout for gaming clubs and karaoke',
+    subtitle: 'Manage bookings, sessions, and payments for gaming stations and rooms in one dashboard.',
     ctaTrial: 'Start your free demo',
     ctaForm: 'Book a walkthrough',
     ctaWhatsApp: 'Message on WhatsApp',
@@ -199,12 +198,14 @@ export const en: Messages = {
     ariaLabel: 'Heselo schedule panel — room bookings and free slots',
   },
   trust: {
-    items: [
-      'Free 2-day demo, no card',
-      'From {low} {currency}/mo',
-      'Panel AZ / EN / RU',
-      'Open pricing',
-    ],
+    demo: 'Free 2-day demo, no card',
+    price: 'From {low} {currency}/mo',
+  },
+  workflow: {
+    heading: 'From booking to payment',
+    schedule: { title: 'Make a booking', description: 'Find an open slot and book a room or station on the schedule.' },
+    sessions: { title: 'Start a session', description: 'Start the session when guests arrive and see how much time is left.' },
+    cash: { title: 'Record the payment', description: 'When the session ends, record a cash or card payment at checkout.' },
   },
   demoPromise: {
     eyebrow: 'Demo',

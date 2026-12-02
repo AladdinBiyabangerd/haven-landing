@@ -45,9 +45,8 @@ export const az: Messages = {
     toolPricingModel: 'Konsol vs klub qiyməti',
   },
   hero: {
-    brandHint: 'Heselo',
-    title: 'Oyun klubu, karaoke və otaqlı məkanlar üçün rezervasiya və kassa paneli.',
-    subtitle: 'Bronları cədvəldə görün, qonaq gələndə sessiyanı başladın, vaxt bitəndə ödənişi kassada qeyd edin.',
+    title: 'Oyun klubu və karaoke üçün rezervasiya və kassa',
+    subtitle: 'Oyun stansiyaları və otaqlı məkanlarda bronu, sessiyanı və ödənişi bir paneldən idarə edin.',
     ctaTrial: 'Pulsuz demo hesabı açın',
     ctaForm: 'Tanışlıq zəngi istəyin',
     ctaWhatsApp: 'WhatsApp-da yazın',
@@ -199,12 +198,14 @@ export const az: Messages = {
     ariaLabel: 'Heselo cədvəl paneli — otaq bronları və boş saatlar',
   },
   trust: {
-    items: [
-      '2 günlük pulsuz demo — kart lazım deyil',
-      'Ayda {low} {currency}-dən',
-      'Panel AZ / EN / RU',
-      'Açıq tariflər',
-    ],
+    demo: '2 günlük demo, kart lazım deyil',
+    price: 'Ayda {low} {currency}-dən',
+  },
+  workflow: {
+    heading: 'Brondan ödənişə qədər',
+    schedule: { title: 'Bronu qeyd edin', description: 'Cədvəldə boş saatı tapıb otağı və ya stansiyanı rezervasiya edin.' },
+    sessions: { title: 'Sessiyanı başladın', description: 'Qonaq gələndə sessiyanı başladın və qalan vaxtı izləyin.' },
+    cash: { title: 'Ödənişi qeyd edin', description: 'Sessiya bitəndə ödənişi kassada nağd və ya kartla qeyd edin.' },
   },
   demoPromise: {
     eyebrow: 'Demo',

@@ -78,9 +78,11 @@ const enableLeadTracking = enableGa4 || Boolean(metricaId)
 {
   enableLeadTracking ? (
     <script>
+      import { APP_SIGNUP_URL } from '@/lib/site'
       import { campaignTrackParams, captureCampaignFromLocation } from '@/lib/campaign'
 
       captureCampaignFromLocation()
+      const signupUrl = new URL(APP_SIGNUP_URL)
 
       function leadPlacement(el: Element): string {
         const marked = el.closest('[data-track-placement]')
@@ -139,6 +141,13 @@ const enableLeadTracking = enableGa4 || Boolean(metricaId)
           } catch {
             return
           }
+          if (url.origin === signupUrl.origin && url.pathname === signupUrl.pathname) {
+            track('demo_signup_click', {
+              placement: url.searchParams.get('utm_content') || placement,
+            })
+            return
+          }
+
           if (url.origin !== window.location.origin) return
           if (!isContactPath(url.pathname)) return
 
