@@ -14,10 +14,6 @@ const { locale, messages } = Astro.props
 const m = messages.nav
 const pathAfterLocale = Astro.url.pathname.replace(new RegExp(`^/${locale}`), '') || '/'
 const currentSlug = pathAfterLocale === '/' ? '/' : pathAfterLocale.replace(/\/$/, '') || '/'
-const isSolutions =
-  currentSlug === '/solutions' || currentSlug.startsWith('/solutions/')
-const isGuides = currentSlug === '/guides' || currentSlug.startsWith('/guides/')
-
 /**
  * Home lives on the brand mark and Contact lives with the demo actions, so
  * neither gets a second entry here.
@@ -36,7 +32,11 @@ const links = [
   { href: localePath(locale, '/guides'), label: m.guides, match: '/guides' },
   { href: localePath(locale, '/pricing'), label: m.pricing, match: '/pricing' },
   { href: localePath(locale, '/faq'), label: messages.faqPage.navLabel, match: '/faq' },
-]
+].map((link) => ({
+  ...link,
+  current: currentSlug === link.match,
+  active: currentSlug === link.match || currentSlug.startsWith(link.match + '/'),
+}))
 ---
 
 <header class="header" data-header>
@@ -51,17 +51,8 @@ const links = [
         links.map((link) => (
           <a
             href={link.href}
-            class:list={[
-              'nav__link',
-              {
-                'is-active':
-                  link.match === '/solutions'
-                    ? isSolutions
-                    : link.match === '/guides'
-                      ? isGuides
-                      : currentSlug === link.match,
-              },
-            ]}
+            class:list={['nav__link', { 'is-active': link.active }]}
+            aria-current={link.current ? 'page' : undefined}
           >
             {link.label}
           </a>
@@ -87,7 +78,7 @@ const links = [
         }
       </div>
       <a class="btn header__cta demo-start" href={trialSignupUrl('header')} data-track-placement="trial">{messages.trial.ctaShort}</a>
-      <a class="link-inline header__contact" href={localePath(locale, '/contact')} data-journey-link="contact" data-track-placement="header">{messages.hero.ctaForm}</a>
+      <a class="link-inline header__contact" href={localePath(locale, '/contact')} data-track-placement="header">{messages.hero.ctaForm}</a>
       <button
         class="menu-btn"
         type="button"
@@ -107,12 +98,21 @@ const links = [
       <a
         href={localePath(locale, '/')}
         class:list={['mobile__link', 'mobile__link--home', { 'is-active': currentSlug === '/' }]}
+        aria-current={currentSlug === '/' ? 'page' : undefined}
       >
         {m.home}
       </a>
-      {links.map((link) => <a href={link.href} class="mobile__link">{link.label}</a>)}
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={['mobile__link', { 'is-active': link.active }]}
+          aria-current={link.current ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
       <a class="btn btn-block demo-start" href={trialSignupUrl('header-menu')} data-track-placement="trial">{messages.hero.ctaTrial}</a>
-      <a class="link-inline mobile__contact" href={localePath(locale, '/contact')} data-journey-link="contact" data-track-placement="header">{messages.hero.ctaForm}</a>
+      <a class="link-inline mobile__contact" href={localePath(locale, '/contact')} data-track-placement="header">{messages.hero.ctaForm}</a>
       <div class="locales locales--menu" role="navigation" aria-label={m.languageNav}>
         {
           localeItems.map((item) => (

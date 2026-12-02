@@ -155,7 +155,7 @@ const faqMessages = {
               href={pricingPath(locale, persistVenueType || undefined)}
               data-pricing-type={persistVenueType || undefined}
             >
-              {messages.guidesPage.pricingCta}
+              {persistVenueType === 'billiards' ? messages.billiardsPreview.pricingLink : messages.guidesPage.pricingCta}
             </a>
           </li>
           <li>
@@ -206,7 +206,6 @@ const faqMessages = {
             prompt: messages.journey.priceForType.prompt,
             label: messages.journey.priceForType.label,
             href: pricingPath(locale, persistVenueType),
-            bind: 'pricing',
           },
         ]}
       />

@@ -242,6 +242,11 @@ export type Messages = {
     sessions: { title: string; description: string }
     cash: { title: string; description: string }
   }
+  billiardsPreview: {
+    tableName: string
+    pricingLink: string
+    workflow: Messages['workflow']
+  }
   demoPromise: {
     eyebrow: string
     title: string

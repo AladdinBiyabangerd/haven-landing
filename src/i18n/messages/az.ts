@@ -207,6 +207,25 @@ export const az: Messages = {
     sessions: { title: 'Sessiyanı başladın', description: 'Qonaq gələndə sessiyanı başladın və qalan vaxtı izləyin.' },
     cash: { title: 'Ödənişi qeyd edin', description: 'Sessiya bitəndə ödənişi kassada nağd və ya kartla qeyd edin.' },
   },
+  billiardsPreview: {
+    tableName: 'Masa',
+    pricingLink: 'Bilyard planlarını müqayisə edin',
+    workflow: {
+      heading: 'Bilyard klubunda bir növbə necə işləyir?',
+      schedule: {
+        title: 'Masanı bron edin',
+        description: 'Boş masanı seçin. Klubun gündüz, gecə və həftəsonu üçün qoyduğu saatlıq tariflər sessiyanın hesablanmasında tətbiq olunur.',
+      },
+      sessions: {
+        title: 'Oyun vaxtını uzadın',
+        description: 'Qonaq oyuna davam edirsə, eyni sessiyanı uzadın. Keçən vaxtı və hesabı paneldə görün.',
+      },
+      cash: {
+        title: 'Ödənişi kassada qeyd edin',
+        description: 'Oyunun sonunda masa vaxtının və əlavə satışın ödənişini nağd və ya kartla kassaya yazın.',
+      },
+    },
+  },
   demoPromise: {
     eyebrow: 'Demo',
     title: 'Tanışlıq zəngində',
@@ -422,7 +441,7 @@ export const az: Messages = {
       },
       {
         slug: 'billiards',
-        title: 'Bilyard klubu proqramı',
+        title: 'Bilyard klubu üçün rezervasiya və kassa',
         desc: 'Masa/otaq, vaxt və canlı oyun sessiyası.',
       },
       {

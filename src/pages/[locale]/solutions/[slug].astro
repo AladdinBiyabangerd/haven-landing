@@ -6,6 +6,7 @@ import { loadPricedMessages } from '@/i18n'
 import { getSolution, getSolutions, SOLUTION_SLUGS } from '@/data/solutions'
 import { getAltGuidesForSolution, getGuideForSolution } from '@/data/guides'
 import { SOLUTION_SHOT_MAP, SOLUTION_EXTRA_SHOT_MAP } from '@/lib/productShots'
+import ProductWorkflow from '@/components/ProductWorkflow.astro'
 import ProductShot from '@/components/ProductShot.astro'
 import CtaBanner from '@/components/CtaBanner.astro'
 import NextThought from '@/components/NextThought.astro'
@@ -39,6 +40,23 @@ if (!solutionRaw) {
   return Astro.redirect(localePath(locale, '/solutions'))
 }
 const solution = applyCatalogPricesDeep(solutionRaw, locale)
+const billiardsPreview = solution.slug === 'billiards' ? messages.billiardsPreview : undefined
+
+const workflowMessages = billiardsPreview
+  ? {
+      ...messages,
+      workflow: billiardsPreview.workflow,
+      scheduleMock: {
+        ...messages.scheduleMock,
+        rooms: {
+          vip1: `${billiardsPreview.tableName} 1`,
+          karaoke2: `${billiardsPreview.tableName} 2`,
+          vip2: `${billiardsPreview.tableName} 3`,
+        },
+      },
+      sessionsMock: { ...messages.sessionsMock, roomLabel: `${billiardsPreview.tableName} 1` },
+    }
+  : undefined
 
 const related = getSolutions(locale).filter((item) => solution.related.includes(item.slug))
 const relatedGuide = getGuideForSolution(locale, solution.slug)
@@ -89,7 +107,7 @@ const faqMessages = {
           <p class="eyebrow">{messages.nav.solutions}</p>
           <h1 class="type-page-title">{solution.h1}</h1>
           {
-            offerPrice ? (
+            offerPrice && !billiardsPreview ? (
               <p class="price-chip">
                 <a href={localePath(locale, `/pricing#${solution.slug}`)} data-pricing-type={solution.slug}>
                   {offerPrice.label}
@@ -98,7 +116,19 @@ const faqMessages = {
             ) : null
           }
           <p class="lead">{solution.intro}</p>
-          {persistVenueType && (
+          {billiardsPreview ? (
+            <div class="sol-hero__actions">
+              {offerPrice && <p class="sol-hero__price">{offerPrice.label}</p>}
+              <div class="sol-hero__links">
+                <a class="btn sol-hero__trial" href={trialSignupUrl('solution-hero')} data-track-placement="trial">
+                  {messages.hero.ctaTrial}
+                </a>
+                <a class="link-inline" href={pricingPath(locale, solution.slug)}>
+                  {billiardsPreview.pricingLink}
+                </a>
+              </div>
+            </div>
+          ) : persistVenueType && (
             <a class="btn sol-hero__trial" href={trialSignupUrl('solution-hero')} data-track-placement="trial">
               {messages.hero.ctaTrial}
             </a>
@@ -112,7 +142,11 @@ const faqMessages = {
           ) : null
         }
       </div>
+    </div>
 
+    {workflowMessages && <ProductWorkflow locale={locale} messages={workflowMessages} />}
+
+    <div class="container">
       <div class="narrow">
         <section aria-labelledby="how-title">
           <h2 id="how-title" class="sub">{solution.howTitle}</h2>
@@ -305,7 +339,6 @@ const faqMessages = {
               prompt: messages.journey.priceForType.prompt,
               label: messages.journey.priceForType.label,
               href: pricingPath(locale, persistVenueType),
-              bind: 'pricing',
             },
             ...(relatedGuide
               ? [
@@ -402,6 +435,25 @@ const faqMessages = {
   .sol-hero__trial:hover,
   .sol-hero__trial:focus-visible {
     background: var(--accent-deep);
+  }
+  .sol-hero__actions {
+    display: grid;
+    gap: calc(var(--gap) / 2);
+    margin-top: var(--gap);
+  }
+  .sol-hero__price {
+    margin: 0;
+    font-weight: 800;
+    font-size: var(--text-xl);
+  }
+  .sol-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap);
+  }
+  .sol-hero__links .sol-hero__trial {
+    margin-top: 0;
   }
   .sol-hero__visual {
     min-width: 0;

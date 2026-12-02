@@ -338,12 +338,6 @@ const PLAN_FEATURE_PREVIEW = 5
       if (valid.has(hash)) return hash
       const query = new URLSearchParams(location.search).get('type')
       if (query && valid.has(query)) return query
-      try {
-        const stored = sessionStorage.getItem(storageKey)
-        if (stored && valid.has(stored)) return stored
-      } catch {
-        /* ignore */
-      }
       return ''
     }
 

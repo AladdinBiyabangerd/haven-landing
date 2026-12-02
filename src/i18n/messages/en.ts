@@ -207,6 +207,25 @@ export const en: Messages = {
     sessions: { title: 'Start a session', description: 'Start the session when guests arrive and see how much time is left.' },
     cash: { title: 'Record the payment', description: 'When the session ends, record a cash or card payment at checkout.' },
   },
+  billiardsPreview: {
+    tableName: 'Table',
+    pricingLink: 'Compare billiards plans',
+    workflow: {
+      heading: 'A shift at a billiards club',
+      schedule: {
+        title: 'Book a table',
+        description: 'Choose an available table. The session uses the hourly rates your club sets for daytime, evenings, and weekends.',
+      },
+      sessions: {
+        title: 'Extend a game',
+        description: 'Keep the same session open when guests want to play longer. See elapsed time and charges in the panel.',
+      },
+      cash: {
+        title: 'Record payment at checkout',
+        description: 'When the game ends, record cash or card payment for table time and extras at checkout.',
+      },
+    },
+  },
   demoPromise: {
     eyebrow: 'Demo',
     title: 'What we show',
@@ -422,7 +441,7 @@ export const en: Messages = {
       },
       {
         slug: 'billiards',
-        title: 'Billiards club software',
+        title: 'Booking and checkout for billiards clubs',
         desc: 'Tables/rooms, time, and live play sessions.',
       },
       {
