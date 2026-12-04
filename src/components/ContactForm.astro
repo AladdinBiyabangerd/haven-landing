@@ -314,6 +314,11 @@ const phoneDisplay = formatPhone(SITE.contactPhone)
         if (!body || body.ok !== true) throw new Error('fail')
         status.textContent = successMsg
         status.dataset.state = 'ok'
+        window.gtag?.('event', 'conversion', {
+          send_to: 'AW-18589434821/TAH7CITMgcUdEMWHkaBF',
+          value: 1.0,
+          currency: 'USD',
+        })
         if (typeof window.heseloTrack === 'function') {
           window.heseloTrack('generate_lead', {
             method: 'form',
