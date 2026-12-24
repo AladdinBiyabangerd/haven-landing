@@ -30,7 +30,7 @@ export const solutionsAz: SolutionCopy[] = [
     h1: 'Bilyard klubu proqramı və idarəetmə sistemi',
     seoTitle: 'Bilyard klubu proqramı — masa, tarif, kassa | Heselo',
     seoDescription:
-      'Bilyard klubu proqramı: masa taymeri, rezerv, pauza, gecə-gündüz tarif və kassa bir paneldə. {billiards} {currency}/aydan — pulsuz demo.',
+      'Bilyard zalınızda masaları bron edin, oyun vaxtını izləyin və gecə tarifini tətbiq edin. Bar sifarişləri eyni hesabda. Ayda {billiards} {currency}-dən.',
     keywords: [
       'bilyard klubu proqramı',
       'bilyard klub idarəetmə proqramı',
@@ -306,10 +306,10 @@ export const solutionsAz: SolutionCopy[] = [
   {
     slug: 'gaming',
     shortTitle: 'Oyun klubu',
-    h1: 'Oyun klubu (PS) idarəetmə sistemi',
-    seoTitle: 'Oyun klubu proqramı və PS klub idarəetmə sistemi | Heselo',
+    h1: 'PlayStation və oyun klubları üçün idarəetmə proqramı',
+    seoTitle: 'PlayStation klub proqramı — bron, oyun vaxtı və kassa | Heselo',
     seoDescription:
-      'PS, konsol və PC stansiya rezervasiyası, canlı sessiya, kassa və anbar — oyun klubu proqramı bir paneldə. Pulsuz demo.',
+      'PS klubunuzda stansiyaları bron edin, oyun vaxtını və bar satışını bir hesabda görün. Tariflər ayda {gaming} {currency}-dən başlayır.',
     keywords: [
       'oyun klubu proqramı',
       'ps klub proqramı',
@@ -319,7 +319,7 @@ export const solutionsAz: SolutionCopy[] = [
       'playstation kafe proqramı',
     ],
     intro:
-      'Oyun və PS klublarında stansiya və ya masa saatla işləyir; bron, canlı oyun və kassa eyni vaxtda gedir. Oyun klubu idarəetmə sistemi stansiya cədvəlini canlı sessiya ilə birləşdirməlidir — lövhə və taymer kifayət etmir. iiko axtaranlar üçün qeyd: Heselo mətbəx POS-u deyil. Sadə PS taymer axtaranlar üçün isə stansiya vaxtının satışı burada bir yerdədir.',
+      'Administrator boş konsolu cədvəldən seçir və oyun başlayanda taymeri işə salır. Müştəri vaxtı uzatsa və ya içki alsa, hər iki məbləği eyni hesabda görür.',
     whoTitle: 'Kimlər üçündür?',
     whoBody:
       'PlayStation klubları, konsol launjları, PC klubları və qarışıq oyun məkanları — stansiya/masa rezervasiyası, canlı sessiya və kassa lazım olan yerlər üçün.',
@@ -333,6 +333,15 @@ export const solutionsAz: SolutionCopy[] = [
     howTitle: 'Heselo oyun klubu üçün nə verir?',
     howBody:
       'Heselo stansiya və masaları eyni cədvəldə saxlayır. Bron cədvəldədir; oyun başlayanda canlı sessiya açılır. Məhsul satışı və ödəniş eyni qeyddədir — kassa növbəni bağlayır, anbar qəlyanaltı və içkini izləyir.',
+    sections: [
+      {
+        id: 'session-example',
+        title: 'PS klubunda 90 dəqiqəlik oyunun hesabı',
+        paragraphs: [
+          'Məsələn, saatı 6 AZN olan stansiyada bir saatlıq oyunu 30 dəqiqə uzadan qonaq vaxt üçün 9 AZN ödəyir. 2 AZN-lik içki ilə yekun məbləğ 11 AZN olur. Bu nümunədə vaxt dəqiqə ilə hesablanır.',
+        ],
+      },
+    ],
     featuresTitle: 'Oyun klubu üçün funksiyalar',
     features: [
       {
@@ -391,7 +400,7 @@ export const solutionsAz: SolutionCopy[] = [
     h1: 'Antikafe proqramı və idarəetmə sistemi',
     seoTitle: 'Antikafe proqramı — vaxt uçotu, dəqiqəlik tarif və kassa | Heselo',
     seoDescription:
-      'Antikafe üçün bulud proqram: qonaq vaxtının uçotu, dəqiqəlik və saatlıq tarif, paket və stop-çek, çay/qəlyanaltı eyni hesabda, kassa növbəsi. Ayda {antikafe} {currency}-dən, pulsuz demo.',
+      'Antikafedə qonaqların vaxtını izləyin, dəqiqəlik tarif və sessiya limiti təyin edin. Vaxt və bar satışı eyni hesabda. Ayda {antikafe} {currency}-dən.',
     keywords: [
       'antikafe proqramı',
       'antikafe idarəetmə sistemi',
@@ -429,7 +438,7 @@ export const solutionsAz: SolutionCopy[] = [
         title: 'Vaxta görə ödəniş: dəqiqəlik, saatlıq, paket və stop-çek',
         paragraphs: [
           'Antikafedə üç əsas model var: dəqiqəlik haqq (qısa vizitlər üçün ədalətli), saatlıq haqq (sadə hesablama) və stop-çek — müəyyən hədddən sonra vaxt məbləği artmır. Paketlər isə məsələn “3 saat” və ya “günlük” kimi əvvəlcədən satılan bloklardır. Heselo-da bu qaydaları paneldə qurursunuz; canlı sessiyada məbləğ avtomatik yenilənir.',
-          'Nümunə (öz tarifinizlə dəyişin): ilk saat 5 {currency}, sonrası dəqiqəlik 0,08 {currency}, günlük stop-çek 15 {currency}. Qonaq 2 saat 20 dəqiqə qalıbsa, sistem saat + dəqiqə hissəsini hesablayır; stop-çek həddinə çatıbsa, vaxt məbləği o hədddən yuxarı getmir. Çay və qəlyanaltı ayrıca sətir kimi eyni hesaba düşür.',
+          'Məsələn, ilk saat 5 AZN, hər əlavə dəqiqə 0,08 AZN, bir sessiya üzrə vaxt limiti isə 15 AZN-dir. 2 saat 20 dəqiqə üçün hesab 5 + 80 × 0,08 = 11,40 AZN edir. Əlavə qonaq haqqı və bar sifarişləri bu limitə daxil deyil.',
           'Tarif və zərərsizlik hesablamasını addım-addım “Antikafe icarə və saat haqqı hesablama” bələdçisində açırıq — orada kirayə, maaş və qonaq-saat düsturu var.',
         ],
       },
@@ -519,7 +528,7 @@ export const solutionsAz: SolutionCopy[] = [
       },
       {
         q: 'Dəqiqəlik tarif və stop-çek necə qurulur?',
-        a: 'Paneldə yer tipinə tarif qaydası təyin edirsiniz: dəqiqəlik və ya saatlıq haqq, paket və günlük stop-çek (vaxt məbləğinin tavanı). Canlı sessiyada sistem məbləği bu qaydalara görə yeniləyir; çay və qəlyanaltı ayrıca sətir kimi əlavə olunur.',
+        a: 'Paneldə yer tipinə tarif qaydası təyin edirsiniz: dəqiqəlik və ya saatlıq haqq, paket və sessiya üzrə stop-çek (vaxt məbləğinin tavanı). Canlı sessiyada sistem məbləği bu qaydalara görə yeniləyir; çay və qəlyanaltı ayrıca sətir kimi əlavə olunur.',
       },
       {
         q: 'İlk saat sabit, sonrası dəqiqəlik hesablamaq olar?',

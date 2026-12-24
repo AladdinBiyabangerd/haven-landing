@@ -119,9 +119,9 @@ export const guidesEn: GuideCopy[] = [
     slug: 'karaoke-room-booking',
     shortTitle: 'Karaoke room booking',
     h1: 'How are karaoke rooms booked?',
-    seoTitle: 'How does karaoke room booking work? | Heselo',
+    seoTitle: 'Karaoke room booking without double bookings | Heselo',
     seoDescription:
-      'How do the schedule, sessions, extra sales, and cash connect when booking karaoke rooms? A practical operations guide.',
+      'Follow a karaoke booking from the first call to checkout. See how to keep one room calendar, extend a session and add drinks to the same bill.',
     keywords: [
       'karaoke room booking',
       'karaoke management system',

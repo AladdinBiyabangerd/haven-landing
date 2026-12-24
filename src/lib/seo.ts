@@ -18,6 +18,7 @@ import {
   founderSameAs,
   localePath,
   localeUrl,
+  publicContactEmail,
   phoneE164,
   SITE,
   siteSameAs,
@@ -252,7 +253,7 @@ export function buildJsonLdGraph(
         width: 512,
         height: 512,
       },
-      email: SITE.contactEmail,
+      email: publicContactEmail(),
       description: messages.site.description,
       founder: { '@id': founderId },
       ...(siteSameAs().length > 0 ? { sameAs: siteSameAs() } : {}),
@@ -269,7 +270,7 @@ export function buildJsonLdGraph(
             },
       contactPoint: {
         '@type': 'ContactPoint',
-        email: SITE.contactEmail,
+        email: publicContactEmail(),
         telephone: phoneE164(),
         contactType: 'sales',
         availableLanguage: ['az', 'en', 'ru'],
@@ -310,6 +311,7 @@ export function buildJsonLdGraph(
         : {}),
       ...(input.article
         ? {
+            image: absoluteUrl(SITE.ogImage.path),
             datePublished: input.article.datePublished,
             dateModified: input.article.dateModified || input.article.datePublished,
             author: { '@id': founderId },

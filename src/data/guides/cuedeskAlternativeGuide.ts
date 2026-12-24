@@ -2,7 +2,7 @@ import type { Locale } from '@/i18n/config'
 import type { GuideCopy } from './types'
 
 const PUBLISHED = '2026-10-17'
-const MODIFIED = '2026-10-19'
+const MODIFIED = '2026-12-24'
 const relatedSolutions: GuideCopy['relatedSolutions'] = ['billiards', 'reservations', 'pos']
 
 const guides: Record<
@@ -23,7 +23,7 @@ const guides: Record<
       'bilyard idarəetmə sistemi',
     ],
     intro:
-      'CueDesk beynəlxalq bazarda snuker və bilyard klubları üçün tanınır: dəqiqəlik hesab, QR üzvlük və çoxfilial maliyyə izolyasiyası tez-tez qeyd olunur. Azərbaycanda klub sahibi çox vaxt başqa sual verir — açıq qiymət, AZ/RU dil və bulud panel planşetdə işləyirmi? Bu bələdçi CueDesk kateqoriyasını Heselo ilə dürüst müqayisə edir.',
+      'CueDesk beynəlxalq bazarda snuker və bilyard klubları üçün tanınır: dəqiqəlik hesab, QR üzvlük və iki filial üzrə ayrı maliyyə uçotu tez-tez qeyd olunur. Azərbaycanda klub sahibi çox vaxt başqa sual verir — açıq qiymət, AZ/RU dil və bulud panel planşetdə işləyirmi? Bu bələdçi CueDesk kateqoriyasını Heselo ilə dürüst müqayisə edir.',
     sections: [
       {
         id: 'when-heselo',
@@ -42,26 +42,26 @@ const guides: Record<
         id: 'when-cuedesk',
         title: 'CueDesk nə vaxt qala bilər?',
         paragraphs: [
-          'Çoxmərkəzli şəbəkə, QR üzvlük check-in/check-out və iOS/Android idarəetmə paneli sizin üçün mütləqdirsə, CueDesk kateqoriyasını ayrıca qiymətləndirin. Heselo hazırda QR üzvlük check-in təklif etmir — bunu gizlətmirik.',
+          'İki filialın idarə edilməsi, QR üzvlük check-in/check-out və iOS/Android idarəetmə paneli sizin üçün mütləqdirsə, CueDesk kateqoriyasını ayrıca qiymətləndirin. Heselo hazırda QR üzvlük check-in təklif etmir — bunu gizlətmirik.',
         ],
       },
       {
         id: 'comparison',
         title: 'CueDesk və Heselo — müqayisə',
         paragraphs: [
-          'CueDesk açıq tək plan və 7 gün trial göstərir (cuedesk.app/pricing, 18.10.2026); məbləği onların saytında yoxlayın. Heselo qiyməti katalog API-dən gəlir.',
+          'CueDesk açıq tək plan və 7 gün trial göstərir (cuedesk.app/pricing, 18.10.2026); məbləği onların saytında yoxlayın. Heselo tarifləri qiymətlər səhifəsindədir.',
         ],
         table: {
           headers: ['Aspekt', 'CueDesk', 'Heselo'],
           rows: [
             ['Əsas fokus', 'Snuker/bilyard, mobil, QR üzvlük', 'Otaq/masa vaxtı + klub kassası'],
             ['Platforma', 'Web + iOS/Android', 'Web / bulud'],
-            ['QR üzvlük', 'Tez-tez bəli', 'Xeyr'],
+            ['QR üzvlük', 'Bəli', 'Xeyr'],
             ['Rezervasiya + canlı sessiya', 'Kateqoriyada var', 'Bəli'],
             ['Bar / sessiya hesabı', 'Bəli (tək plan)*', 'Bəli'],
             ['Qiymət', 'Açıq tək plan, 7 gün trial*', '{billiards} {currency}/aydan'],
             ['Dillər', 'Açıq deyil*', 'AZ, EN, RU'],
-            ['Ən yaxşı uyğunluq', 'Çoxfilial + QR üzvlük', 'AZ/CIS klub, AZ/EN/RU + qarışıq məkan'],
+            ['Ən yaxşı uyğunluq', '2 filialadək + QR üzvlük', 'AZ/CIS klub, AZ/EN/RU + qarışıq məkan'],
           ],
         },
       },
@@ -84,7 +84,7 @@ const guides: Record<
       },
       {
         q: 'CueDesk qiymətini necə müqayisə edim?',
-        a: 'CueDesk pricing səhifəsinə baxın (tək plan, 7 gün trial). Heselo bilyard planları katalog API / qiymətlər səhifəsindədir.',
+        a: 'CueDesk pricing səhifəsinə baxın (tək plan, 7 gün trial). Heselo bilyard planları qiymətlər səhifəsindədir.',
       },
       {
         q: 'Heselo qiyməti?',
@@ -111,7 +111,7 @@ const guides: Record<
       'billiards management software',
     ],
     intro:
-      'CueDesk is known internationally for snooker and billiards clubs: per-minute billing, QR membership, and multi-site finance isolation are often mentioned. Club owners in Azerbaijan usually ask a different set of questions — public pricing, AZ/RU languages, and whether a cloud panel works on a tablet. This guide compares the CueDesk category with Heselo honestly.',
+      'CueDesk is known internationally for snooker and billiards clubs: per-minute billing, QR membership, and separate finances for two branches are often mentioned. Club owners in Azerbaijan usually ask a different set of questions — public pricing, AZ/RU languages, and whether a cloud panel works on a tablet. This guide compares the CueDesk category with Heselo honestly.',
     sections: [
       {
         id: 'when-heselo',
@@ -130,26 +130,26 @@ const guides: Record<
         id: 'when-cuedesk',
         title: 'When should CueDesk stay?',
         paragraphs: [
-          'If a multi-site network, QR membership check-in/out, and a native iOS/Android control app are mandatory, evaluate CueDesk on its own terms. Heselo does not offer QR membership check-in today — we say so openly.',
+          'If support for two branches, QR membership check-in/out, and a native iOS/Android control app are mandatory, evaluate CueDesk on its own terms. Heselo does not offer QR membership check-in today — we say so openly.',
         ],
       },
       {
         id: 'comparison',
         title: 'CueDesk vs Heselo',
         paragraphs: [
-          'CueDesk publishes a single plan with a 7-day trial (cuedesk.app/pricing, 18 Oct 2026); confirm the amount on their site. Heselo prices come from the catalog API.',
+          'CueDesk publishes a single plan with a 7-day trial (cuedesk.app/pricing, 18 Oct 2026); confirm the amount on their site. See the Heselo pricing page for current plans.',
         ],
         table: {
           headers: ['Aspect', 'CueDesk', 'Heselo'],
           rows: [
             ['Main focus', 'Snooker/billiards, mobile, QR membership', 'Room/table time + club cash'],
             ['Platform', 'Web + iOS/Android', 'Web / cloud'],
-            ['QR membership', 'Often yes', 'No'],
+            ['QR membership', 'Yes', 'No'],
             ['Booking + live session', 'In category', 'Yes'],
             ['Bar on session bill', 'Yes (single plan)*', 'Yes'],
             ['Price', 'Public single plan, 7-day trial*', 'From {billiards} {currency}/month'],
             ['Languages', 'Not stated*', 'AZ, EN, RU'],
-            ['Best fit', 'Multi-site + QR membership', 'AZ/CIS club, AZ/EN/RU + mixed venues'],
+            ['Best fit', 'Up to 2 branches + QR membership', 'AZ/CIS club, AZ/EN/RU + mixed venues'],
           ],
         },
       },
@@ -172,7 +172,7 @@ const guides: Record<
       },
       {
         q: 'How do I compare CueDesk pricing?',
-        a: 'Check CueDesk’s pricing page (single plan, 7-day trial). Heselo billiards plans are on our pricing page / catalog API.',
+        a: 'Check CueDesk’s pricing page (single plan, 7-day trial). Heselo billiards plans are on our pricing page.',
       },
       {
         q: 'What does Heselo cost?',
@@ -218,26 +218,26 @@ const guides: Record<
         id: 'when-cuedesk',
         title: 'Когда CueDesk может остаться?',
         paragraphs: [
-          'Если сеть из нескольких центров, QR check-in/out для членов и нативное iOS/Android-приложение обязательны — оценивайте CueDesk отдельно. QR-членства в Heselo сейчас нет; мы это не скрываем.',
+          'Если управление двумя филиалами, QR check-in/out для членов и нативное iOS/Android-приложение обязательны — оценивайте CueDesk отдельно. QR-членства в Heselo сейчас нет; мы это не скрываем.',
         ],
       },
       {
         id: 'comparison',
         title: 'CueDesk и Heselo — сравнение',
         paragraphs: [
-          'CueDesk публикует один план и trial 7 дней (cuedesk.app/pricing, 18.10.2026); сумму смотрите у них. Цены Heselo — из каталожного API.',
+          'CueDesk публикует один план и trial 7 дней (cuedesk.app/pricing, 18.10.2026); сумму смотрите у них. Тарифы Heselo указаны на странице цен.',
         ],
         table: {
           headers: ['Аспект', 'CueDesk', 'Heselo'],
           rows: [
             ['Фокус', 'Снукер/бильярд, мобильное, QR', 'Время стола/комнаты + касса'],
             ['Платформа', 'Web + iOS/Android', 'Web / облако'],
-            ['QR-членство', 'Часто да', 'Нет'],
+            ['QR-членство', 'Да', 'Нет'],
             ['Бронь + живой сеанс', 'В категории', 'Да'],
             ['Бар в счёт сеанса', 'Да (один план)*', 'Да'],
             ['Цена', 'Открытый один план, trial 7 дней*', 'от {billiards} {currency}/мес'],
             ['Языки', 'Не указано*', 'AZ, EN, RU'],
-            ['Лучше всего', 'Мультифилиал + QR', 'Клуб AZ/СНГ, AZ/EN/RU + смешанное заведение'],
+            ['Лучше всего', 'До двух филиалов + QR', 'Клуб AZ/СНГ, AZ/EN/RU + смешанное заведение'],
           ],
         },
       },
@@ -260,7 +260,7 @@ const guides: Record<
       },
       {
         q: 'Как сравнить цену CueDesk?',
-        a: 'Смотрите страницу цен CueDesk (один план, trial 7 дней). Планы Heselo — на странице цен / каталожный API.',
+        a: 'Смотрите страницу цен CueDesk (один план, trial 7 дней). Планы Heselo — на странице цен.',
       },
       {
         q: 'Сколько стоит Heselo?',

@@ -9,6 +9,7 @@ type RouteEntry = {
   priority: string
   changefreq: 'weekly' | 'monthly' | 'yearly'
   guideSlug?: string
+  lastmod?: string
 }
 
 const ROUTES: RouteEntry[] = [
@@ -17,6 +18,7 @@ const ROUTES: RouteEntry[] = [
   { path: 'solutions/', priority: '0.9', changefreq: 'weekly' },
   ...SOLUTION_SLUGS.map((slug) => ({
     path: `solutions/${slug}/`,
+    lastmod: ['gaming', 'billiards', 'antikafe'].includes(slug) ? '2026-12-24' : undefined,
     priority: '0.85',
     changefreq: 'monthly' as const,
   })),
@@ -49,7 +51,7 @@ export const GET: APIRoute = () => {
 
     return LOCALES.map((locale) => {
       const loc = `${origin}/${locale}/${route.path}`
-      const lastmod = route.guideSlug ? getGuide(locale, route.guideSlug)?.dateModified : undefined
+      const lastmod = route.guideSlug ? getGuide(locale, route.guideSlug)?.dateModified : route.lastmod
       return `  <url>
     <loc>${loc}</loc>
 ${lastmod ? `    <lastmod>${lastmod}</lastmod>

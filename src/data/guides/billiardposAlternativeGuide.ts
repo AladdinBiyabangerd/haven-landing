@@ -2,7 +2,7 @@ import type { Locale } from '@/i18n/config'
 import type { GuideCopy } from './types'
 
 const PUBLISHED = '2026-10-17'
-const MODIFIED = '2026-10-19'
+const MODIFIED = '2026-12-24'
 const relatedSolutions: GuideCopy['relatedSolutions'] = ['billiards', 'pos', 'inventory']
 
 const guides: Record<
@@ -48,7 +48,7 @@ const guides: Record<
       {
         id: 'comparison',
         title: 'BilliardPOS və Heselo',
-        paragraphs: ['Qiymət və funksiya: billiardpos.net (18.10.2026). Heselo qiyməti bu saytın katalog API-sindən gəlir.'],
+        paragraphs: ['Qiymət və funksiya: billiardpos.net (18.10.2026). Heselo tariflərini qiymətlər səhifəsində yoxlaya bilərsiniz.'],
         table: {
           headers: ['Aspekt', 'BilliardPOS', 'Heselo'],
           rows: [
@@ -127,7 +127,7 @@ const guides: Record<
       {
         id: 'comparison',
         title: 'BilliardPOS vs Heselo',
-        paragraphs: ['Pricing and features: billiardpos.net (18 Oct 2026). Heselo prices come from this site’s catalog API.'],
+        paragraphs: ['Pricing and features: billiardpos.net (18 Oct 2026). See the Heselo pricing page for current plans.'],
         table: {
           headers: ['Aspect', 'BilliardPOS', 'Heselo'],
           rows: [
@@ -206,7 +206,7 @@ const guides: Record<
       {
         id: 'comparison',
         title: 'BilliardPOS и Heselo',
-        paragraphs: ['Цены и функции: billiardpos.net (18.10.2026). Цены Heselo — из каталожного API этого сайта.'],
+        paragraphs: ['Цены и функции: billiardpos.net (18.10.2026). Актуальные тарифы Heselo указаны на странице цен.'],
         table: {
           headers: ['Аспект', 'BilliardPOS', 'Heselo'],
           rows: [

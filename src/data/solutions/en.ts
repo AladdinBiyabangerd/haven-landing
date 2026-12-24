@@ -30,7 +30,7 @@ export const solutionsEn: SolutionCopy[] = [
     h1: 'Billiards club software',
     seoTitle: 'Billiards club software — tables, rates, cash | Heselo',
     seoDescription:
-      'Billiards club software with table timers, booking, pause, day/night rates and cash in one panel. From {billiards} {currency}/month — free demo.',
+      'Reserve pool tables, pause timers and apply night rates. Settle table time and bar orders on one bill. Plans from {billiards} {currency} per month.',
     keywords: [
       'billiards club software',
       'billiards club management software',
@@ -306,10 +306,10 @@ export const solutionsEn: SolutionCopy[] = [
   {
     slug: 'gaming',
     shortTitle: 'Gaming club',
-    h1: 'Gaming club management system',
-    seoTitle: 'Gaming Club Software & Management for PS Clubs | Heselo',
+    h1: 'PlayStation and gaming club management software',
+    seoTitle: 'PlayStation club software for bookings and billing | Heselo',
     seoDescription:
-      'Gaming club software for PlayStation and console clubs: station booking, live sessions, cash, and stock. Gaming management system in one panel — free demo.',
+      'Book consoles, track play time and add snacks to the same bill. Manage your gaming club from a browser. Plans start at {gaming} {currency} per month.',
     keywords: [
       'gaming club software',
       'gaming management system',
@@ -321,7 +321,7 @@ export const solutionsEn: SolutionCopy[] = [
       'iiko alternative clubs',
     ],
     intro:
-      'Gaming club software for PS and console clubs should join station booking to live sessions and cash — a timer alone is not enough. Heselo is a gaming management system for PlayStation / console clubs that sell station time; it is not a kitchen POS like iiko.',
+      'Choose a free console on the booking calendar and start a session when the players arrive. If they stay longer or order drinks, staff can settle everything on one bill.',
     whoTitle: 'Who is it for?',
     whoBody:
       'PlayStation clubs, console lounges, PC clubs, and mixed gaming venues that need station/table booking, live sessions, and cash.',
@@ -335,6 +335,15 @@ export const solutionsEn: SolutionCopy[] = [
     howTitle: 'What does Heselo give a gaming club?',
     howBody:
       'Heselo keeps stations and tables on one schedule. Bookings sit on the schedule; when play starts, a live session opens. Product sales and payments stay on the same record — cash closes the shift, and inventory tracks snacks and drinks.',
+    sections: [
+      {
+        id: 'session-example',
+        title: 'How to bill a 90-minute console session',
+        paragraphs: [
+          'Suppose a group books an hour at $6 per hour and stays another 30 minutes. With per-minute billing, play time costs $9. Add a $2 drink and the group pays $11 at checkout.',
+        ],
+      },
+    ],
     featuresTitle: 'Gaming club capabilities',
     features: [
       {
@@ -358,6 +367,10 @@ export const solutionsEn: SolutionCopy[] = [
     differBody:
       'A timer alone does not give booking history, customer cards, inventory, or cash count. Heselo helps run the club’s daily bookings, sales, and cash work in one panel.',
     faq: [
+      {
+        q: 'Can I use Heselo as a timer for PlayStation and Xbox stations?',
+        a: 'Yes. Choose the station in the browser and start a session when play begins. Staff can extend the session and add drinks to the bill. The timer tracks play time without locking the console.',
+      },
       {
         q: 'Can PC and console share one system?',
         a: 'Yes. Different station types follow the same schedule, session, and cash rules.',
@@ -391,9 +404,9 @@ export const solutionsEn: SolutionCopy[] = [
     slug: 'antikafe',
     shortTitle: 'Anti-café',
     h1: 'Anticafe & time-café software',
-    seoTitle: 'Anticafe software — time tracking, per-minute billing & cash | Heselo',
+    seoTitle: 'Anti-café software for per-minute billing | Heselo',
     seoDescription:
-      'Cloud anticafe software: guest time tracking, per-minute and hourly rates, packages and stop-check, snacks on one bill, cash shift. From {antikafe} {currency}/mo, free demo.',
+      'Track guest time, cap charges per visit and add snacks to the same bill. See how a 140-minute stay is billed. Plans from {antikafe} {currency} per month.',
     keywords: [
       'anticafe software',
       'anti-café management system',
@@ -430,8 +443,8 @@ export const solutionsEn: SolutionCopy[] = [
         id: 'billing',
         title: 'Time billing: per-minute, hourly, packages, stop-check',
         paragraphs: [
-          'Three common models: per-minute (fair for short visits), hourly (simple), and stop-check — a daily cap after which time charges stop growing. Packages are prepaid blocks such as “3 hours” or “day pass”. In Heselo you configure these rules; the live session updates the amount.',
-          'Example (replace with your rates): first hour 5 {currency}, then 0.08 {currency} per minute, daily stop-check 15 {currency}. For 2 h 20 m the system combines the hour and minute parts; once the stop-check ceiling is hit, time charges do not climb further. Tea and snacks stay separate lines on the same bill.',
+          'Three common models: per-minute (fair for short visits), hourly (simple), and stop-check — a per-session cap after which time charges stop growing. Packages are prepaid blocks such as “3 hours” or “day pass”. In Heselo you configure these rules; the live session updates the amount.',
+          'For example, charge $5 for the first hour and $0.08 per extra minute, with a $15 cap per session. A 2-hour 20-minute visit costs $5 + 80 × $0.08 = $11.40. Extra guest fees and bar orders fall outside the cap.',
           'For rent math and break-even guest-hours, see the anticafe rent and hourly fee guide.',
         ],
       },
@@ -521,7 +534,7 @@ export const solutionsEn: SolutionCopy[] = [
       },
       {
         q: 'How do per-minute rates and stop-check work?',
-        a: 'You set rate rules per place type: per-minute or hourly, packages, and a daily stop-check ceiling. The live session updates the amount; tea and snacks are separate lines on the same bill.',
+        a: 'You set rate rules per place type: per-minute or hourly, packages, and a cap on time charges per session. The live session updates the amount; tea and snacks are separate lines on the same bill.',
       },
       {
         q: 'Can the first hour be fixed, then per-minute?',
@@ -572,9 +585,9 @@ export const solutionsEn: SolutionCopy[] = [
     slug: 'lounge',
     shortTitle: 'Room lounge',
     h1: 'Room lounge management system',
-    seoTitle: 'Lounge bar management software & VIP room booking | Heselo',
+    seoTitle: 'VIP room management software for lounges | Heselo',
     seoDescription:
-      'Lounge bar management software: VIP room booking, live sessions, bar sales, cash, and inventory in one panel. For room lounges — from {lounge} {currency}/month, free demo.',
+      'Book private rooms, track extra time and add drinks to the same bill. Manage lounge bookings and payments from {lounge} {currency} per month.',
     keywords: [
       'lounge bar management software',
       'lounge bar software',

@@ -8,7 +8,7 @@ import {
   getEducationalGuides,
 } from '@/data/guides'
 import { getSolutions } from '@/data/solutions'
-import { SITE, localeUrl, phoneE164, siteUrl } from '@/lib/site'
+import { localeUrl, phoneE164, publicContactEmail, siteUrl } from '@/lib/site'
 import { offersForLocale } from '@/lib/venueOffers'
 
 export const LOCALE_NAMES: Record<Locale, string> = {
@@ -119,7 +119,7 @@ export function modulesText(locale: Locale): string {
 
 export function contactLines(): string {
   return [
-    `- Email: ${SITE.contactEmail}`,
+    `- Email: ${publicContactEmail()}`,
     `- WhatsApp / phone: ${phoneE164()}`,
     `- Contact form (demo): ${localeUrl('az', '/contact')}`,
   ].join('\n')

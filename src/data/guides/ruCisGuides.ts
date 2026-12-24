@@ -1443,7 +1443,7 @@ const catalog: CatalogEntry[] = [
             id: "snacks",
             title: "Qəlyanaltı",
             paragraphs: [
-              "Çay və peçenye daxil modelində dəyişən xərci qonaq-saata bölün — anticafe-rent-cost-calculation bələdçisinə baxın.",
+              "Çay və peçenye qiymətə daxildirsə, onların aylıq xərcini həmin ayın ümumi qonaq-saatına bölün.",
             ],
           },
           {
@@ -1478,7 +1478,7 @@ const catalog: CatalogEntry[] = [
           },
           {
             q: "İcarə hesablaması haradadır?",
-            a: "anticafe-rent-cost-calculation bələdçisi — sabit xərc və qonaq-saat.",
+            a: "Bir qonaq-saata düşən icarə haqqını tapmaq üçün aylıq icarəni ay üzrə qonaq-saatların cəminə bölün. Ətraflı nümunə aşağıdakı icarə bələdçisindədir.",
           },
           {
             q: "Proqramsız olarmı?",
@@ -1548,7 +1548,7 @@ const catalog: CatalogEntry[] = [
             id: "snacks",
             title: "Snacks",
             paragraphs: [
-              "If tea and cookies are included, split variable cost per guest-hour — see anticafe-rent-cost-calculation guide.",
+              "If tea and cookies are included, divide their monthly cost by total guest-hours for that month.",
             ],
           },
           {
@@ -1583,7 +1583,7 @@ const catalog: CatalogEntry[] = [
           },
           {
             q: "Rent calculation guide?",
-            a: "Guide slug anticafe-rent-cost-calculation — fixed costs and guest-hours.",
+            a: "Divide monthly rent by total guest-hours for the month. The linked guide on anti-café rent walks through an example.",
           },
           {
             q: "Without software?",
@@ -1657,7 +1657,7 @@ const catalog: CatalogEntry[] = [
             id: "snacks",
             title: "Снеки",
             paragraphs: [
-              "Если чай и печенье «включены», делите переменную cost на госте-час — см. гайд anticafe-rent-cost-calculation.",
+              "Если чай и печенье входят в тариф, разделите затраты на них за месяц на число госте-часов за тот же период.",
               "Отдельная продажа снеков удобнее для маржи, но тогда бар должен попадать в тот же счёт, что и время — иначе касса и склад расходятся.",
             ],
           },
@@ -1695,7 +1695,7 @@ const catalog: CatalogEntry[] = [
           },
           {
             q: "Где расчёт аренды?",
-            a: "Статья anticafe-rent-cost-calculation — фиксированные расходы и госте-часы.",
+            a: "Разделите месячную аренду на число госте-часов за месяц. Пример есть в руководстве по расчёту аренды антикафе ниже.",
           },
           {
             q: "Можно без программы?",
@@ -1722,7 +1722,7 @@ export function ruCisGuides(locale: Locale): GuideCopy[] {
     slug: entry.slug as GuideCopy['slug'],
     ...entry.copy[locale],
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: entry.slug === 'how-to-open-anticafe' ? '2026-12-24' : PUBLISHED,
     relatedSolutions: entry.relatedSolutions,
   }))
 }

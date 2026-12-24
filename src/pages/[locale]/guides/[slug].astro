@@ -14,7 +14,7 @@ import {
 import { getSolution } from '@/data/solutions'
 import { applyCatalogPricesDeep } from '@/lib/catalogCopy'
 import { formatDate } from '@/lib/format'
-import { localePath, trialSignupUrl } from '@/lib/site'
+import { FOUNDER, localePath, trialSignupUrl } from '@/lib/site'
 import { contactPath, pricingPath } from '@/lib/journey'
 import { isVenueOfferSlug, loadVenueOffers, VENUE_STORAGE_KEY } from '@/lib/venueOffers'
 
@@ -37,6 +37,7 @@ if (!guideRaw) {
 }
 const guide = applyCatalogPricesDeep(guideRaw, locale)
 
+const authorLabel = { az: 'Müəllif', en: 'Author', ru: 'Автор' }[locale]
 const related = guide.relatedSolutions
   .map((s) => getSolution(locale, s))
   .filter(Boolean)
@@ -82,7 +83,9 @@ const faqMessages = {
         <h1 class="type-page-title">{guide.h1}</h1>
         <p class="lead">{guide.intro}</p>
         <p class="meta type-meta">
-          {messages.guidesPage.updatedLabel}{' '}
+          {authorLabel}{' '}
+          <a class="link-inline" href={localePath(locale, '/about')}>{FOUNDER.name}</a>
+          {' · '}{messages.guidesPage.updatedLabel}{' '}
           <time datetime={guide.dateModified}>{formatDate(guide.dateModified, locale)}</time>
         </p>
       </header>
@@ -168,7 +171,7 @@ const faqMessages = {
               {messages.trial.cta}
             </a>
           </li>
-          {guide.slug === 'billiards-hourly-rates' && (
+          {['billiards-hourly-rates', 'anticafe-rent-cost-calculation', 'karaoke-club-business-plan'].includes(guide.slug) && (
             <li>
               <a class="link-inline" href={localePath(locale, '/tools/tariff-calculator')}>
                 {messages.footer.toolTariffCalculator}

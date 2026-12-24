@@ -159,7 +159,7 @@ const faqMessages = {
         <section aria-labelledby="how-title">
           <h2 id="how-title" class="sub">{solution.howTitle}</h2>
           <p class="body">{solution.howBody}</p>
-          {solution.slug === 'billiards' && (
+          {['billiards', 'gaming', 'antikafe'].includes(solution.slug) && (
             <p class="body">
               <a class="link-inline" href={localePath(locale, '/tools/tariff-calculator')}>
                 {messages.footer.toolTariffCalculator}

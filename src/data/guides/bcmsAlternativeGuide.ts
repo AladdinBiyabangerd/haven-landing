@@ -2,7 +2,7 @@ import type { Locale } from '@/i18n/config'
 import type { GuideCopy } from './types'
 
 const PUBLISHED = '2026-10-17'
-const MODIFIED = '2026-10-19'
+const MODIFIED = '2026-12-24'
 const relatedSolutions: GuideCopy['relatedSolutions'] = ['billiards', 'pos', 'reservations']
 
 const guides: Record<
@@ -51,7 +51,7 @@ const guides: Record<
             ['Platforma', 'Windows 10/11', 'Web / bulud'],
             ['Quraşdırma', 'Desktop / Store', 'Brauzer hesabı'],
             ['Rezervasiya + canlı zal', 'Açıq siyahıda yox*', 'Bəli'],
-            ['Dillər', 'Vendor-dan asılı', 'AZ, EN, RU'],
+            ['Dillər', 'EN, DE, ZH, EL, ID, JA, TH, VI (Microsoft Store)', 'AZ, EN, RU'],
             ['Qiymət', 'Pulsuz yükləmə + abunə*', '{billiards} {currency}/aydan'],
           ],
         },
@@ -115,7 +115,7 @@ const guides: Record<
             ['Platform', 'Windows 10/11', 'Web / cloud'],
             ['Install', 'Desktop / Store', 'Browser account'],
             ['Booking + live floor', 'Not listed*', 'Yes'],
-            ['Languages', 'Vendor-dependent', 'AZ, EN, RU'],
+            ['Languages', 'EN, DE, ZH, EL, ID, JA, TH, VI (Microsoft Store)', 'AZ, EN, RU'],
             ['Price', 'Free download + subscription*', 'From {billiards} {currency}/month'],
           ],
         },
@@ -179,7 +179,7 @@ const guides: Record<
             ['Платформа', 'Windows 10/11', 'Web / облако'],
             ['Установка', 'Desktop / Store', 'Аккаунт в браузере'],
             ['Бронь + живой зал', 'Не указано*', 'Да'],
-            ['Языки', 'Зависит от вендора', 'AZ, EN, RU'],
+            ['Языки', 'EN, DE, ZH, EL, ID, JA, TH, VI (Microsoft Store)', 'AZ, EN, RU'],
             ['Цена', 'Бесплатная загрузка + подписка*', 'от {billiards} {currency}/мес'],
           ],
         },

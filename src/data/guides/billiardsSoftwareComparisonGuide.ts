@@ -2,7 +2,7 @@ import type { Locale } from '@/i18n/config'
 import type { GuideCopy } from './types'
 
 const PUBLISHED = '2026-10-17'
-const MODIFIED = '2026-10-19'
+const MODIFIED = '2026-12-24'
 const relatedSolutions: GuideCopy['relatedSolutions'] = ['billiards', 'reservations', 'pos']
 
 /**
@@ -28,13 +28,13 @@ const guides: Record<
       'CueDesk BilliardPOS',
     ],
     intro:
-      'Bilyard klubu üçün proqram axtarışı adətən eyni suallara gətirir: masa taymeri varmı, gecə tarifi qurmaq olurmu, bar hesabı sessiyaya düşürmü, işıq relye lazımdırmı? Bu səhifə tez adı çəkilən beynəlxalq və regional həlləri bir cədvəldə toplayır. Affiliate link yoxdur; rəqiblərin güclü tərəflərini gizlətmirik. Heselo öz panellimizdir — boşluqlar (relye yox, QR üzvlük yox) açıq yazılıb.',
+      'Bilyard klubu üçün proqram axtarışı adətən eyni suallara gətirir: masa taymeri varmı, gecə tarifi qurmaq olurmu, bar hesabı sessiyaya düşürmü, işıq relye lazımdırmı? Bu səhifə tez adı çəkilən beynəlxalq və regional həlləri bir cədvəldə toplayır. Affiliate link yoxdur; rəqiblərin güclü tərəflərini gizlətmirik. Heselo öz panelimizdir — boşluqlar (relye yox, QR üzvlük yox) açıq yazılıb.',
     sections: [
       {
         id: 'how-to-read',
         title: 'Cədvəli necə oxumaq',
         paragraphs: [
-          '«Bəli» o deməkdir ki, vendorun açıq materiallarında funksiya təsdiqlənir. «Xeyr» Heselo üçün dürüst mənfi cavabdır (işıq relye). Rəqib qiymətləri onların saytındakı açıq rəqəmlərdir (yoxlanıb: 18.10.2026); Heselo qiyməti bu saytın katalog API-sindən gəlir. Marka adları müvafiq sahiblərinə aiddir — əlaqə və ya təsdiq yoxdur.',
+          '«Bəli» o deməkdir ki, vendorun açıq materiallarında funksiya təsdiqlənir. «Xeyr» Heselo üçün dürüst mənfi cavabdır (işıq relye). Rəqib qiymətləri onların saytındakı açıq rəqəmlərdir (yoxlanıb: 18.10.2026); Heselo tariflərini qiymətlər səhifəsində yoxlaya bilərsiniz. Marka adları müvafiq sahiblərinə aiddir — əlaqə və ya təsdiq yoxdur.',
         ],
       },
       {
@@ -48,7 +48,7 @@ const guides: Record<
         id: 'table',
         title: 'Əsas funksiyaların müqayisəsi',
         paragraphs: [
-          'Mənbələr: cuedesk.app, billiardpos.net, biliardo.kz, Microsoft Store BCMS (yoxlama: 18.10.2026). Exact paket hədləri dəyişə bilər — son qərardan əvvəl vendor-u soruşun. Heselo Kiçik planı — 6 masa həddi; limitlər qiymətlər səhifəsindədir.',
+          'Mənbələr: cuedesk.app, billiardpos.net, biliardo.kz, Microsoft Store BCMS (yoxlama: 18.10.2026). Paket limitləri dəyişə bilər. Seçim etməzdən əvvəl onları xidmət təminatçısı ilə dəqiqləşdirin. Heselo Kiçik planı — 6 masa həddi; limitlər qiymətlər səhifəsindədir.',
         ],
         table: {
           headers: ['Xüsusiyyət', 'Heselo', 'CueDesk', 'BilliardPOS', 'BCMS', 'Biliardo.kz'],
@@ -57,7 +57,7 @@ const guides: Record<
             ['Rezervasiya + canlı sessiya', 'Bəli', 'Bəli*', 'Bəli*', 'Açıq siyahıda yox*', 'Bəli*'],
             ['Bar / kafe sessiya hesabına', 'Bəli', 'Bəli (tək plan)*', 'Bəli', 'Bəli*', 'Bəli'],
             ['Platforma', 'Web/bulud', 'Web + iOS/Android', 'Web/bulud', 'Windows', 'Windows + web kabinet'],
-            ['İşıq relye', 'Xeyr', 'Xeyr*', 'Bəli (ESP32 IP)*', 'Xeyr*', 'Bəli (USB dəst)*'],
+            ['İşıq relye', 'Xeyr', 'Qeyd olunmayıb*', 'Bəli (ESP32 IP)*', 'Qeyd olunmayıb*', 'Bəli (USB dəst)*'],
             [
               'Qiymət',
               '{billiards}–{billiardsHigh} {currency}',
@@ -66,7 +66,7 @@ const guides: Record<
               'Pulsuz yükləmə + abunə*',
               '1000–2500 ₸/masa/ay*',
             ],
-            ['AZ / RU dil', 'Bəli', 'Açıq deyil*', 'Vendor*', 'Vendor*', 'RU, KZ*'],
+            ['AZ / RU dil', 'Bəli', 'Açıq deyil*', 'Vendor*', 'Xeyr (Microsoft Store)', 'RU, KZ*'],
           ],
         },
       },
@@ -88,7 +88,7 @@ const guides: Record<
         id: 'sources',
         title: 'Mənbələr',
         paragraphs: [
-          'CueDesk: cuedesk.app (why-us, pricing). BilliardPOS: billiardpos.net/en. Biliardo.kz: biliardo.kz. BCMS: Microsoft Store «Billiards Club Management System». Heselo qiyməti: heselo.online qiymətlər səhifəsi / katalog API. Yoxlama tarixi: 18.10.2026.',
+          'CueDesk: cuedesk.app (why-us, pricing). BilliardPOS: billiardpos.net/en. Biliardo.kz: biliardo.kz. BCMS: Microsoft Store «Billiards Club Management System». Heselo qiyməti: heselo.online qiymətlər səhifəsi. Yoxlama tarixi: 18.10.2026.',
         ],
       },
       {
@@ -135,7 +135,7 @@ const guides: Record<
         id: 'how-to-read',
         title: 'How to read the table',
         paragraphs: [
-          '“Yes” means the feature is confirmed in the vendor’s public materials. “No” for Heselo is an honest negative (light relay). Competitor prices are the figures published on their sites (checked 18 Oct 2026); Heselo prices come from this site’s catalog API. Brand names belong to their owners — no affiliation.',
+          '“Yes” means the feature is confirmed in the vendor’s public materials. “No” for Heselo is an honest negative (light relay). Competitor prices are the figures published on their sites (checked 18 Oct 2026); See the Heselo pricing page for current plans. Brand names belong to their owners — no affiliation.',
         ],
       },
       {
@@ -158,7 +158,7 @@ const guides: Record<
             ['Booking + live session', 'Yes', 'Yes*', 'Yes*', 'Not listed*', 'Yes*'],
             ['Bar on session bill', 'Yes', 'Yes (single plan)*', 'Yes', 'Yes*', 'Yes'],
             ['Platform', 'Web/cloud', 'Web + iOS/Android', 'Web/cloud', 'Windows', 'Windows + web cabinet'],
-            ['Light relay', 'No', 'No*', 'Yes (ESP32 IP)*', 'No*', 'Yes (USB kit)*'],
+            ['Light relay', 'No', 'Not listed*', 'Yes (ESP32 IP)*', 'Not listed*', 'Yes (USB kit)*'],
             [
               'Price',
               '{billiards}–{billiardsHigh} {currency}',
@@ -167,7 +167,7 @@ const guides: Record<
               'Free download + subscription*',
               '1000–2500 ₸/table/mo*',
             ],
-            ['AZ / RU language', 'Yes', 'Not stated*', 'Vendor*', 'Vendor*', 'RU, KZ*'],
+            ['AZ / RU language', 'Yes', 'Not stated*', 'Vendor*', 'No (Microsoft Store)', 'RU, KZ*'],
           ],
         },
       },
@@ -189,7 +189,7 @@ const guides: Record<
         id: 'sources',
         title: 'Sources',
         paragraphs: [
-          'CueDesk: cuedesk.app (why-us, pricing). BilliardPOS: billiardpos.net/en. Biliardo.kz: biliardo.kz. BCMS: Microsoft Store “Billiards Club Management System”. Heselo pricing: heselo.online pricing page / catalog API. Checked: 18 Oct 2026.',
+          'CueDesk: cuedesk.app (why-us, pricing). BilliardPOS: billiardpos.net/en. Biliardo.kz: biliardo.kz. BCMS: Microsoft Store “Billiards Club Management System”. Heselo pricing: heselo.online pricing page. Checked: 18 Oct 2026.',
         ],
       },
       {
@@ -236,7 +236,7 @@ const guides: Record<
         id: 'how-to-read',
         title: 'Как читать таблицу',
         paragraphs: [
-          '«Да» — функция подтверждена в открытых материалах вендора. «Нет» у Heselo — честный отказ (реле света). Цены конкурентов — цифры с их сайтов (проверка 18.10.2026); цены Heselo берутся из каталожного API этого сайта. Товарные знаки принадлежат владельцам — аффилиации нет.',
+          '«Да» — функция подтверждена в открытых материалах вендора. «Нет» у Heselo — честный отказ (реле света). Цены конкурентов — цифры с их сайтов (проверка 18.10.2026); тарифы Heselo указаны на странице цен. Товарные знаки принадлежат владельцам — аффилиации нет.',
         ],
       },
       {
@@ -259,7 +259,7 @@ const guides: Record<
             ['Бронь + живой сеанс', 'Да', 'Да*', 'Да*', 'Не указано*', 'Да*'],
             ['Бар в счёт сеанса', 'Да', 'Да (один план)*', 'Да', 'Да*', 'Да'],
             ['Платформа', 'Web/облако', 'Web + iOS/Android', 'Web/облако', 'Windows', 'Windows + web-кабинет'],
-            ['Реле света', 'Нет', 'Нет*', 'Да (ESP32 IP)*', 'Нет*', 'Да (USB-комплект)*'],
+            ['Реле света', 'Нет', 'Не указано*', 'Да (ESP32 IP)*', 'Не указано*', 'Да (USB-комплект)*'],
             [
               'Цена',
               '{billiards}–{billiardsHigh} {currency}',
@@ -268,7 +268,7 @@ const guides: Record<
               'Бесплатная загрузка + подписка*',
               '1000–2500 ₸/стол/мес*',
             ],
-            ['Языки AZ / RU', 'Да', 'Не указано*', 'Vendor*', 'Vendor*', 'RU, KZ*'],
+            ['Языки AZ / RU', 'Да', 'Не указано*', 'Vendor*', 'Нет (Microsoft Store)', 'RU, KZ*'],
           ],
         },
       },
@@ -290,7 +290,7 @@ const guides: Record<
         id: 'sources',
         title: 'Источники',
         paragraphs: [
-          'CueDesk: cuedesk.app (why-us, pricing). BilliardPOS: billiardpos.net/en. Biliardo.kz: biliardo.kz. BCMS: Microsoft Store «Billiards Club Management System». Цены Heselo: страница цен heselo.online / каталожный API. Проверка: 18.10.2026.',
+          'CueDesk: cuedesk.app (why-us, pricing). BilliardPOS: billiardpos.net/en. Biliardo.kz: biliardo.kz. BCMS: Microsoft Store «Billiards Club Management System». Цены Heselo: страница цен heselo.online. Проверка: 18.10.2026.',
         ],
       },
       {
