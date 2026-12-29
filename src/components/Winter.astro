@@ -1,0 +1,105 @@
+---
+import type { Locale } from '@/i18n/config'
+import '@/styles/winter.css'
+interface Props { locale: Locale }
+const label = { az: 'Yeni il effekti', en: 'New Year effect', ru: 'Новогодний эффект' }[Astro.props.locale]
+---
+<template id="winter">
+  <button type="button" class="snow-switch" aria-label={label} title={label}>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true">
+      {[0,60,120].map(a => <path transform={`rotate(${a} 12 12)`} d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3" />)}
+    </svg>
+    <span>{label}</span>
+  </button>
+  <svg class="snow-hat" aria-hidden="true" viewBox="0 0 40 32">
+    <path fill="var(--danger)" d="M3 24Q5 3 19 3Q29 2 35 14L30 15Q27 10 23 11L29 24Z"/>
+    <path fill="#ffffff40" d="M6 20Q9 5 21 5Q12 8 11 20Z"/>
+    <path fill="white" d="M2 22Q2 18 7 19Q16 17 27 19C34 19 32 29 27 28Q14 26 5 28Q0 28 2 22"/>
+    <circle fill="white" cx="34" cy="16" r="5"/>
+    <path fill="#ffda72" d="M17 9l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+  </svg>
+  <canvas class="snow-field" aria-hidden="true"></canvas>
+</template>
+<script>
+  import { inSeason } from '@/lib/winter/physics'
+  const template = document.querySelector<HTMLTemplateElement>('#winter')
+  if (template) {
+    const key = 'heselo.landing.new-year.v2'
+    const button = template.content.querySelector('button')!
+    const hat = template.content.querySelector('svg.snow-hat')!
+    const canvas = template.content.querySelector('canvas')!
+    const desktop = matchMedia('(min-width:960px)')
+    const blocked = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active), print')
+    let enabled=true
+    let timer=0
+    let current: AbortController | undefined
+    let season: AbortController | undefined
+
+    function render() {
+      button.setAttribute('aria-pressed',String(enabled))
+      button.disabled=blocked.matches
+      if (!enabled || blocked.matches || !season) {
+        current?.abort()
+        current=undefined
+        canvas.remove()
+        hat.remove()
+        delete document.body.dataset.winter
+        return
+      }
+      if(current)return
+      document.body.dataset.winter=''
+      document.querySelector('[data-header] .brand')?.append(hat)
+      document.body.append(canvas)
+      current=new AbortController()
+      const {signal}=current
+      import('@/lib/winter/scene').then(({mount})=>{
+        if(!signal.aborted)mount(canvas,signal)
+      }).catch(error=>{
+        console.error('Winter scene failed',error)
+        enabled=false
+        render()
+      })
+    }
+    function position() {
+      const anchor=document.querySelector(desktop.matches?'.locales--bar':'.locales--menu')
+      if(desktop.matches)anchor?.before(button)
+      else anchor?.after(button)
+    }
+    function enter() {
+      season=new AbortController()
+      const {signal}=season
+      try { enabled=localStorage.getItem(key)!=='off' }
+      catch(error){ console.warn('Winter preference unavailable',error) }
+      button.addEventListener('click',()=>{
+        enabled=!enabled
+        try { localStorage.setItem(key,enabled?'on':'off') }
+        catch(error){ console.warn('Winter preference unavailable',error) }
+        render()
+      },{signal})
+      desktop.addEventListener('change',position,{signal})
+      blocked.addEventListener('change',render,{signal})
+      position()
+      render()
+    }
+    function exit() {
+      clearTimeout(timer)
+      season?.abort()
+      season=undefined
+      button.remove()
+      render()
+    }
+    function check() {
+      clearTimeout(timer)
+      const now=new Date()
+      if(!inSeason(now))exit()
+      else if(!season)enter()
+      const midnight=new Date(now)
+      midnight.setHours(24,0,0,0)
+      timer=window.setTimeout(check,midnight.getTime()-now.getTime())
+    }
+    window.addEventListener('pagehide',exit)
+    window.addEventListener('pageshow',check)
+    document.addEventListener('visibilitychange',check)
+    check()
+  }
+</script>

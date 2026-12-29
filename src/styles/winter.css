@@ -1,0 +1,161 @@
+.snow-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 48px;
+  min-height: 48px;
+  gap: 0.5rem;
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+.snow-switch[aria-pressed='true'] {
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+}
+.snow-switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.snow-switch:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.header__actions .snow-switch span {
+  display: none;
+}
+.mobile__inner .snow-switch {
+  justify-self: start;
+  margin-top: 0.5rem;
+  padding-inline: 0.75rem;
+}
+[data-header] .brand:has(.snow-hat) {
+  position: relative;
+}
+.brand__name:has(.snow-logo) {
+  position: relative;
+}
+.snow-logo {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  top: -3px;
+  pointer-events: none;
+}
+.snow-hat {
+  position: absolute;
+  left: 16px;
+  top: -12px;
+  width: 29px;
+  transform: rotate(20deg);
+  filter: drop-shadow(0 1px 1px var(--line-strong));
+  pointer-events: none;
+}
+.snow-field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+html[data-snow-cursor='grab'] body {
+  cursor: grab;
+}
+html[data-snow-cursor='grabbing'] body {
+  cursor: grabbing;
+  user-select: none;
+}
+body:has(:modal, [role='dialog']:not([hidden])) .snow-field {
+  visibility: hidden;
+}
+@media (max-width: 959px) {
+  body:has([data-menu-btn][aria-expanded='true']) .snow-field {
+    visibility: hidden;
+  }
+  [data-header]:has(.snow-switch) [data-mobile] {
+    max-height: calc(100dvh - 4.25rem);
+    overflow: auto;
+  }
+}
+@media (max-width: 959px) and (max-height: 700px) {
+  [data-header]:has(.snow-switch) .mobile__inner {
+    grid-template-columns: 1fr auto;
+  }
+  [data-header]:has(.snow-switch) .mobile__inner > :not(.locales, .snow-switch) {
+    grid-column: 1/-1;
+  }
+  .mobile__inner .snow-switch {
+    align-self: end;
+    margin: 0;
+  }
+  .mobile__inner .snow-switch span {
+    display: none;
+  }
+}
+@media (min-width: 960px) and (max-width: 1250px) {
+  [data-header]:has(.snow-switch) .header__inner {
+    gap: 0.5rem;
+  }
+  [data-header]:has(.snow-switch) .nav__link {
+    padding-inline: 0.32rem;
+  }
+}
+@media print {
+  .snow-switch,
+  .snow-field,
+  .snow-hat {
+    display: none;
+  }
+}
+
+/* The landing has a light token set only. Keep product previews in their original palette. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --winter-night: var(--ink);
+    --winter-paper: var(--bg);
+    --winter-teal: var(--accent);
+    --winter-muted: var(--ink-muted);
+  }
+  body[data-winter] {
+    color-scheme: dark;
+    --ink: var(--winter-paper);
+    --ink-muted: #cad6e3;
+    --ink-subtle: #afc1d5;
+    --bg: var(--winter-night);
+    --bg-elevated: #213146;
+    --bg-soft: #293d53;
+    --surface: var(--bg-elevated);
+    --surface-muted: var(--bg-soft);
+    --line: rgb(228 236 242 / 16%);
+    --line-strong: rgb(228 236 242 / 32%);
+    --accent: #5eead4;
+    --accent-deep: #99f6e4;
+    --accent-soft: rgb(20 184 166 / 16%);
+    --on-accent: var(--winter-night);
+    background:
+      radial-gradient(1100px 520px at 8% -8%, var(--accent-soft), transparent 55%),
+      radial-gradient(900px 480px at 92% 0%, rgb(56 189 248 / 12%), transparent 50%), var(--bg);
+  }
+  body[data-winter] :is([data-header], [data-mobile], .footer, .banner) {
+    background: var(--bg);
+  }
+  body[data-winter] main figure {
+    --ink: var(--winter-night);
+    --ink-muted: var(--winter-muted);
+    --ink-subtle: var(--winter-muted);
+    --accent: var(--winter-teal);
+    --accent-deep: var(--winter-teal);
+    --on-accent: white;
+    --bg: var(--winter-paper);
+    --surface: white;
+    --bg-soft: var(--winter-paper);
+    color: var(--ink);
+  }
+}

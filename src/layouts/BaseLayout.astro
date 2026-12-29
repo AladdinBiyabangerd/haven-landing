@@ -5,6 +5,7 @@ import type { Messages } from '@/i18n/types'
 import { seoMeta, seoFromMessages, buildBreadcrumbItems, type PageKey, type SeoPageInput } from '@/lib/seo'
 import { SITE, localePath, absoluteUrl } from '@/lib/site'
 import Header from '@/components/Header.astro'
+import Winter from '@/components/Winter.astro'
 import Footer from '@/components/Footer.astro'
 import Breadcrumbs from '@/components/Breadcrumbs.astro'
 import Analytics from '@/components/Analytics.astro'
@@ -138,6 +139,7 @@ const breadcrumbs =
   <body>
     <a class="skip-link" href="#main">{messages.nav.skipToContent}</a>
     <Header locale={locale} messages={messages} />
+    {page !== 'notFound' && <Winter locale={locale} />}
     <main id="main">
       {
         breadcrumbs.length > 0 ? (
