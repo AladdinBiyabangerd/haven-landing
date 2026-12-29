@@ -37,24 +37,52 @@
 [data-header] .brand:has(.snow-hat) {
   position: relative;
 }
-.brand__name:has(.snow-logo) {
-  position: relative;
+/* Heselo animation tokens, isolated from the landing theme. */
+.snow-hat,
+.snow-field {
+  --color-on-color: #ffffff;
+  --color-ink: #1a2340;
+  --color-ink-muted: #566080;
+  --color-ink-subtle: #6e7893;
+  --color-ink-inverse: #ffffff;
+  --color-accent: #4f46e5;
+  --color-accent-admin: #0d9488;
+  --color-accent-gotcha: #d97706;
+  --color-warning: #f59e0b;
+  --color-danger: #e11d48;
+  --color-danger-ink: #be123c;
+  --color-border-strong: #bcc6dd;
+}
+@media (prefers-color-scheme: dark) {
+  .snow-hat,
+  .snow-field {
+    --color-ink: #e6eaf6;
+    --color-ink-muted: #a2abc4;
+    --color-ink-subtle: #7f89a3;
+    --color-ink-inverse: #141a2e;
+    --color-accent: #818cf8;
+    --color-accent-admin: #14b8a6;
+    --color-accent-gotcha: #fbbf24;
+    --color-warning: #fbbf24;
+    --color-danger: #fb7185;
+    --color-danger-ink: #fda4af;
+    --color-border-strong: #4b587a;
+  }
 }
 .snow-logo {
   position: absolute;
   left: 0;
-  width: 100%;
+  top: 0;
+  width: 38px;
   height: 8px;
-  top: -3px;
   pointer-events: none;
 }
 .snow-hat {
   position: absolute;
-  left: 16px;
-  top: -12px;
-  width: 29px;
-  transform: rotate(20deg);
-  filter: drop-shadow(0 1px 1px var(--line-strong));
+  width: calc(38px * 0.83);
+  top: -26%;
+  left: calc(38px * 0.31);
+  transform: rotate(21deg);
   pointer-events: none;
 }
 .snow-field {
@@ -64,6 +92,11 @@
   height: 100%;
   pointer-events: none;
   z-index: 30;
+  color: color-mix(in srgb, var(--color-accent), var(--color-accent-admin) 46%);
+  border-right-color: color-mix(in srgb, var(--color-danger) 80%, var(--color-accent-gotcha));
+  border-left-color: color-mix(in srgb, var(--color-accent-gotcha) 74%, var(--color-danger));
+  border-top-color: color-mix(in srgb, var(--color-ink-muted) 35%, var(--color-on-color));
+  border-bottom-color: color-mix(in srgb, var(--color-ink-muted) 8%, var(--color-on-color));
 }
 html[data-snow-cursor='grab'] body {
   cursor: grab;

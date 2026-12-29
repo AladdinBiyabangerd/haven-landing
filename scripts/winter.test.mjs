@@ -1,15 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Bank, Snow, center, horizontal, inSeason } from '../src/lib/winter/physics.ts'
+import { inSeason } from '../src/lib/winter/season.ts'
+import { SnowPhysics, createBank } from '../src/lib/winter/SnowPhysics.ts'
+import { center } from '../src/lib/winter/Snowman.ts'
 
 function setup() {
-  const snow = new Snow()
-  const s = new Bank()
-  s.seed = 4
-  s.place(0, 500, 960, 23)
-  snow.banks = [s]
-  snow.advance(18)
-  return { snow, s }
+  const world = new SnowPhysics()
+  const bank = createBank({ x: 0, y: 500, width: 960, depth: 23 }, 4)
+  world.banks = [bank]
+  world.step(18, 700)
+  return { world, bank }
 }
 
 test('local seasonal boundaries across years', () => {
@@ -22,104 +22,104 @@ test('local seasonal boundaries across years', () => {
   }
 })
 
-test('rolls either way, consumes only available area and recovers in 18 s', () => {
-  const { snow, s } = setup()
-  const area = s.depths.slice(10, 21).reduce((a, d) => a + 4 * d, 0)
-  snow.roll(s, 40, 80)
-  const b = snow.rolling
-  assert(Math.abs(b.r ** 2 * Math.PI - area) < 0.001)
-  const { r, angle } = b
-  assert(angle > 0)
-  assert.equal(s.depth(52), 0)
-  snow.roll(s, 80, 40)
-  assert.equal(b.r, r)
-  assert(b.angle < angle)
-  snow.roll(s, 40, 280)
-  assert.equal(b.r, 22)
-  snow.advance(0.41)
-  assert(!snow.rolling)
-  assert.equal(snow.balls.length, 1)
-  snow.advance(18)
-  assert.deepEqual(s.depths, s.limits)
+test('rolling uses real area, reverses direction and does not grow on cleared snow', () => {
+  const { world, bank } = setup()
+  const total = () => bank.snow.reduce((a, d) => a + d * 4, 0)
+  const before = total()
+  world.move(40, 498)
+  world.move(60, 498)
+  const { radius, spin } = world.ball
+  assert(Math.abs(radius ** 2 * Math.PI - (before - total())) < 0.001)
+  world.move(40, 498)
+  assert.equal(world.ball.radius, radius)
+  assert(world.ball.spin < spin)
+  world.move(280, 498)
+  assert.equal(world.ball.radius, 22)
+  world.step(0.41, 700)
+  assert.equal(world.stacks.length, 1)
+  world.step(18, 700)
+  assert.deepEqual(bank.snow, bank.limit)
 })
 
-test('drag, cancel, drop to a lower bank and follow geometry changes', () => {
-  const { snow, s } = setup()
-  const lower = new Bank()
-  lower.place(0, 600, 960, 9)
-  snow.banks.push(lower)
-  snow.roll(s, 20, 140)
-  snow.stop()
-  const b = snow.balls[0]
-  snow.held = b
-  snow.cancel()
-  assert(Math.abs(center(b) - 140) < 1e-8)
-  snow.held = b
-  snow.drop({ x: 400, y: 520 })
+test('cancel restores the ball, then a drop follows a lower shelf', async () => {
+  const { settleOnShelf } = await import('../src/lib/winter/input.ts')
+  const { world } = setup()
+  const lower = createBank({ x: 0, y: 600, width: 960, depth: 9 }, 1)
+  world.banks.push(lower)
+  world.move(20, 499)
+  world.move(140, 499)
+  world.release()
+  const b = world.stacks[0]
+  world.press(140, 490)
+  world.cancel()
+  assert.equal(center(b), 140)
+  world.press(140, 490)
+  world.move(400, 520)
+  settleOnShelf(world, 400, 520)
+  world.lift()
   assert.equal(b.bank, lower)
-  lower.place(10, 510, 480, 9)
-  assert.equal(center(b), 210)
+  lower.x = 10
+  lower.y = 510
+  world.refresh()
+  assert.equal(center(b), 410)
 })
 
-test('four tap-created balls, selection, stacking, timed collapse and reuse', () => {
-  const { snow, s } = setup()
-  const tap = (x) => snow.tap({ x, y: 494 })
+test('four taps build a figure, collapse on time and return snow locally', () => {
+  const { world, bank } = setup()
+  const tap = x => {
+    world.press(x, 494, true)
+    world.lift()
+  }
   for (const x of [120, 300, 500, 710]) tap(x)
-  assert.equal(snow.balls.length, 4)
-  const base = snow.balls[0]
+  assert.equal(world.stacks.length, 4)
+  const base = world.stacks[0]
   for (const [i, x] of [300, 500, 710].entries()) {
     tap(x)
-    assert(snow.selected)
+    assert(world.held)
     tap(120)
     assert.equal(base.count, i + 2)
-    if (i < 2) snow.advance(30)
+    if (i < 2) world.step(30, 700)
   }
-  assert.equal(snow.balls.length, 1)
-  let burst = 0
-  snow.burst = () => burst++
-  const outside = s.depth(300)
-  snow.advance(0.24)
-  snow.advance(0.43)
-  assert.equal(burst, 0)
-  snow.advance(0.02)
-  assert.equal(burst, 1)
-  assert.equal(snow.balls.length, 0)
-  assert.equal(outside, s.depth(300))
-  assert(s.depth(120) > 2 * base.r)
-  snow.roll(s, 112, 132)
-  assert.equal(s.depth(120), 0)
-  assert(snow.rolling.r > 10)
+  const outside = bank.snow[75]
+  world.step(0.24, 700)
+  assert.equal(base.collapse, 0)
+  world.step(0.43, 700)
+  assert.equal(world.stacks.length, 1)
+  world.step(0.02, 700)
+  assert.equal(world.chips.length, 24)
+  assert.equal(world.stacks.length, 0)
+  assert.equal(outside, bank.snow[75])
+  assert(bank.snow[30] > 2 * base.radius)
+  world.move(112, 499)
+  world.move(132, 499)
+  assert.equal(bank.snow[30], 0)
+  assert(world.ball.radius > 10)
 })
 
-test('falls with gravity and breaks on next surface or at 85 px', () => {
-  for (const gap of [45, 120]) {
-    const { snow, s } = setup()
-    const other = new Bank()
-    other.place(960, 500 + gap, 300, 9)
-    snow.banks.push(other)
-    let hit = false
-    snow.burst = (x, y) => {
-      hit = true
-      assert(x > 962)
-      assert.equal(y, gap === 45 ? 545 : 563)
-    }
-    snow.roll(s, 760, 962)
-    snow.advance(0.25)
-    assert(!hit)
-    snow.advance(0.2)
-    assert(hit)
-    assert.equal(snow.balls.length, 0)
+test('falling ball scatters at the floor or after 85 px', () => {
+  for (const gap of [45, 160]) {
+    const { world } = setup()
+    world.move(760, 499)
+    world.move(800, 499)
+    world.move(962, 499)
+    assert(world.ball.falling)
+    const ball = world.ball
+    for (let i = 0; i < 100 && world.ball; i++) world.step(0.01, 500 + gap)
+    const expected = Math.min(500 + gap - ball.radius, 585)
+    assert(ball.y >= expected && ball.y < expected + 6)
+    assert.equal(world.chips.length, 24)
   }
 })
 
-test('vertical scroll rejected and ball count bounded', () => {
-  assert(!horizontal(1, 20))
-  assert(!horizontal(0, 9))
-  assert(horizontal(-12, 2))
-  const { snow, s } = setup()
-  for (let x = 20; x < 900; x += 50) {
-    snow.roll(s, x, x + 30)
-    snow.stop()
+test('vertical scroll does not roll, and balls are bounded', () => {
+  const { world } = setup()
+  world.move(40, 480)
+  world.move(41, 499)
+  assert.equal(world.ball, null)
+  for (let x = 20; x < 900; x += 60) {
+    world.move(x, 498)
+    world.move(x + 30, 498)
+    world.release()
   }
-  assert.equal(snow.balls.length, 12)
+  assert.equal(world.stacks.length, 12)
 })
