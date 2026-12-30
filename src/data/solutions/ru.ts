@@ -1,5 +1,31 @@
 import type { SolutionCopy, SolutionsHubCopy } from './types'
 
+export const contextLinksRu = {
+  gaming: {
+    section: 'session-example',
+    links: [
+      ['Если продление пересекается со следующей игрой, ', 'перенесите бронь на свободную консоль', '/solutions/reservations', '.'],
+      ['В конце смены ', 'сверьте выручку по кассе', '/solutions/pos', ' за игровое время и напитки.'],
+    ],
+  },
+  billiards: {
+    section: 'bar',
+    links: [
+      ['После продажи напитков ', 'проверьте остатки на складе', '/solutions/inventory', '.'],
+      ['Чтобы закрыть смену, ', 'сверьте кассу с продажами бара', '/solutions/pos', ' и оплатой столов.'],
+    ],
+  },
+} as const
+
+export const comparisonHeadingsRu: Partial<Record<SolutionCopy['slug'], string>> = {
+  gaming: 'Какую программу выбрать для PS-клуба?',
+  karaoke: 'Что выбрать для караоке вместо ресторанной кассы?',
+  lounge: 'Чем заменить ресторанную кассу в лаунже?',
+  antikafe: 'Чем учёт времени в антикафе отличается от ресторанной кассы?',
+  reservations: 'Когда пора перенести брони из Excel и WhatsApp?',
+  inventory: 'Чем склад клуба отличается от ресторанного склада?',
+}
+
 export const billiardsNightRu = {
   caption: 'Условный пример расчёта · Ночной тариф 1 200 ₽/час',
   rows: [

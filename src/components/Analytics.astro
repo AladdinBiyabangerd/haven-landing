@@ -33,7 +33,6 @@ const metricaId = String(
   import.meta.env.PUBLIC_HESELO_YANDEX_METRICA_ID || import.meta.env.PUBLIC_YANDEX_METRICA_ID || '',
 ).trim()
 const enableGa4 = provider === 'ga4' && Boolean(ga4Id)
-const enableLeadTracking = enableGa4 || Boolean(metricaId)
 ---
 
 {
@@ -66,112 +65,119 @@ const enableLeadTracking = enableGa4 || Boolean(metricaId)
 }
 {
   enableGa4 ? (
-    <>
-      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} />
-      <script is:inline define:vars={{ ga4Id }}>
-        gtag('js', new Date())
-        gtag('config', ga4Id)
-        gtag('config', 'AW-18589434821')
-      </script>
-    </>
+    <script is:inline async data-ga4-id={ga4Id} src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
   ) : null
 }
-{
-  enableLeadTracking ? (
-    <script>
-      import { APP_SIGNUP_URL } from '@/lib/site'
-      import { campaignTrackParams, captureCampaignFromLocation } from '@/lib/campaign'
+<script>
+  import { APP_SIGNUP_URL } from '@/lib/site'
+  import { captureCampaignFromLocation, parseCampaignFromSearch, selectionParams } from '@/lib/campaign'
 
-      captureCampaignFromLocation()
-      const signupUrl = new URL(APP_SIGNUP_URL)
+  const first = captureCampaignFromLocation()
+  const locale = document.documentElement.lang
+  const ga4 = document.querySelector<HTMLScriptElement>('script[data-ga4-id]')?.dataset.ga4Id
+  if (ga4 && window.gtag) {
+    const page = new URL(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href || location.origin)
+    page.search = new URLSearchParams(parseCampaignFromSearch(location.search)).toString()
+    const referrer = document.referrer ? new URL(document.referrer).origin : ''
+    window.gtag('js', new Date())
+    window.gtag('set', { page_location: page.href, page_referrer: referrer })
+    window.gtag('config', ga4)
+    window.gtag('config', 'AW-18589434821')
+  }
 
-      function leadPlacement(el: Element): string {
-        const marked = el.closest('[data-track-placement]')
-        if (marked instanceof HTMLElement && marked.dataset.trackPlacement) {
-          return marked.dataset.trackPlacement
-        }
-        if (el.closest('.hero')) return 'hero'
-        if (el.closest('.contact-fab')) return 'fab'
-        if (el.closest('[data-cta]')) return 'cta'
-        if (el.closest('[data-contact-form]') || el.closest('.wa-lead')) return 'contact'
-        if (el.closest('[data-pricing-offers], .pricing-offers, .offers')) return 'pricing'
-        if (el.closest('header, .header')) return 'header'
-        if (el.closest('footer, .footer')) return 'footer'
-        return 'other'
+  // Enrich links before navigation, including copy-link and open-in-new-tab.
+  const signupUrl = new URL(APP_SIGNUP_URL)
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(`a[href^="${APP_SIGNUP_URL}"]`)) {
+    const url = new URL(link.href)
+    if (url.origin !== signupUrl.origin || url.pathname !== signupUrl.pathname) continue
+    for (const [key, value] of Object.entries(first)) url.searchParams.set(key, value)
+    link.href = url.href
+  }
+
+  function leadPlacement(el: Element): string {
+    const marked = el.closest('[data-track-placement]')
+    if (marked instanceof HTMLElement && marked.dataset.trackPlacement) {
+      return marked.dataset.trackPlacement
+    }
+    if (el.closest('.hero')) return 'hero'
+    if (el.closest('.contact-fab')) return 'fab'
+    if (el.closest('[data-cta]')) return 'cta'
+    if (el.closest('[data-contact-form]') || el.closest('.wa-lead')) return 'contact'
+    if (el.closest('[data-pricing-offers], .pricing-offers, .offers')) return 'pricing'
+    if (el.closest('header, .header')) return 'header'
+    if (el.closest('footer, .footer')) return 'footer'
+    return 'other'
+  }
+
+  function isWhatsAppHref(href: string): boolean {
+    return /wa\.me\/|whatsapp\.com\//i.test(href)
+  }
+
+  function isTelegramHref(href: string): boolean {
+    return /t\.me\//i.test(href)
+  }
+
+  function isContactPath(pathname: string): boolean {
+    return /^\/(az|en|ru)\/contact\/$/.test(pathname)
+  }
+
+  function track(name: string, params: Record<string, string | undefined>) {
+    if (typeof window.heseloTrack !== 'function') return
+    window.heseloTrack(name, { ...first, locale, ...params })
+  }
+
+  document.addEventListener(
+    'click',
+    (event) => {
+      const target = event.target
+      if (!(target instanceof Element)) return
+      const a = target.closest('a')
+      if (!(a instanceof HTMLAnchorElement)) return
+      const href = a.href || ''
+      const placement = leadPlacement(a)
+
+      if (isWhatsAppHref(href)) {
+        track('generate_lead', { method: 'whatsapp', placement })
+        return
+      }
+      if (isTelegramHref(href)) {
+        track('generate_lead', { method: 'telegram', placement })
+        return
       }
 
-      function isWhatsAppHref(href: string): boolean {
-        return /wa\.me\/|whatsapp\.com\//i.test(href)
+      let url: URL
+      try {
+        url = new URL(href, window.location.origin)
+      } catch {
+        return
+      }
+      if (url.origin === signupUrl.origin && url.pathname === signupUrl.pathname) {
+        track('demo_signup_click', {
+          placement: url.searchParams.get('placement') || placement,
+          ...selectionParams(url.searchParams.get('plan'), url.searchParams.get('venue_type')),
+        })
+        return
       }
 
-      function isTelegramHref(href: string): boolean {
-        return /t\.me\//i.test(href)
+      if (url.origin !== window.location.origin) return
+      if (!isContactPath(url.pathname)) return
+
+      const plan = url.searchParams.get('plan') || a.dataset.plan || ''
+      if (plan || a.hasAttribute('data-contact-link') || a.closest('[data-pricing-offers]')) {
+        track('pricing_select', {
+          placement: placement === 'other' ? 'pricing' : placement,
+          ...selectionParams(plan, url.searchParams.get('type'), url.searchParams.get('period')),
+        })
       }
 
-      function isContactPath(pathname: string): boolean {
-        return /\/contact\/?$/i.test(pathname) || /\/(az|en|ru)\/contact\/?/i.test(pathname)
-      }
-
-      function track(name: string, params: Record<string, string | undefined>) {
-        if (typeof window.heseloTrack !== 'function') return
-        window.heseloTrack(name, { ...campaignTrackParams(), ...params })
-      }
-
-      document.addEventListener(
-        'click',
-        (event) => {
-          const target = event.target
-          if (!(target instanceof Element)) return
-          const a = target.closest('a')
-          if (!(a instanceof HTMLAnchorElement)) return
-          const href = a.href || ''
-          const placement = leadPlacement(a)
-
-          if (isWhatsAppHref(href)) {
-            track('generate_lead', { method: 'whatsapp', placement })
-            return
-          }
-          if (isTelegramHref(href)) {
-            track('generate_lead', { method: 'telegram', placement })
-            return
-          }
-
-          let url: URL
-          try {
-            url = new URL(href, window.location.origin)
-          } catch {
-            return
-          }
-          if (url.origin === signupUrl.origin && url.pathname === signupUrl.pathname) {
-            track('demo_signup_click', {
-              placement: url.searchParams.get('utm_content') || placement,
-            })
-            return
-          }
-
-          if (url.origin !== window.location.origin) return
-          if (!isContactPath(url.pathname)) return
-
-          const plan = url.searchParams.get('plan') || a.dataset.plan || ''
-          if (plan || a.hasAttribute('data-contact-link') || a.closest('[data-pricing-offers]')) {
-            track('pricing_select', {
-              placement: placement === 'other' ? 'pricing' : placement,
-              plan: plan || undefined,
-              period: url.searchParams.get('period') || undefined,
-              venue_type: url.searchParams.get('type') || undefined,
-            })
-          }
-
-          track('cta_click', {
-            placement,
-            link_url: url.pathname + url.search,
-          })
-        },
-        true,
-      )
-    </script>
-  ) : null
-}
+      track('cta_click', {
+        placement,
+        link_url: url.pathname,
+      })
+    },
+    true,
+  )
+</script>
 {
   metricaId ? (
     <script is:inline define:vars={{ metricaId }}>

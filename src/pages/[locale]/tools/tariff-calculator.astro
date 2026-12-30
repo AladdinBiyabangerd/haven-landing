@@ -127,7 +127,7 @@ const copy =
         <a class="btn btn-primary" href={localePath(locale, '/contact')} data-track-placement="tool">
           {copy.cta}
         </a>
-        <a class="btn btn-ghost" href={trialSignupUrl('tool')} data-track-placement="trial">
+        <a class="btn btn-ghost" href={trialSignupUrl(locale, 'tool', Astro.url.pathname)} data-track-placement="trial">
           {messages.trial.cta}
         </a>
       </div>

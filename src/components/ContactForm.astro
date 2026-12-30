@@ -129,15 +129,14 @@ const phoneDisplay = formatPhone(SITE.contactPhone)
 
 <script>
   import {
-    campaignTrackParams,
     captureCampaignFromLocation,
     heardFromFromUtmSource,
-    readStoredCampaign,
+    selectionParams,
   } from '@/lib/campaign'
 
   const form = document.querySelector('[data-contact-form]')
   if (form instanceof HTMLFormElement) {
-    captureCampaignFromLocation()
+    const campaign = captureCampaignFromLocation()
     const status = form.querySelector('[data-status]')
     const submit = form.querySelector('[data-submit]')
     const hint = form.querySelector('[data-contact-hint]')
@@ -184,9 +183,7 @@ const phoneDisplay = formatPhone(SITE.contactPhone)
     }
 
     const heardSelect = form.querySelector('[data-heard-from]')
-    const campaign = readStoredCampaign()
-    const utmSource = (campaign?.utm_source || params.get('utm_source') || '').toLowerCase()
-    const mappedHeard = heardFromFromUtmSource(utmSource)
+    const mappedHeard = heardFromFromUtmSource(campaign.utm_source || campaign.entry_source)
     if (heardSelect instanceof HTMLSelectElement && mappedHeard) {
       if ([...heardSelect.options].some((option) => option.value === mappedHeard)) {
         heardSelect.value = mappedHeard
@@ -324,8 +321,10 @@ const phoneDisplay = formatPhone(SITE.contactPhone)
             method: 'form',
             placement: 'contact',
             intent: payload.intent,
-            heard_from: payload.heardFrom || undefined,
-            ...campaignTrackParams(),
+            locale,
+            heard_from: heardSelect instanceof HTMLSelectElement ? heardSelect.selectedOptions[0]?.value || undefined : undefined,
+            ...selectionParams(payload.plan, payload.venueType, period),
+            ...campaign,
           })
         }
         form.reset()

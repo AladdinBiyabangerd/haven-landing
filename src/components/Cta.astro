@@ -89,7 +89,7 @@ const secondaryExternal =
             >{secondaryLabel}</a>.
           </p>
           <p>
-            <a class="link-inline" href={trialSignupUrl('cta')} data-track-placement="trial">{messages.trial.cta}</a>.
+            <a class="link-inline" href={trialSignupUrl(locale, 'cta', Astro.url.pathname, known)} data-track-placement="trial">{messages.trial.cta}</a>.
           </p>
         </div>
       ) : (
@@ -106,7 +106,7 @@ const secondaryExternal =
           bodyAttrs={{ 'data-cta-sub': '' }}
           primaryAttrs={{ 'data-cta-primary': '' }}
           secondaryAttrs={{ 'data-cta-secondary': '' }}
-          trialHref={trialSignupUrl('cta')}
+          trialHref={trialSignupUrl(locale, 'cta', Astro.url.pathname, known)}
           trialLabel={trialFirst ? messages.hero.ctaTrial : messages.trial.cta}
           trialFirst={trialFirst}
         />

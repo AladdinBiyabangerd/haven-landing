@@ -30,7 +30,7 @@ if (locale !== 'en') contactLinks.reverse()
         <div class="hero__trial">
           <a
             class="btn hero__cta-primary"
-            href={trialSignupUrl('hero')}
+            href={trialSignupUrl(locale, 'hero', Astro.url.pathname)}
             data-track-placement="trial"
             aria-describedby={h.trial ? 'hero-trial-note' : undefined}
           >

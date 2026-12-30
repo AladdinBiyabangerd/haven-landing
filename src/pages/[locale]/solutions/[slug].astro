@@ -3,9 +3,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import Faq from '@/components/Faq.astro'
 import { resolveLocale, LOCALES } from '@/i18n/config'
 import { loadPricedMessages } from '@/i18n'
-import { getSolution, getSolutions, SOLUTION_SLUGS } from '@/data/solutions'
+import { getContextLinks, getSolution, getSolutions, SOLUTION_SLUGS } from '@/data/solutions'
 import { billiardsNightAz } from '@/data/solutions/az'
-import { billiardsNightRu } from '@/data/solutions/ru'
+import { billiardsNightRu, comparisonHeadingsRu } from '@/data/solutions/ru'
 import { getAltGuidesForSolution, getGuideForSolution } from '@/data/guides'
 import { SOLUTION_SHOT_MAP, SOLUTION_EXTRA_SHOT_MAP } from '@/lib/productShots'
 import ProductWorkflow from '@/components/ProductWorkflow.astro'
@@ -65,6 +65,8 @@ const workflowMessages = preview
 
 const related = getSolutions(locale).filter((item) => solution.related.includes(item.slug))
 const relatedGuide = getGuideForSolution(locale, solution.slug)
+const context = getContextLinks(locale, solution.slug)
+const comparisonHeading = locale === 'ru' ? comparisonHeadingsRu[solution.slug] : undefined
 const altGuides = getAltGuidesForSolution(locale, solution.slug)
 const productShotId = SOLUTION_SHOT_MAP[solution.slug]
 const extraShotId = SOLUTION_EXTRA_SHOT_MAP[solution.slug]
@@ -125,7 +127,7 @@ const faqMessages = {
             <div class="sol-hero__actions">
               {offerPrice && <p class="sol-hero__price">{offerPrice.label}</p>}
               <div class="sol-hero__links">
-                <a class="btn sol-hero__trial" href={trialSignupUrl('solution-hero')} data-track-placement="trial">
+                <a class="btn sol-hero__trial" href={trialSignupUrl(locale, 'solution-hero', Astro.url.pathname, persistVenueType)} data-track-placement="trial">
                   {messages.hero.ctaTrial}
                 </a>
                 <a class="link-inline" href={pricingPath(locale, solution.slug)}>
@@ -134,7 +136,7 @@ const faqMessages = {
               </div>
             </div>
           ) : persistVenueType && (
-            <a class="btn sol-hero__trial" href={trialSignupUrl('solution-hero')} data-track-placement="trial">
+            <a class="btn sol-hero__trial" href={trialSignupUrl(locale, 'solution-hero', Astro.url.pathname, persistVenueType)} data-track-placement="trial">
               {messages.hero.ctaTrial}
             </a>
           )}
@@ -192,6 +194,13 @@ const faqMessages = {
                   {sec.paragraphs.map((paragraph) => (
                     <p class="body">{paragraph}</p>
                   ))}
+                  {context && sec.id === context.section && (
+                    <p class="body">
+                      {context.links.map(([before, label, path, after], index) => (
+                        <>{index > 0 ? ' ' : ''}{before}<a class="link-inline" href={localePath(locale, path)}>{label}</a>{after}</>
+                      ))}
+                    </p>
+                  )}
                   {sec.id === 'billing' && nightExample && (
                     <table class="compare-table night-example">
                       <caption>{nightExample.caption}</caption>
@@ -315,19 +324,19 @@ const faqMessages = {
           altGuides.length > 0 ? (
             <section class="alt-block" aria-labelledby="alt-title">
               <h2 id="alt-title" class="sub">
-                {solution.slug === 'billiards'
+                {comparisonHeading ?? (solution.slug === 'billiards'
                   ? messages.guidesPage.altSeekingBilliardsTitle
                   : solution.slug === 'antikafe'
                     ? messages.guidesPage.altSeekingAntikafeTitle
-                    : messages.guidesPage.altSeekingTitle}
+                    : messages.guidesPage.altSeekingTitle)}
               </h2>
-              <p class="body">
+              {!comparisonHeading && <p class="body">
                 {solution.slug === 'billiards'
                   ? messages.guidesPage.altSeekingBilliardsBody
                   : solution.slug === 'antikafe'
                     ? messages.guidesPage.altSeekingAntikafeBody
                     : messages.guidesPage.altSeekingBody}
-              </p>
+              </p>}
               <ul class="alt-links">
                 {altGuides.map((item) => (
                   <li>
@@ -400,7 +409,7 @@ const faqMessages = {
         body={solution.ctaBody}
         href={contactPath(locale, persistVenueType || undefined)}
         label={messages.cta.button}
-        trialHref={trialSignupUrl('solution')}
+        trialHref={trialSignupUrl(locale, 'solution', Astro.url.pathname, persistVenueType)}
         trialLabel={messages.trial.cta}
       />
     </div>

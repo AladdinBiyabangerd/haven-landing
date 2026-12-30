@@ -39,7 +39,7 @@ const demoExternal = !formFirst
       >
         {h.ctaDemo}
       </a>
-      <a class="link-inline pricing-teaser__secondary" href={trialSignupUrl('home-pricing')} data-track-placement="trial">
+      <a class="link-inline pricing-teaser__secondary" href={trialSignupUrl(locale, 'home-pricing', Astro.url.pathname)} data-track-placement="trial">
         {messages.hero.ctaTrial}
       </a>
     </div>

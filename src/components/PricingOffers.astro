@@ -162,7 +162,7 @@ const PLAN_FEATURE_PREVIEW = 5
                         {page.planFeaturesMore}
                       </button>
                     ) : null}
-                    <a class="btn plan-trial" href={trialSignupUrl('pricing-plan')} data-track-placement="trial">
+                    <a class="btn plan-trial" href={trialSignupUrl(locale, 'pricing', Astro.url.pathname, offer.slug, plan.id)} data-track-placement="trial">
                       {messages.hero.ctaTrial}
                     </a>
                     <a

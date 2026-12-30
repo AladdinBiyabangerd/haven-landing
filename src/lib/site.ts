@@ -1,3 +1,7 @@
+import type { Locale } from '@/i18n/config'
+import type { VenuePlanId } from './venueOffers'
+import { PRIMARY_SOLUTION_SLUGS } from '@/data/solutions/types'
+
 export const SITE = {
   name: 'Heselo',
   contactEmail: 'heselo.online@gmail.com',
@@ -31,16 +35,25 @@ export function telegramUrl(username: string = SITE.telegram): string | undefine
 /** Self-serve sign-up in the Heselo app (2-day demo account). */
 export const APP_SIGNUP_URL = 'https://app.heselo.online/register'
 
-/**
- * "Start a 2-day demo" link: app sign-up with landing UTM tags.
- * ``placement`` = where on the landing (hero, header, footer, cta, ...).
- */
-export function trialSignupUrl(placement: string): string {
+// Static fallback for direct visits. The browser restores the first entry across pages.
+export function trialSignupUrl(
+  locale: Locale,
+  placement: string,
+  path: string,
+  venueType?: string,
+  plan?: VenuePlanId,
+): string {
   const url = new URL(APP_SIGNUP_URL)
-  url.searchParams.set('utm_source', 'landing')
-  url.searchParams.set('utm_medium', 'cta')
-  url.searchParams.set('utm_campaign', 'demo_signup')
-  url.searchParams.set('utm_content', placement)
+  const params = url.searchParams
+  params.set('lang', locale)
+  params.set('locale', locale)
+  params.set('placement', placement)
+  params.set('entry_path', path.split(/[?#]/)[0].replace(/\/?$/, '/'))
+  const venue = PRIMARY_SOLUTION_SLUGS.find(
+    (slug) => slug === venueType || path === localePath(locale, '/solutions/' + slug),
+  )
+  if (venue) params.set('venue_type', venue)
+  if (plan) params.set('plan', plan)
   return url.toString()
 }
 

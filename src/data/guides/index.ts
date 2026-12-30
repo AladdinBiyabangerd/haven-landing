@@ -56,28 +56,19 @@ export const SOLUTION_ALT_GUIDES: Partial<Record<SolutionSlug, GuideSlug[]>> = {
 }
 
 /** CIS-first alt guides for /ru solution pages. */
-export const SOLUTION_ALT_GUIDES_RU: Partial<Record<SolutionSlug, GuideSlug[]>> = {
-  gaming: [
-    'playstation-club-software',
-    'ps-club-software-comparison',
-    'langame-alternative',
-    'gameclub-alternative',
-  ],
-  karaoke: ['restaurant-pos-vs-karaoke-system', 'iiko-alternative-clubs', 'karaoke-booking-system'],
+export const SOLUTION_ALT_GUIDES_RU: Partial<Record<SolutionSlug, (typeof COMPARISON_GUIDE_SLUGS)[number][]>> = {
+  gaming: ['ps-club-software-comparison', 'langame-alternative', 'gameclub-alternative'],
+  karaoke: ['restaurant-pos-vs-karaoke-system', 'iiko-alternative-clubs'],
   billiards: [
     'billiards-software-comparison',
     'biliardo-kz-alternative',
     'billiardpos-alternative',
   ],
-  lounge: ['restaurant-pos-vs-karaoke-system', 'iiko-alternative-clubs', 'club-pos-vs-excel'],
-  antikafe: [
-    'antikafe-management-system',
-    'how-to-open-anticafe',
-    'anticafe-rent-cost-calculation',
-  ],
+  lounge: ['iiko-alternative-clubs'],
+  antikafe: ['iiko-alternative-clubs'],
   pos: ['club-pos-vs-excel', 'affordable-club-pos', 'iiko-alternative-clubs'],
-  reservations: ['club-pos-vs-excel', 'karaoke-booking-system', 'billiards-table-booking'],
-  inventory: ['club-pos-vs-excel', 'affordable-club-pos'],
+  reservations: ['club-pos-vs-excel'],
+  inventory: ['iiko-alternative-clubs'],
 }
 
 export function teaserGuideSlugs(locale: Locale): readonly GuideSlug[] {

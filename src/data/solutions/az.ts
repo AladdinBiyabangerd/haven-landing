@@ -1,5 +1,22 @@
 import type { SolutionCopy, SolutionsHubCopy } from './types'
 
+export const contextLinksAz = {
+  gaming: {
+    section: 'session-example',
+    links: [
+      ['Növbəti qonaq gözləyirsə, ', 'bronu başqa stansiyaya köçürün', '/solutions/reservations', '.'],
+      ['Qarışıq zal üçün ', 'məkan növlərinə görə həlləri', '/solutions', ' müqayisə edin.'],
+    ],
+  },
+  billiards: {
+    section: 'what',
+    links: [
+      ['Qonağın gəlmə vaxtı dəyişəndə ', 'masa bronunu cədvəldə yeniləyin', '/solutions/reservations', '.'],
+      ['Saatlıq tarif və növbə hesablamaları üçün ', 'klub idarəetmə bələdçilərinə', '/guides', ' baxın.'],
+    ],
+  },
+} as const
+
 export const billiardsNightAz = {
   caption: 'Şərti hesablama nümunəsi · Gecə tarifi 18 AZN/saat',
   rows: [

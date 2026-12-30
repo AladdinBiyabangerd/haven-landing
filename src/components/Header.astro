@@ -77,7 +77,7 @@ const links = [
           ))
         }
       </div>
-      <a class="btn header__cta demo-start" href={trialSignupUrl('header')} data-track-placement="trial">{messages.trial.ctaShort}</a>
+      <a class="btn header__cta demo-start" href={trialSignupUrl(locale, 'header', Astro.url.pathname)} data-track-placement="trial">{messages.trial.ctaShort}</a>
       <a class="link-inline header__contact" href={localePath(locale, '/contact')} data-track-placement="header">{messages.hero.ctaForm}</a>
       <button
         class="menu-btn"
@@ -111,7 +111,7 @@ const links = [
           {link.label}
         </a>
       ))}
-      <a class="btn btn-block demo-start" href={trialSignupUrl('header-menu')} data-track-placement="trial">{messages.hero.ctaTrial}</a>
+      <a class="btn btn-block demo-start" href={trialSignupUrl(locale, 'header-menu', Astro.url.pathname)} data-track-placement="trial">{messages.hero.ctaTrial}</a>
       <a class="link-inline mobile__contact" href={localePath(locale, '/contact')} data-track-placement="header">{messages.hero.ctaForm}</a>
       <div class="locales locales--menu" role="navigation" aria-label={m.languageNav}>
         {

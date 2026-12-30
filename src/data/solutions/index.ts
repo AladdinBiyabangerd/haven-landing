@@ -1,7 +1,7 @@
 import type { Locale } from '@/i18n/config'
-import { solutionsAz, solutionsHubAz } from './az'
+import { contextLinksAz, solutionsAz, solutionsHubAz } from './az'
 import { solutionsEn, solutionsHubEn } from './en'
-import { solutionsRu, solutionsHubRu } from './ru'
+import { contextLinksRu, solutionsRu, solutionsHubRu } from './ru'
 import {
   FEATURE_SOLUTION_SLUGS,
   FOOTER_SOLUTION_SLUGS,
@@ -29,6 +29,11 @@ export {
   type SolutionSlug,
   type SolutionCopy,
   type SolutionsHubCopy,
+}
+
+export function getContextLinks(locale: Locale, slug: SolutionSlug) {
+  if (locale === 'en' || (slug !== 'gaming' && slug !== 'billiards')) return undefined
+  return (locale === 'az' ? contextLinksAz : contextLinksRu)[slug]
 }
 
 export function getSolutionsHub(locale: Locale): SolutionsHubCopy {
