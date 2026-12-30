@@ -69,7 +69,7 @@ const PLAN_QUOTA: Record<
   }
 > = {
   starter: {
-    includedReservations: 300,
+    includedReservations: 250,
     overagePerReservation: 0.3,
     includedVenues: 1,
     maxStaffPerVenue: 8,
@@ -91,11 +91,13 @@ const PLAN_QUOTA: Record<
   },
 }
 
-function plan(id: VenuePlanId, monthlyFee: number, upTo: number): VenuePlan {
+function plan(id: VenuePlanId, monthlyFee: number, upTo: number, rub: number, usd: number): VenuePlan {
   const quota = PLAN_QUOTA[id]
   const annualFee = monthlyFee * 10
   const feesByCurrency: FeesByCurrency = {
     AZN: { monthly: monthlyFee, annual: annualFee },
+    RUB: { monthly: rub, annual: rub * 10 },
+    USD: { monthly: usd, annual: usd * 10 },
   }
   return {
     id,
@@ -121,31 +123,31 @@ export const FALLBACK_VENUE_OFFERS: readonly VenueOffer[] = [
     slug: 'gaming',
     model: 'monthly',
     unit: 'stations',
-    plans: [plan('starter', 25, 8), plan('plus', 39, 16), plan('pro', 55, 24)],
+    plans: [plan('starter', 25, 8, 1250, 15), plan('plus', 39, 16, 2000, 24), plan('pro', 55, 24, 2700, 34)],
   },
   {
     slug: 'billiards',
     model: 'monthly',
     unit: 'tables',
-    plans: [plan('starter', 29, 6), plan('plus', 45, 12), plan('pro', 59, 18)],
+    plans: [plan('starter', 35, 6, 1700, 21), plan('plus', 50, 12, 2450, 29), plan('pro', 65, 18, 3200, 38)],
   },
   {
     slug: 'karaoke',
     model: 'monthly',
     unit: 'rooms',
-    plans: [plan('starter', 39, 4), plan('plus', 55, 8), plan('pro', 75, 12)],
+    plans: [plan('starter', 39, 4, 2000, 24), plan('plus', 55, 8, 2700, 34), plan('pro', 75, 12, 3700, 46)],
   },
   {
     slug: 'lounge',
     model: 'monthly',
     unit: 'rooms',
-    plans: [plan('starter', 39, 4), plan('plus', 55, 8), plan('pro', 75, 12)],
+    plans: [plan('starter', 39, 4, 2000, 24), plan('plus', 55, 8, 2700, 34), plan('pro', 75, 12, 3700, 46)],
   },
   {
     slug: 'antikafe',
     model: 'monthly',
     unit: 'zones',
-    plans: [plan('starter', 32, 8), plan('plus', 49, 16), plan('pro', 65, 24)],
+    plans: [plan('starter', 32, 8, 1600, 19), plan('plus', 49, 16, 2420, 30), plan('pro', 65, 24, 3200, 40)],
   },
 ] as const
 

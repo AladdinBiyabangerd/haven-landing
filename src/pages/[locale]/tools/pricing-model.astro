@@ -3,8 +3,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import { resolveLocale } from '@/i18n/config'
 import { loadPricedMessages } from '@/i18n'
 import { localePath } from '@/lib/site'
-import { catalogPriceVars } from '@/lib/catalogCopy'
-import { loadVenueOffers } from '@/lib/venueOffers'
+import { PLATFORM_CURRENCIES } from '@/lib/platformCurrency'
+import { getVenueOffer, loadVenueOffers, offersForLocale } from '@/lib/venueOffers'
 
 export function getStaticPaths() {
   return [{ params: { locale: 'az' } }, { params: { locale: 'en' } }, { params: { locale: 'ru' } }]
@@ -13,27 +13,36 @@ export function getStaticPaths() {
 const locale = resolveLocale(Astro.params.locale)
 const messages = await loadPricedMessages(locale)
 await loadVenueOffers()
-const prices = catalogPriceVars(locale)
-
-type ToolSection = { id: string; title: string; paragraphs: string[] }
+const gaming = getVenueOffer('gaming', offersForLocale(locale))
+if (!gaming) throw new Error('Gaming plans missing from subscription catalog')
+const plans = gaming.plans.map(({ upTo, monthlyFee, currency, includedReservations, overagePerReservation }) =>
+  ({ upTo, monthlyFee, currency, includedReservations, overagePerReservation }))
+const [first, second] = plans
+const example = [first, second].map((plan, i) =>
+  `${first.upTo + i} → ${plan.monthlyFee} ${plan.currency}`).join(' · ')
 
 const copy =
   locale === 'ru'
     ? {
         title: 'Цена за консоль или за клуб — сравнение моделей | Heselo',
-        description:
-          'Сравните оплату за каждое устройство и фиксированную цену за заведение: ориентиры GameClub/LANGAME и тариф Heselo за клуб. Публичные цифры на октябрь 2026.',
+        description: 'Сравните свой тариф за приставку с планами Heselo по числу станций и сеансов за месяц.',
         h1: 'За консоль или за клуб?',
-        lead: 'Укажите число консолей. Сразу видно: дешевле платить за каждую консоль или фиксированно за клуб.',
+        lead: 'Введите цену за одну приставку и число сеансов за месяц.',
         consoles: 'Число консолей',
-        perDevice: 'Оплата за устройство (пример GameClub / LANGAME Basic)',
-        perClub: `Heselo — от ${prices.gaming} ${prices.currency}/мес за клуб`,
-        resultDevice: 'Ориентир «за устройство» в месяц',
-        resultClub: 'Heselo (фиксировано за клуб)',
+        heading: 'Сравнение расходов за месяц',
+        perDevice: 'Цена за одну приставку в месяц',
+        currency: 'Валюта тарифа',
+        sessions: 'Сеансов за месяц',
+        resultDevice: 'За все приставки',
+        included: 'Сеансов включено',
+        extra: 'За каждый следующий сеанс',
+        custom: 'Индивидуальное предложение',
+        mismatch: 'Валюты различаются. Экономию не рассчитываем.',
+        saving: 'Экономия с Heselo',
+        higher: 'Heselo дороже на',
+        equal: 'Стоимость одинакова',
+        example: 'Число приставок и базовая плата за месяц',
         cta: 'Смотреть тарифы Heselo',
-        note: 'Цифры конкурентов — публичные ориентиры, не оферта. Проверьте на сайтах вендоров.',
-        sources: 'Источники: gmclb.ru, langame.ru/software',
-        sections: [] as ToolSection[],
         links: [
           { href: '/pricing', label: 'Открытые тарифы Heselo' },
           { href: '/solutions/gaming', label: 'Программа для игрового клуба' },
@@ -43,19 +52,24 @@ const copy =
     : locale === 'en'
       ? {
           title: 'Per-console vs per-club pricing | Heselo',
-          description:
-            'Compare per-device SaaS fees with a fixed club fee. Model 5 and 10 consoles — Oct 2026 public snapshots.',
+          description: 'Compare your monthly per-console fee with Heselo plans by station and session count.',
           h1: 'Per console or per club?',
-          lead: 'Enter your console count. See whether paying per console or a fixed club fee costs less.',
+          lead: 'Enter your monthly fee per console and your session count.',
           consoles: 'Consoles',
-          perDevice: 'Per-device fee example (GameClub / LANGAME Basic)',
-          perClub: `Heselo — from ${prices.gaming} ${prices.currency}/mo per venue`,
-          resultDevice: 'Per-device estimate / month',
-          resultClub: 'Heselo (fixed per venue)',
+          heading: 'Monthly cost comparison',
+          perDevice: 'Monthly fee per console',
+          currency: 'Fee currency',
+          sessions: 'Sessions per month',
+          resultDevice: 'All consoles',
+          included: 'Included sessions',
+          extra: 'Per additional session',
+          custom: 'Custom quote',
+          mismatch: 'Currencies differ. Savings cannot be calculated.',
+          saving: 'Savings with Heselo',
+          higher: 'Additional cost with Heselo',
+          equal: 'Equal cost',
+          example: 'Console count and monthly base fee',
           cta: 'See Heselo pricing',
-          note: 'Competitor figures are public snapshots, not offers. Verify on vendor sites.',
-          sources: 'Sources: gmclb.ru, langame.ru/software',
-          sections: [] as ToolSection[],
           links: [
             { href: '/pricing', label: 'Published Heselo pricing' },
             { href: '/solutions/gaming', label: 'Gaming club software' },
@@ -64,19 +78,24 @@ const copy =
         }
       : {
           title: 'Konsol başına vs klub başına qiymət | Heselo',
-          description:
-            'Cihaz haqqı ilə sabit klub tarifini müqayisə edin. 5 və 10 konsol — 2026-10 açıq mənbə.',
+          description: 'Konsol sayına və aylıq seanslara görə öz tarifinizi Heselo planları ilə müqayisə edin.',
           h1: 'Konsol başına, yoxsa klub?',
-          lead: 'Konsol sayını yazın. Hər konsola ödəmək, yoxsa klub üçün sabit tarif — hansı ucuzdur, dərhal görün.',
+          lead: 'Bir konsolun aylıq qiymətini və ay ərzində açılan seansların sayını daxil edin.',
           consoles: 'Konsol sayı',
-          perDevice: 'Cihaz haqqı nümunəsi (GameClub / LANGAME Basic)',
-          perClub: `Heselo — klub üçün ${prices.gaming} ${prices.currency}/aydan`,
-          resultDevice: 'Cihaz modeli / ay',
-          resultClub: 'Heselo (klub üzrə sabit)',
+          heading: 'Aylıq xərclərin müqayisəsi',
+          perDevice: 'Bir konsol üçün aylıq qiymət',
+          currency: 'Tarifin valyutası',
+          sessions: 'Aylıq seans sayı',
+          resultDevice: 'Bütün konsollar üzrə',
+          included: 'Daxil olan seans sayı',
+          extra: 'Hər əlavə seans üçün',
+          custom: 'Fərdi təklif',
+          mismatch: 'Valyutalar fərqlidir. Qənaət hesablanmır.',
+          saving: 'Heselo ilə qənaət',
+          higher: 'Heselo üzrə əlavə xərc',
+          equal: 'Xərclər bərabərdir',
+          example: 'Konsol sayı və aylıq baza qiyməti',
           cta: 'Heselo tariflərinə baxın',
-          note: 'Rəqib rəqəmləri açıq mənbədir, təklif deyil. Vendor saytında yoxlayın.',
-          sources: 'Mənbə: gmclb.ru, langame.ru/software',
-          sections: [] as ToolSection[],
           links: [
             { href: '/pricing', label: 'Heselo açıq tarifləri' },
             { href: '/solutions/gaming', label: 'Oyun klubu proqramı' },
@@ -102,79 +121,89 @@ const copy =
       <h1 class="type-page-title">{copy.h1}</h1>
       <p class="lead">{copy.lead}</p>
 
+      <h2 class="tool__h2">{copy.heading}</h2>
       <form class="tool__form" data-price-model>
         <label>
           <span>{copy.consoles}</span>
-          <input name="consoles" type="number" min="1" max="100" value="5" required />
+          <input name="consoles" type="number" min="1" value="5" required />
+        </label>
+        <label>
+          <span>{copy.sessions}</span>
+          <input name="sessions" type="number" min="0" value={first.includedReservations} required />
         </label>
         <label>
           <span>{copy.perDevice}</span>
-          <input name="perDevice" type="number" min="0" step="1" value="800" required />
+          <input name="perDevice" type="number" min="0" step="0.01" required />
         </label>
-        <p class="tool__hint">{copy.perClub}</p>
-        <p class="tool__result">
-          <span>{copy.resultDevice}</span>
-          <strong data-device-total>0</strong>
-        </p>
-        <p class="tool__result">
-          <span>{copy.resultClub}</span>
-          <strong data-club-total>{prices.gaming}</strong>
-        </p>
+        <label>
+          <span>{copy.currency}</span>
+          <select name="currency">
+            {PLATFORM_CURRENCIES.map(code => <option selected={code === first.currency}>{code}</option>)}
+          </select>
+        </label>
+        <div class="tool__results" aria-live="polite" aria-atomic="true">
+          <p class="tool__result"><span>{copy.resultDevice}</span><strong data-device-total>—</strong></p>
+          <p class="tool__result"><span>Heselo</span><strong data-club-total>{first.monthlyFee} {first.currency}</strong></p>
+          <p class="tool__hint" data-quota></p>
+          <p class="tool__hint" data-difference></p>
+        </div>
       </form>
-
-      <p class="tool__note">{copy.note}</p>
-      <p class="tool__note">{copy.sources}</p>
+      <p class="tool__note">{copy.example} · {example}</p>
       <a class="btn btn-primary" href={localePath(locale, '/pricing')} data-track-placement="tool">
         {copy.cta}
       </a>
-
-      {
-        copy.sections.length > 0 ? (
-          <div class="tool__prose">
-            {copy.sections.map((section) => (
-              <section aria-labelledby={`pm-${section.id}`}>
-                <h2 class="tool__h2" id={`pm-${section.id}`}>
-                  {section.title}
-                </h2>
-                {section.paragraphs.map((p) => (
-                  <p>{p}</p>
-                ))}
-              </section>
-            ))}
-            {copy.links.length > 0 ? (
-              <ul class="tool__links">
-                {copy.links.map((link) => (
-                  <li>
-                    <a class="link-inline" href={localePath(locale, link.href)}>
-                      {link.label}
-                      {messages.common.linkArrow}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-        ) : null
-      }
+      <ul class="tool__links">
+        {copy.links.map(link => (
+          <li><a class="link-inline" href={localePath(locale, link.href)}>{link.label} {messages.common.linkArrow}</a></li>
+        ))}
+      </ul>
     </div>
   </section>
 </BaseLayout>
 
-<script define:vars={{ clubFee: prices.gaming }}>
+<script is:inline define:vars={{ plans, copy, locale }}>
   const form = document.querySelector('[data-price-model]')
-  const deviceOut = document.querySelector('[data-device-total]')
-  const clubOut = document.querySelector('[data-club-total]')
-  if (form instanceof HTMLFormElement && deviceOut && clubOut) {
-    const calc = () => {
-      const d = new FormData(form)
-      const n = Number(d.get('consoles')) || 0
-      const per = Number(d.get('perDevice')) || 0
-      deviceOut.textContent = String(n * per)
-      clubOut.textContent = String(clubFee)
-    }
-    form.addEventListener('input', calc)
-    calc()
+  const deviceOut = form.querySelector('[data-device-total]')
+  const clubOut = form.querySelector('[data-club-total]')
+  const quota = form.querySelector('[data-quota]')
+  const difference = form.querySelector('[data-difference]')
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
+  const money = (cents, currency) => number.format(cents / 100) + ' ' + currency
+  const read = name => {
+    const field = form.elements.namedItem(name)
+    return field.validity.valid ? field.valueAsNumber : NaN
   }
+
+  function compare(plan, club, device, currency) {
+    if (currency !== plan.currency) return copy.mismatch
+    if (!Number.isSafeInteger(device) || !Number.isSafeInteger(club)) return ''
+    const delta = device - club
+    if (!delta) return copy.equal
+    return (delta > 0 ? copy.saving : copy.higher) + ' ' + money(Math.abs(delta), currency)
+  }
+
+  function calc() {
+    const count = read('consoles')
+    const sessions = read('sessions')
+    const currency = form.elements.namedItem('currency').value
+    const device = count * Math.round(read('perDevice') * 100)
+    deviceOut.textContent = Number.isSafeInteger(device) ? money(device, currency) : '—'
+    const plan = plans.find(p => count <= p.upTo)
+    quota.textContent = ''
+    difference.textContent = ''
+    if (!plan) {
+      clubOut.textContent = Number.isFinite(count) ? copy.custom : '—'
+      return
+    }
+    const extra = Math.round(plan.overagePerReservation * 100)
+    const club = Math.round(plan.monthlyFee * 100) + Math.max(0, sessions - plan.includedReservations) * extra
+    clubOut.textContent = Number.isSafeInteger(club) ? money(club, plan.currency) : '—'
+    quota.textContent = copy.included + ' ' + plan.includedReservations + ' · ' + copy.extra + ' ' + money(extra, plan.currency)
+    difference.textContent = compare(plan, club, device, currency)
+  }
+
+  form.addEventListener('input', calc)
+  calc()
 </script>
 
 <style>
@@ -196,8 +225,12 @@ const copy =
     font-size: var(--text-sm);
     color: var(--ink-muted);
   }
-  .tool__form input {
-    min-height: 2.75rem;
+  .tool__form input,
+  .tool__form select {
+    width: 100%;
+    background: var(--bg-elevated);
+    color: var(--ink);
+    min-height: 3rem;
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -208,7 +241,13 @@ const copy =
     font-size: var(--text-sm);
     color: var(--accent-deep);
   }
+  .tool__results {
+    display: grid;
+    gap: 0.5rem;
+  }
   .tool__result {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
     display: flex;
     justify-content: space-between;
     gap: 0.5rem;
@@ -221,26 +260,15 @@ const copy =
   .tool__note {
     margin: 0 0 0.75rem;
     font-size: var(--text-sm);
-    color: var(--ink-subtle);
-  }
-  .tool__prose {
-    margin-top: 2.5rem;
-    display: grid;
-    gap: 1.5rem;
+    color: var(--ink-muted);
   }
   .tool__h2 {
     margin: 0 0 0.65rem;
     font-size: var(--text-lg);
     font-weight: 700;
   }
-  .tool__prose p {
-    margin: 0 0 0.65rem;
-    color: var(--ink-muted);
-    font-size: var(--text-md);
-    line-height: 1.65;
-  }
   .tool__links {
-    margin: 0;
+    margin: 1rem 0 0;
     padding: 0;
     list-style: none;
     display: grid;

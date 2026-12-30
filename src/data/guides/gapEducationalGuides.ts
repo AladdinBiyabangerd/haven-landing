@@ -11,6 +11,11 @@ type CatalogEntry = {
   copy: Record<Locale, LocalizedGuide>
 }
 
+export const ruPsOpeningLinks: Partial<Record<string, { href: string; label: string }>> = {
+  heselo: { href: '/solutions/gaming/', label: 'Посмотреть, как проходит смена в PS-клубе' },
+  'tariffs-load': { href: '/tools/tariff-calculator/', label: 'Рассчитать выручку клуба по загрузке и цене часа' },
+}
+
 const catalog: CatalogEntry[] = [
   {
     slug: 'how-to-open-playstation-club',

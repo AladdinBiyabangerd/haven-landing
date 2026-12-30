@@ -237,9 +237,7 @@ export function buildJsonLdGraph(
     ? 'Article'
     : isAboutPage
       ? 'AboutPage'
-      : isPricingPage
-        ? 'PricingPage'
-        : 'WebPage'
+      : 'WebPage'
 
   const graph: Record<string, unknown>[] = [
     {
@@ -402,48 +400,23 @@ export function buildJsonLdGraph(
     })
   }
 
-  if (input.slug === '/pricing' || input.slug === '/pricing/') {
-    const startingOffers = catalog.map((offer) => {
-      const plan = offer.plans[0]
-      const copy = messages.pricing.offers[offer.slug]
-      const planCurrency = plan.currency
-      return {
-        '@type': 'Offer',
-        '@id': `${pageUrl}#offer-${offer.slug}-start`,
-        name: `${copy.name} — ${messages.pricing.planNames.starter}`,
-        description: fillTemplate(messages.pricing.fromMonthly, {
-          price: `${plan.monthlyFee} ${planCurrency}`,
-        }),
-        price: String(plan.monthlyFee),
-        priceCurrency: planCurrency,
-        availability: 'https://schema.org/InStock',
-        url: `${pageUrl}#${offer.slug}`,
-        offeredBy: { '@id': `${siteUrl()}/#organization` },
-        eligibleRegion: eligibleRegions(locale, messages.seo.countryName),
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: String(plan.monthlyFee),
-          priceCurrency: planCurrency,
-          unitText: 'MONTH',
-        },
-      }
-    })
-
+  if (isPricingPage) {
+    const plans = allVenuePlans(catalog)
     graph.push({
       '@type': 'OfferCatalog',
       '@id': `${siteUrl()}/#offer-catalog`,
       name: messages.pricing.summaryTitle,
       description: fillTemplate(messages.seo.aggregateOfferDescription, { low, currency }),
       url: pageUrl,
-      itemListElement: startingOffers.map((offer, index) => ({
+      itemListElement: plans.map(({ offer, plan }, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        item: offer,
+        item: { '@id': `${pageUrl}#offer-${offer.slug}-${plan.id}` },
       })),
     })
 
     graph.push(
-      ...allVenuePlans(catalog).map(({ offer, plan }) => {
+      ...plans.map(({ offer, plan }) => {
         const copy = messages.pricing.offers[offer.slug]
         const planCurrency = plan.currency
         return {

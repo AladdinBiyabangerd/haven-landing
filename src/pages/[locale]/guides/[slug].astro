@@ -11,6 +11,7 @@ import {
   GUIDE_SLUGS,
   type GuideSlug,
 } from '@/data/guides'
+import { ruPsOpeningLinks } from '@/data/guides/gapEducationalGuides'
 import { getSolution } from '@/data/solutions'
 import { applyCatalogPricesDeep } from '@/lib/catalogCopy'
 import { formatDate } from '@/lib/format'
@@ -36,6 +37,8 @@ if (!guideRaw) {
   return Astro.redirect(localePath(locale, '/guides'))
 }
 const guide = applyCatalogPricesDeep(guideRaw, locale)
+const sectionLinks = locale === 'ru' && slug === 'how-to-open-playstation-club' ? ruPsOpeningLinks : undefined
+const sections = guide.sections.map(section => ({ section, link: sectionLinks?.[section.id] }))
 
 const authorLabel = { az: 'Müəllif', en: 'Author', ru: 'Автор' }[locale]
 const related = guide.relatedSolutions
@@ -91,7 +94,7 @@ const faqMessages = {
       </header>
 
       {
-        guide.sections.map((section) => (
+        sections.map(({ section, link }) => (
           <section aria-labelledby={section.id}>
             <h2 id={section.id} class="sub">
               {section.title}
@@ -99,6 +102,13 @@ const faqMessages = {
             {section.paragraphs.map((p) => (
               <p class="body">{p}</p>
             ))}
+            {link && (
+              <p class="body">
+                <a class="link-inline" href={localePath(locale, link.href)}>
+                  {link.label}
+                </a>
+              </p>
+            )}
             {section.bullets ? (
               <ul class="bullets">
                 {section.bullets.map((b) => (
