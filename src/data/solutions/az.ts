@@ -1,5 +1,16 @@
 import type { SolutionCopy, SolutionsHubCopy } from './types'
 
+export const billiardsNightAz = {
+  caption: 'Şərti hesablama nümunəsi · Gecə tarifi 18 AZN/saat',
+  rows: [
+    ['Masa vaxtı', '21:00–23:30 (150 dəq.)'],
+    ['Fasilə', '−20 dəq.'],
+    ['Oyun vaxtı', '130 dəq. × 18 AZN / 60 = 39 AZN'],
+    ['Bar sifarişi', '2 içki × 3 AZN = 6 AZN'],
+    ['Yekun', '39 + 6 = 45 AZN'],
+  ],
+} as const
+
 export const solutionsHubAz: SolutionsHubCopy = {
   eyebrow: 'Biznes həlləri',
   h1: 'Hansı tip məkanınız var?',
@@ -69,7 +80,7 @@ export const solutionsAz: SolutionCopy[] = [
         title: 'Gündüz, gecə və həftəsonu tarif; pauza və uzatma',
         paragraphs: [
           'Bilyard salonlarında tez-tez gündüz və gecə tarifi, həftəsonu əlavəsi və saatlıq və ya dəqiqəlik sayım olur. Pauza oyun fasiləsində vaxt sayımını dayandırır; uzatma isə eyni sessiya üzərində davam etdirir. Heselo-da bu qaydaları paneldə qurursunuz — canlı sessiyada məbləğ avtomatik yenilənir.',
-          'Nümunə (öz tarifinizlə dəyişin): gündüz 12 AZN/saat, gecə 18 AZN/saat; qonaq 21:00-da başlayıb 23:30-a qədər oynayıbsa və 20 dəqiqə pauza edibsə, sistem yalnız oyun dəqiqələrini gecə tarifinə görə sayır. VIP otaq və snuker masası üçün ayrı saatlıq haqq qoymaq olar.',
+          'VIP otaq və snuker masası üçün ayrı saatlıq haqq qoymaq olar.',
           'Saat başına və zərərsizlik hesablamasını “Bilyard masası tarifləri — saat, gecə, həftəsonu” bələdçisində addım-addım açırıq.',
         ],
       },

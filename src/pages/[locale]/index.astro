@@ -11,6 +11,8 @@ import Audiences from '@/components/Audiences.astro'
 import Cta from '@/components/Cta.astro'
 import { resolveLocale } from '@/i18n/config'
 import { loadPricedMessages } from '@/i18n'
+import { homeFaqAz } from '@/i18n/messages/az'
+import { homeFaqRu } from '@/i18n/messages/ru'
 import { localePath } from '@/lib/site'
 
 export function getStaticPaths() {
@@ -20,12 +22,18 @@ export function getStaticPaths() {
 const locale = resolveLocale(Astro.params.locale)
 const messages = await loadPricedMessages(locale)
 
-/** Conversion-critical home FAQ: what / POS fit / price / demo (full list on /faq). */
-const demoFaqIndex = messages.faq.items.findIndex((item) => item.href === '/contact')
-const homeFaqPick = [0, 2, 3, demoFaqIndex >= 0 ? demoFaqIndex : messages.faq.items.length - 1]
-const homeFaqItems = homeFaqPick
-  .map((i) => messages.faq.items[i])
-  .filter((item): item is (typeof messages.faq.items)[number] => Boolean(item))
+function getHomeFaqItems() {
+  if (locale === 'az') return homeFaqAz
+  if (locale === 'ru') return homeFaqRu
+
+  const { items } = messages.faq
+  const demoIndex = items.findIndex((item) => item.href === '/contact')
+  return [0, 2, 3, demoIndex >= 0 ? demoIndex : items.length - 1]
+    .map((i) => items[i])
+    .filter((item): item is (typeof items)[number] => Boolean(item))
+}
+
+const homeFaqItems = getHomeFaqItems()
 const homeSeo = {
   title: messages.seo.pages.home.title,
   description: messages.seo.pages.home.description,
@@ -49,7 +57,7 @@ const homeSeo = {
     <Faq
       locale={locale}
       messages={messages}
-      pick={homeFaqPick}
+      items={homeFaqItems}
       moreHref={localePath(locale, '/faq')}
       class="reveal-on-scroll"
     />

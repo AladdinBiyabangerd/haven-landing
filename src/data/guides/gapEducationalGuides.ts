@@ -11,6 +11,9 @@ type CatalogEntry = {
   copy: Record<Locale, LocalizedGuide>
 }
 
+export const ruAnticafeStopCheckExample =
+  'Стоп-чек ограничивает максимальную сумму за визит. Например, за 3 часа по тарифу 200 ₽/час выходит 600 ₽, а при стоп-чеке 500 ₽ гость платит 500 ₽ (условный пример).'
+
 export const ruPsOpeningLinks: Partial<Record<string, { href: string; label: string }>> = {
   heselo: { href: '/solutions/gaming/', label: 'Посмотреть, как проходит смена в PS-клубе' },
   'tariffs-load': { href: '/tools/tariff-calculator/', label: 'Рассчитать выручку клуба по загрузке и цене часа' },

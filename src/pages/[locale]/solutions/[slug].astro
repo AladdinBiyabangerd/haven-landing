@@ -4,6 +4,8 @@ import Faq from '@/components/Faq.astro'
 import { resolveLocale, LOCALES } from '@/i18n/config'
 import { loadPricedMessages } from '@/i18n'
 import { getSolution, getSolutions, SOLUTION_SLUGS } from '@/data/solutions'
+import { billiardsNightAz } from '@/data/solutions/az'
+import { billiardsNightRu } from '@/data/solutions/ru'
 import { getAltGuidesForSolution, getGuideForSolution } from '@/data/guides'
 import { SOLUTION_SHOT_MAP, SOLUTION_EXTRA_SHOT_MAP } from '@/lib/productShots'
 import ProductWorkflow from '@/components/ProductWorkflow.astro'
@@ -40,6 +42,7 @@ if (!solutionRaw) {
   return Astro.redirect(localePath(locale, '/solutions'))
 }
 const solution = applyCatalogPricesDeep(solutionRaw, locale)
+const nightExample = slug === 'billiards' ? { az: billiardsNightAz, ru: billiardsNightRu, en: null }[locale] : null
 const preview = solution.slug === 'billiards' || solution.slug === 'gaming' || solution.slug === 'karaoke'
   ? messages.venuePreviews[solution.slug]
   : undefined
@@ -189,6 +192,19 @@ const faqMessages = {
                   {sec.paragraphs.map((paragraph) => (
                     <p class="body">{paragraph}</p>
                   ))}
+                  {sec.id === 'billing' && nightExample && (
+                    <table class="compare-table night-example">
+                      <caption>{nightExample.caption}</caption>
+                      <tbody>
+                        {nightExample.rows.map(([label, value]) => (
+                          <tr>
+                            <th scope="row">{label}</th>
+                            <td>{value}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
                 </section>
               ))
             : null
@@ -565,6 +581,22 @@ const faqMessages = {
   }
   .compare-table tbody tr:last-child td {
     border-bottom: none;
+  }
+  .night-example {
+    margin-top: var(--gap);
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .night-example caption {
+    text-align: left;
+    padding-bottom: 0.65rem;
+    font-weight: 600;
+  }
+  .night-example tbody tr:last-child > * {
+    border-bottom: none;
+    background: var(--bg-soft);
+    color: var(--ink);
+    font-weight: 600;
   }
   .compare-table td:first-child {
     color: var(--ink);

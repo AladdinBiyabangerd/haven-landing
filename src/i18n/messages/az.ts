@@ -1,5 +1,24 @@
 import type { Messages } from '../types'
 
+export const homeFaqAz: Messages['faq']['items'] = [
+  {
+    q: 'Bron edilmiş masada oyunu necə başlada bilərəm?',
+    a: 'Cədvəldə bronu açın və qonaq gələndə seansı başladın.',
+  },
+  {
+    q: 'Vaxtı uzadanda içkilər ayrıca hesablanır?',
+    a: 'Oyun vaxtını uzadın və içkiləri eyni seansa əlavə edin. Yekunda hər ikisi bir hesabda görünür.',
+  },
+  {
+    q: 'Aylıq ödəniş nədən asılıdır?',
+    a: 'Məkan tipinə və masa, otaq və ya stansiya sayına görə plan seçin. Daxil olan seans limitini keçdikdə əlavə haqq hesablanır.',
+  },
+  {
+    q: 'Pulsuz sınağa necə başlaya bilərəm?',
+    a: 'Qeydiyyatdan keçin və e-poçtunuza gələn kodu daxil edin. İki günlük sınaq üçün kart lazım deyil.',
+  },
+]
+
 export const az: Messages = {
   common: {
     linkArrow: ' →',
@@ -45,10 +64,10 @@ export const az: Messages = {
     toolPricingModel: 'Konsol vs klub qiyməti',
   },
   hero: {
-    title: 'PlayStation klubları, bilyard zalları və antikafelər üçün bron və kassa sistemi',
-    subtitle: 'Bronu, oyun vaxtını və ödənişi bir paneldən idarə edin.',
+    title: 'PlayStation klublar, bilyard zallar və antikafelər üçün bron və kassa sistemi',
+    subtitle: 'Bronu qeyd edin, vaxtı izləyin və bar sifarişini oyun hesabına əlavə edin.',
     ctaTrial: 'Pulsuz demo hesabı açın',
-    trial: { label: 'Pulsuz sınağa başla', note: '2 gün pulsuz sınaq, kart tələb olunmur' },
+    trial: { label: 'Pulsuz sınağa başla', note: '2 gün pulsuz. Kart tələb olunmur.' },
     ctaForm: 'Tanışlıq zəngi istəyin',
     ctaWhatsApp: 'WhatsApp-da yazın',
   },
@@ -200,7 +219,7 @@ export const az: Messages = {
   },
   trust: {
     demo: '2 günlük demo, kart lazım deyil',
-    price: 'Ayda {low} {currency}-dən',
+    price: 'Məkanım üçün tariflər',
   },
   workflow: {
     heading: 'Brondan ödənişə qədər',
@@ -1211,9 +1230,9 @@ export const az: Messages = {
         keywords: ['Heselo FAQ', 'Heselo suallar', 'Heselo qiymət', 'oyun klubu proqramı suallar', 'klub idarəetmə sistemi'],
       },
       home: {
-        title: 'Heselo — klub rezervasiya və kassa paneli',
+        title: 'Oyun klubu, bilyard və antikafe üçün kassa proqramı | Heselo',
         description:
-          'Oyun klubu, karaoke, bilyard və otaqlı məkanlar: rezervasiya, canlı sessiya və kassa bir paneldə. WhatsApp/Excel əvəzinə — restoran POS deyil. {low} {currency}/aydan.',
+          'PS stansiyasını və ya bilyard masasını bron edin. Oyun vaxtını və bar sifarişini bir hesabda görün. Heselo-nu 2 gün pulsuz sınayın. Kart tələb olunmur.',
         keywords: [
           'Heselo',
           'məkan idarəetmə sistemi',

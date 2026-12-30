@@ -11,7 +11,7 @@ import {
   GUIDE_SLUGS,
   type GuideSlug,
 } from '@/data/guides'
-import { ruPsOpeningLinks } from '@/data/guides/gapEducationalGuides'
+import { ruAnticafeStopCheckExample, ruPsOpeningLinks } from '@/data/guides/gapEducationalGuides'
 import { getSolution } from '@/data/solutions'
 import { applyCatalogPricesDeep } from '@/lib/catalogCopy'
 import { formatDate } from '@/lib/format'
@@ -85,6 +85,9 @@ const faqMessages = {
         <p class="eyebrow">{messages.nav.guides}</p>
         <h1 class="type-page-title">{guide.h1}</h1>
         <p class="lead">{guide.intro}</p>
+        {locale === 'ru' && slug === 'anticafe-rent-cost-calculation' && (
+          <p class="body">{ruAnticafeStopCheckExample}</p>
+        )}
         <p class="meta type-meta">
           {authorLabel}{' '}
           <a class="link-inline" href={localePath(locale, '/about')}>{FOUNDER.name}</a>
