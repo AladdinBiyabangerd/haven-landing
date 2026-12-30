@@ -1,9 +1,35 @@
 import type { Locale } from '@/i18n/config'
-import type { GuideCopy } from './types'
+import type { GuideCopy, VendorFact } from './types'
 
 const PUBLISHED = '2026-10-17'
-const MODIFIED = '2026-10-19'
+const MODIFIED = '2026-12-30'
 const relatedSolutions: GuideCopy['relatedSolutions'] = ['billiards', 'pos', 'reservations']
+
+export const biliardo: VendorFact = {
+  vendor: 'Biliardo.kz',
+  source: 'https://biliardo.kz/',
+  checked: '2026-12-30',
+  price: '1 000 / 1 500 / 2 500',
+  currency: 'KZT',
+  trialDays: 14,
+  details: {
+    az: {
+      unit: 'Masa / ay · Старт, Клуб, Владелец',
+      hardware: 'Windows 10/11. İşıq üçün ayrıca USB kontroller',
+      features: 'Oflayn uçot, bron və bar. Sınaqdan sonra 3 masayadək məhdud pulsuz rejim',
+    },
+    en: {
+      unit: 'Table / month · Старт, Клуб, Владелец',
+      hardware: 'Windows 10/11. Optional USB lighting controller',
+      features: 'Offline tracking, reservations and bar. Limited free mode for up to 3 tables after trial',
+    },
+    ru: {
+      unit: 'Стол в месяц · Старт, Клуб, Владелец',
+      hardware: 'Windows 10/11. Для света отдельно нужен USB-контроллер',
+      features: 'Офлайн-учёт, бронь и бар. После теста доступен ограниченный бесплатный режим до 3 столов',
+    },
+  },
+}
 
 const guides: Record<
   Locale,
@@ -23,7 +49,7 @@ const guides: Record<
       'regional bilyard pos',
     ],
     intro:
-      'Biliardo.kz (biliardo.kz, yoxlama 18.10.2026) Windows 10/11 oflayn desktop + web sahibi kabinetidir: oyunla birlikdə masa işığı (USB relye dəsti, ~15 000 ₸/masa), bron, turnir və rollar. Açıq tariflər: Старт 1 000 ₸, Клуб 1 500 ₸, Владелец 2 500 ₸ /masa/ay; 14 gün trial sonrası 3 masaya qədər forever free; ömürlük 45 000/75 000 ₸/masa. Heselo relye təklif etmir — AZ/EN/RU bulud, otaq+masa+bar+kassa. Bu yazı dürüst müqayisədir.',
+      'Biliardo.kz (biliardo.kz, yoxlama 30.12.2026) Windows 10/11 oflayn desktop + web sahibi kabinetidir: oyunla birlikdə masa işığı (USB relye dəsti, ~15 000 ₸/masa), bron, turnir və rollar. Açıq tariflər: Старт 1 000 ₸, Клуб 1 500 ₸, Владелец 2 500 ₸ /masa/ay; 14 gün trial sonrası 3 masaya qədər forever free; ömürlük 45 000/75 000 ₸/masa. Heselo relye təklif etmir — AZ/EN/RU bulud, otaq+masa+bar+kassa. Bu yazı dürüst müqayisədir.',
     sections: [
       {
         id: 'overlap',
@@ -45,16 +71,7 @@ const guides: Record<
         paragraphs: [
           'Bakı və Azərbaycan klubları, AZ/RU panel, qarışıq məkan (bilyard+PS+karaoke) və rezervasiya + canlı sessiya bir yerdə lazımdırsa, Heselo uyğundur. Bilyard {billiards} {currency}/aydan başlayır; işıq relye yoxdur.',
         ],
-        table: {
-          headers: ['Aspekt', 'Biliardo.kz', 'Heselo'],
-          rows: [
-            ['Platforma', 'Windows oflayn + web kabinet', 'Web / bulud'],
-            ['İşıq relye', 'Bəli (USB dəst)', 'Xeyr'],
-            ['Rezervasiya + sessiya', 'Bəli*', 'Bəli'],
-            ['Qiymət', '1000–2500 ₸/masa/ay*', '{billiards} {currency}/aydan'],
-            ['Dillər', 'RU, KZ', 'AZ, EN, RU'],
-          ],
-        },
+        comparison: { venue: 'billiards', vendors: [biliardo] },
       },
     ],
     faq: [
@@ -87,7 +104,7 @@ const guides: Record<
       'billiards club software',
     ],
     intro:
-      'Biliardo.kz (biliardo.kz, checked 18 Oct 2026) is a Windows 10/11 offline desktop plus a web owner cabinet: table lights with the game (USB relay kit, ~15 000 ₸/table), booking, tournaments and roles. Published rates: Start 1 000 ₸, Club 1 500 ₸, Owner 2 500 ₸ per table/month; forever free up to 3 tables after a 14-day trial; lifetime buyout 45 000/75 000 ₸ per table. Heselo has no light relay — AZ/EN/RU cloud with room+table+bar+cash. Honest comparison.',
+      'Biliardo.kz (biliardo.kz, checked 30 Dec 2026) is a Windows 10/11 offline desktop plus a web owner cabinet: table lights with the game (USB relay kit, ~15 000 ₸/table), booking, tournaments and roles. Published rates: Start 1 000 ₸, Club 1 500 ₸, Owner 2 500 ₸ per table/month; forever free up to 3 tables after a 14-day trial; lifetime buyout 45 000/75 000 ₸ per table. Heselo has no light relay — AZ/EN/RU cloud with room+table+bar+cash. Honest comparison.',
     sections: [
       {
         id: 'overlap',
@@ -109,16 +126,7 @@ const guides: Record<
         paragraphs: [
           'If you run a Baku or Azerbaijan club and need AZ/RU UI, mixed venues (billiards+PS+karaoke), and booking plus a live session together, Heselo fits. Billiards starts at {billiards} {currency}/month; no light relay.',
         ],
-        table: {
-          headers: ['Aspect', 'Biliardo.kz', 'Heselo'],
-          rows: [
-            ['Platform', 'Windows offline + web cabinet', 'Web / cloud'],
-            ['Light relay', 'Yes (USB kit)', 'No'],
-            ['Booking + session', 'Yes*', 'Yes'],
-            ['Price', '1000–2500 ₸/table/mo*', 'From {billiards} {currency}/month'],
-            ['Languages', 'RU, KZ', 'AZ, EN, RU'],
-          ],
-        },
+        comparison: { venue: 'billiards', vendors: [biliardo] },
       },
     ],
     faq: [
@@ -151,7 +159,7 @@ const guides: Record<
       'программа для бильярдного клуба',
     ],
     intro:
-      'Biliardo.kz (biliardo.kz, проверка 18.10.2026) — офлайн Windows 10/11 плюс web-кабинет владельца: свет над столом с игрой (USB-реле, ~15 000 ₸/стол), бронь, турниры и роли. Тарифы: Старт 1 000 ₸, Клуб 1 500 ₸, Владелец 2 500 ₸ за стол/мес; forever free до 3 столов после trial 14 дней; выкуп 45 000/75 000 ₸ за стол. У Heselo реле нет — AZ/EN/RU облако, комната+стол+бар+касса. Честное сравнение.',
+      'Biliardo.kz (biliardo.kz, проверка 30.12.2026) — офлайн Windows 10/11 плюс web-кабинет владельца: свет над столом с игрой (USB-реле, ~15 000 ₸/стол), бронь, турниры и роли. Тарифы: Старт 1 000 ₸, Клуб 1 500 ₸, Владелец 2 500 ₸ за стол/мес; forever free до 3 столов после trial 14 дней; выкуп 45 000/75 000 ₸ за стол. У Heselo реле нет — AZ/EN/RU облако, комната+стол+бар+касса. Честное сравнение.',
     sections: [
       {
         id: 'overlap',
@@ -173,16 +181,7 @@ const guides: Record<
         paragraphs: [
           'Если клуб в Баку или Азербайджане и нужны AZ/RU, смешанное заведение (бильярд+PS+караоке), бронь и живой сеанс вместе — Heselo уместен. Бильярд от {billiards} {currency}/мес; реле света нет.',
         ],
-        table: {
-          headers: ['Аспект', 'Biliardo.kz', 'Heselo'],
-          rows: [
-            ['Платформа', 'Windows офлайн + web-кабинет', 'Web / облако'],
-            ['Реле света', 'Да (USB-комплект)', 'Нет'],
-            ['Бронь + сеанс', 'Да*', 'Да'],
-            ['Цена', '1000–2500 ₸/стол/мес*', 'от {billiards} {currency}/мес'],
-            ['Языки', 'RU, KZ', 'AZ, EN, RU'],
-          ],
-        },
+        comparison: { venue: 'billiards', vendors: [biliardo] },
       },
     ],
     faq: [

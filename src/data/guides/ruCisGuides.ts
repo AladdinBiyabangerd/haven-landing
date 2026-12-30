@@ -1,5 +1,6 @@
 import type { Locale } from '@/i18n/config'
-import type { GuideCopy } from './types'
+import type { GuideCopy, VendorFact } from './types'
+import { gameClubWork, gmclb } from './gameclubAlternativeGuide'
 
 const PUBLISHED = '2026-10-16'
 
@@ -11,6 +12,84 @@ type CatalogEntry = {
   copy: Record<Locale, LocalizedGuide>
 }
 
+const smartTimer: VendorFact = {
+  vendor: 'СмартТаймер',
+  source: 'https://smarttimer.ru/',
+  checked: '2026-12-30',
+  price: null,
+  currency: 'RUB',
+  trialDays: null,
+  details: {
+    az: {
+      unit: '2, 4, 8 və ya 16 kanallı dəst',
+      hardware: 'TV üçün idarəetmə bloku',
+      features: 'Oyun vaxtının uçotu. Demoda bir işəsalma 5 dəqiqə ilə məhdudlaşır',
+    },
+    en: {
+      unit: 'Kit with 2, 4, 8 or 16 channels',
+      hardware: 'TV controller',
+      features: 'Session timing. The demo limits each activation to 5 minutes',
+    },
+    ru: {
+      unit: 'Комплект на 2, 4, 8 или 16 каналов',
+      hardware: 'Блок управления ТВ',
+      features: 'Учёт времени. В демоверсии одно включение ограничено 5 минутами',
+    },
+  },
+}
+
+const senet: VendorFact = {
+  vendor: 'SENET',
+  source: 'https://senet.cloud/pricing',
+  checked: '2026-12-30',
+  price: '3',
+  currency: 'USD',
+  trialDays: null,
+  details: {
+    az: {
+      unit: 'Cihaz üzrə başlanğıc qiymət, məkanda ən azı 20 cihaz',
+      hardware: 'Konsol idarəsi üçün Smart TV tətbiqi',
+      features: 'Kompüter və konsollar birlikdə sayılır. Bron imkanları paketdən asılıdır',
+    },
+    en: {
+      unit: 'Starting price per device, tiers from 20 devices per location',
+      hardware: 'Smart TV app for console management',
+      features: 'PCs and consoles count together. Booking options depend on the package',
+    },
+    ru: {
+      unit: 'От 3 USD за устройство, пакеты от 20 устройств на точку',
+      hardware: 'Приложение Smart TV для управления консолями',
+      features: 'ПК и консоли считаются вместе. Возможности брони зависят от пакета',
+    },
+  },
+}
+
+const smartShell: VendorFact = {
+  vendor: 'SmartShell',
+  source: 'https://smartshell.gg/price/',
+  checked: '2026-12-30',
+  price: '280',
+  currency: 'RUB',
+  trialDays: 30,
+  details: {
+    az: {
+      unit: 'Starter · oyun yeri / ay',
+      hardware: 'Konsolun idarəsi üçün kontroller',
+      features: 'Konsol ayrıca oyun yeri sayılır. Administrator paneli ödənişsizdir',
+    },
+    en: {
+      unit: 'Starter · gaming station / month',
+      hardware: 'Controller for console management',
+      features: 'Each console counts as a station. The administrator panel is free',
+    },
+    ru: {
+      unit: 'Starter · игровое место в месяц',
+      hardware: 'Контроллер для управления приставкой',
+      features: 'Приставка считается отдельным местом. За панель администратора платить не нужно',
+    },
+  },
+}
+
 const catalog: CatalogEntry[] = [
   {
     slug: "ps-club-software-comparison",
@@ -20,7 +99,7 @@ const catalog: CatalogEntry[] = [
         shortTitle: "PS proqram müqayisəsi",
         h1: "PS klubu proqramları: 2026 müqayisəsi",
         seoTitle: "PS klubu proqramı: 2026 müqayisəsi | Heselo",
-        seoDescription: "PS klubu proqramlarını müqayisə edirik: qiymət modeli, bron, bar, növbə, avadanlıq. Cədvəl — açıq mənbələr, oktyabr 2026.",
+        seoDescription: "PS klubu proqramlarını müqayisə edirik: qiymət modeli, bron, bar, növbə, avadanlıq. Cədvəl — açıq mənbələr, dekabr 2026.",
         keywords: [
           "ps klub proqramı müqayisə",
           "playstation klub proqramı",
@@ -29,24 +108,14 @@ const catalog: CatalogEntry[] = [
           "senet ps klub",
           "oyun klubu proqramı",
         ],
-        intro: "PS klubu üçün proqram seçərkən yalnız aylıq abunəyə baxmaq azdır: qiymət konsol başına mı, klub üzrə mi, bron və bar sessiyaya bağlanırmı, TV pultu tələb olunurmu — bunlar gündəlik işi dəyişir. Bu bələdçi oktyabr 2026 tarixinə görə açıq mənbələrlə müqayisə metodologiyasını və Heselonun harada uyğun olub-olmadığını izah edir.",
+        intro: "PS klubu üçün proqram seçərkən yalnız aylıq abunəyə baxmaq azdır: qiymət konsol başına mı, klub üzrə mi, bron və bar sessiyaya bağlanırmı, TV pultu tələb olunurmu — bunlar gündəlik işi dəyişir. Bu bələdçi dekabr 2026 tarixinə görə açıq mənbələrlə müqayisə metodologiyasını və Heselonun harada uyğun olub-olmadığını izah edir.",
         sections: [
           {
             id: "methodology",
             title: "Metodologiya və mənbələr",
             paragraphs: [
-              "Müqayisə tarixi: 2026-10-16. Rəqiblərin rəsmi saytları və ictimai sənədləri oxunub; burada uydurma qiymət yoxdur — yalniz model və funksiya.",
-              "Mənbələr: gmclb.ru, smarttimer.ru, senet.cloud, smartshell.gg. Heselo: heselo.online və /ru/solutions/gaming/.",
+              "Hər proqram üçün rəsmi mənbəni ayrıca yoxladıq. Kabinə, cihaz və məkan üzrə qiymətləri eyni sayda oyun yeri üçün hesablayın.",
             ],
-            table: {
-              headers: ["Mənbə", "Nə yoxlanılıb", "Tarix"],
-              rows: [
-                ["gmclb.ru", "Qiymət modeli, funksiyalar", "2026-10"],
-                ["smarttimer.ru", "Tariflər səhifəsi, modul təsviri", "2026-10"],
-                ["senet.cloud / smartshell.gg", "PS klub modulu, abunə", "2026-10"],
-                ["Heselo", "Oyun klubu həlli, açıq planlar", "2026-10"],
-              ],
-            },
           },
           {
             id: "summary",
@@ -54,16 +123,7 @@ const catalog: CatalogEntry[] = [
             paragraphs: [
               "Aşağıdakı cədvəl ssenarini sadələşdirir; demo və müqavilə şərtləri fərqli ola bilər.",
             ],
-            table: {
-              headers: ["", "GameClub", "SmartTimer", "SENET / SmartShell", "Heselo"],
-              rows: [
-                ["Qiymət modeli", "Saytda abunə (detallar sorğu ilə)", "Konsol/klub modeli saytda", "Klub üzrə paketlər", "Açıq: {gaming} {currency}/ay «Kiçik»"],
-                ["Pult / TV idarəetmə", "Launj SaaS, pult icarəsi ssenarisi", "Taymer + POS, avadanlıq ayrıca", "Konsol klubu fokusu", "TV pultu satmırıq — admin panel"],
-                ["Bron", "Onlayn bron", "Rezervasiya modulu", "Bron + sessiya", "Stansiya təqvimi, telefon bronu"],
-                ["Bar", "Sessiyaya bağlı sifariş", "POS inteqrasiyası", "Bar / kassa", "Bar sessiya hesabına"],
-                ["Növbə", "Kassa hesabatı", "Növbə / kassa", "Shift hesabatı", "Kassa növbəsi açılış/bağlanış"],
-              ],
-            },
+            comparison: { venue: 'gaming', vendors: [gameClubWork, gmclb, smartTimer, senet, smartShell] },
           },
           {
             id: "price-model",
@@ -99,7 +159,7 @@ const catalog: CatalogEntry[] = [
             id: "when-not-heselo",
             title: "Heselo uyğun olmaya bilər",
             paragraphs: [
-              "50+ diskless PC klub, RF üçün SmartShell ekosistemi ilə tam inteqrasiya və ya yalnız ingilisdilli GameClub SaaS — bu hallarda ixtisaslaşmış həll yoxlayın.",
+              "50+ diskless PC klub, RF üçün SmartShell ekosistemi ilə tam inteqrasiya və ya gameclub.work üzrə xüsusi tələblər — bu hallarda ixtisaslaşmış həll yoxlayın.",
               "Yalnız taymer lazımdırsa və POS ayrıca qalsın — SmartTimer kimi yüngül variant baxıla bilər.",
             ],
           },
@@ -121,7 +181,7 @@ const catalog: CatalogEntry[] = [
         faq: [
           {
             q: "Hansı proqram PS klubu üçün ən ucuzdur?",
-            a: "Qiymət konsol sayından, POS ehtiyacından və regiondan asılıdır; burada rəqib qiyməti uydurmuruq. gmclb.ru, smarttimer.ru və senet.cloud saytlarından oktyabr 2026 tarixinə görə sorğu edin və Heselo {gaming} {currency}/ay planı ilə müqayisə edin.",
+            a: "gameclub.work qiyməti kabinə üzrə USD ilə, gmclb.ru isə RUB ilə göstərir. Heselo planı stansiya sayına görə {gaming} {currency}/aydan başlayır.",
           },
           {
             q: "TV pultu və ya konsol kilidi lazımdır?",
@@ -133,7 +193,7 @@ const catalog: CatalogEntry[] = [
           },
           {
             q: "SmartTimer yalnız taymerdirmi?",
-            a: "SmartTimer PS klub üçün taymer + POS ekosistemi kimi təqdim olunur; funksiya dərinliyi saytda moduldan asılıdır. Tam klub paneli lazımdırsa demoda bron və növbəni yoxlayın.",
+            a: "SmartTimer oyun vaxtını ölçür və TV-ni kontrollerlə idarə edir. Bron və kassa inteqrasiyasının şərtləri məlum deyil.",
           },
           {
             q: "SENET və SmartShell fərqi nədir?",
@@ -151,7 +211,7 @@ const catalog: CatalogEntry[] = [
         shortTitle: "PS software comparison",
         h1: "PS club software: 2026 comparison",
         seoTitle: "PS Club Software: 2026 Comparison | Heselo",
-        seoDescription: "Compare PS club software: pricing model, booking, bar on the session bill, shifts and hardware. Table from public sources, October 2026.",
+        seoDescription: "Compare PS club software: pricing model, booking, bar on the session bill, shifts and hardware. Table from public sources, December 2026.",
         keywords: [
           "ps club software comparison",
           "playstation club software",
@@ -160,24 +220,14 @@ const catalog: CatalogEntry[] = [
           "senet gaming club",
           "console lounge software",
         ],
-        intro: "Choosing software for a PS club is not just about the monthly fee: per-console vs per-venue pricing, whether booking and bar sales tie to the live session, and whether you need TV controllers all change daily work. This guide explains our October 2026 methodology from public sources and where Heselo fits — or does not.",
+        intro: "Choosing software for a PS club is not just about the monthly fee: per-console vs per-venue pricing, whether booking and bar sales tie to the live session, and whether you need TV controllers all change daily work. This guide explains our December 2026 methodology from public sources and where Heselo fits — or does not.",
         sections: [
           {
             id: "methodology",
             title: "Methodology and sources",
             paragraphs: [
-              "Comparison date: 2026-10-16. We read vendors’ public sites; no invented competitor prices — only models and features.",
-              "Sources: gmclb.ru, smarttimer.ru, senet.cloud, smartshell.gg. Heselo: heselo.online and /ru/solutions/gaming/.",
+              "Each row links to the provider. Compare the cost for the same number of stations, taking account of booth, device and venue fees.",
             ],
-            table: {
-              headers: ["Source", "What we checked", "Date"],
-              rows: [
-                ["gmclb.ru", "Pricing model, features", "2026-10"],
-                ["smarttimer.ru", "Rates page, modules", "2026-10"],
-                ["senet.cloud / smartshell.gg", "PS club module, subscription", "2026-10"],
-                ["Heselo", "Gaming solution, public plans", "2026-10"],
-              ],
-            },
           },
           {
             id: "summary",
@@ -185,16 +235,7 @@ const catalog: CatalogEntry[] = [
             paragraphs: [
               "The table simplifies scenarios; demo and contract terms may differ.",
             ],
-            table: {
-              headers: ["", "GameClub", "SmartTimer", "SENET / SmartShell", "Heselo"],
-              rows: [
-                ["Price model", "Subscription on site (details on request)", "Per-console/club on site", "Venue packages", "Public: {gaming} {currency}/mo Start"],
-                ["Controller / TV", "Lounge SaaS, pad rental scenarios", "Timer + POS, hardware separate", "Console club focus", "No TV controllers — admin panel"],
-                ["Booking", "Online booking", "Reservation module", "Booking + session", "Station calendar, phone bookings"],
-                ["Bar", "Orders on session", "POS integration", "Bar / till", "Bar on session bill"],
-                ["Shift", "Cash reports", "Shift / till", "Shift reports", "Cash shift open/close"],
-              ],
-            },
+            comparison: { venue: 'gaming', vendors: [gameClubWork, gmclb, smartTimer, senet, smartShell] },
           },
           {
             id: "price-model",
@@ -230,7 +271,7 @@ const catalog: CatalogEntry[] = [
             id: "when-not-heselo",
             title: "When Heselo may not fit",
             paragraphs: [
-              "Large diskless PC venues, deep SmartShell-only RF stack, or English-only GameClub SaaS may be better served elsewhere.",
+              "Large diskless PC venues, deep SmartShell-only RF stack, or specific gameclub.work integrations may be better served elsewhere.",
               "If you only need a timer and keep POS separate, a lighter tool like SmartTimer may be enough.",
             ],
           },
@@ -252,7 +293,7 @@ const catalog: CatalogEntry[] = [
         faq: [
           {
             q: "Which PS club software is cheapest?",
-            a: "Depends on console count, POS needs and region; we do not invent competitor prices. Request quotes from gmclb.ru, smarttimer.ru and senet.cloud as of October 2026 and compare with Heselo from {gaming} {currency}/month.",
+            a: "gameclub.work bills each booth in USD and gmclb.ru quotes RUB. Heselo plans start at {gaming} {currency}/month based on station count.",
           },
           {
             q: "Do I need TV controllers or locks?",
@@ -264,7 +305,7 @@ const catalog: CatalogEntry[] = [
           },
           {
             q: "Is SmartTimer only a timer?",
-            a: "SmartTimer is marketed as timer + POS ecosystem for PS clubs; depth depends on modules on their site. If you need full club panel, test booking and shifts in a demo.",
+            a: "SmartTimer tracks time and controls TVs. Booking and POS integration details are not specified.",
           },
           {
             q: "SENET vs SmartShell?",
@@ -291,24 +332,14 @@ const catalog: CatalogEntry[] = [
           "senet ps клуб",
           "система управления ps клубом",
         ],
-        intro: "Выбор программы для PS-клуба — не только абонентская плата. Важны тарификация за консоль или за клуб, связка брони и бара с сеансом, учёт смены и нужно ли отдельное «железо» на TV. Материал актуален на 16.10.2026; цены конкурентов не выдумываем — смотрим публичные страницы. Чек-лист функций — в отдельной статье; страница продукта Heselo — /ru/solutions/gaming/. Heselo создан в Баку, панель на русском, подходит и для удалённого управления в СНГ.",
+        intro: "Выбор программы для PS-клуба — не только абонентская плата. Важны тарификация за консоль или за клуб, связка брони и бара с сеансом, учёт смены и нужно ли отдельное «железо» на TV. Материал актуален на 30.12.2026; цены конкурентов не выдумываем — смотрим публичные страницы. Чек-лист функций — в отдельной статье; страница продукта Heselo — /ru/solutions/gaming/. Heselo создан в Баку, панель на русском, подходит и для удалённого управления в СНГ.",
         sections: [
           {
             id: "methodology",
             title: "Методология и источники",
             paragraphs: [
-              "Дата среза: 16 октября 2026. Сверяли описание функций и модель оплаты на сайтах вендоров; в таблицах нет «утёкших» прайсов — только то, что заявлено публично.",
-              "Источники: https://gmclb.ru, https://smarttimer.ru, https://senet.cloud, https://smartshell.gg. Heselo: heselo.online и /ru/solutions/gaming/.",
+              "В каждой строке есть ссылка на сайт поставщика. Сначала посчитайте стоимость для одного и того же числа мест с учётом тарифа за кабинку, устройство или клуб.",
             ],
-            table: {
-              headers: ["Источник", "Что смотрели", "Дата"],
-              rows: [
-                ["gmclb.ru", "Модель подписки, модули", "2026-10"],
-                ["smarttimer.ru", "Тарифы, POS/таймер", "2026-10"],
-                ["senet.cloud / smartshell.gg", "PS-клуб, пакеты", "2026-10"],
-                ["Heselo", "Игровой клуб, тарифы «Старт»", "2026-10"],
-              ],
-            },
           },
           {
             id: "summary",
@@ -316,16 +347,7 @@ const catalog: CatalogEntry[] = [
             paragraphs: [
               "Упрощённый срез для первичного отбора; детали — в демо и договоре.",
             ],
-            table: {
-              headers: ["", "GameClub", "СмартТаймер", "SENET / SmartShell", "Heselo"],
-              rows: [
-                ["Модель цены", "SaaS, детали на сайте", "За консоль / клуб на сайте", "Пакеты под клуб", "Открыто: {gaming} {currency}, «Старт»"],
-                ["Пульт / TV", "Launj SaaS, сценарии с пультами", "Таймер + касса, железо отдельно", "Фокус на консольный клуб", "Без TV-пультов — панель администратора"],
-                ["Бронирование", "Онлайн-бронь", "Модуль записи", "Бронь + сеанс", "Карта станций, запись по телефону"],
-                ["Бар", "Заказ в счёт сеанса", "Интеграция с POS", "Бар / касса", "Бар в счёт сеанса"],
-                ["Смена", "Отчёты по кассе", "Смена / Z-отчёт", "Смена", "Открытие и закрытие кассы"],
-              ],
-            },
+            comparison: { venue: 'gaming', vendors: [gameClubWork, gmclb, smartTimer, senet, smartShell] },
           },
           {
             id: "price-model",
@@ -361,7 +383,7 @@ const catalog: CatalogEntry[] = [
             id: "when-not-heselo",
             title: "Когда Heselo не лучший выбор",
             paragraphs: [
-              "Крупный diskless PC-зал, стек только под SmartShell в РФ или нужен исключительно англоязычный GameClub — имеет смысл сравнить специализированные продукты.",
+              "Крупный diskless PC-зал, стек только под SmartShell в РФ или нужна интеграция с gameclub.work — имеет смысл сравнить специализированные продукты.",
               "Если нужен только таймер, а касса уже есть — посмотрите облегчённые решения вроде СмартТаймера.",
             ],
           },
@@ -383,7 +405,7 @@ const catalog: CatalogEntry[] = [
         faq: [
           {
             q: "Какая программа для PS-клуба дешевле?",
-            a: "Зависит от числа консолей, кассы и региона; мы не публикуем выдуманные цены конкурентов. Запросите расчёт на gmclb.ru, smarttimer.ru и senet.cloud на октябрь 2026 и сравните с Heselo от {gaming} {currency}/мес.",
+            a: "На gameclub.work цена за кабинку указана в USD, на gmclb.ru — в RUB. Тарифы Heselo зависят от числа станций и начинаются от {gaming} {currency}/мес.",
           },
           {
             q: "Нужны ли TV-пульты или блокировка консолей?",
@@ -395,7 +417,7 @@ const catalog: CatalogEntry[] = [
           },
           {
             q: "СмартТаймер — только таймер?",
-            a: "На сайте позиционируется как таймер и POS для PS-клуба; глубина зависит от подключённых модулей. Если нужны бронь и смена — проверьте в демо.",
+            a: "СмартТаймер учитывает время и управляет телевизорами через контроллер. Условия интеграции с кассой и бронированием не указаны.",
           },
           {
             q: "Чем отличаются SENET и SmartShell?",
@@ -1722,7 +1744,9 @@ export function ruCisGuides(locale: Locale): GuideCopy[] {
     slug: entry.slug as GuideCopy['slug'],
     ...entry.copy[locale],
     datePublished: PUBLISHED,
-    dateModified: entry.slug === 'how-to-open-anticafe' ? '2026-12-24' : PUBLISHED,
+    dateModified: entry.slug === 'ps-club-software-comparison'
+      ? '2026-12-30'
+      : entry.slug === 'how-to-open-anticafe' ? '2026-12-24' : PUBLISHED,
     relatedSolutions: entry.relatedSolutions,
   }))
 }

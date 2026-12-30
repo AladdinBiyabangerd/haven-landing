@@ -1,3 +1,4 @@
+import type { Locale } from '@/i18n/config'
 import type { SolutionSlug } from '@/data/solutions/types'
 
 export const GUIDE_SLUGS = [
@@ -86,6 +87,21 @@ export const TEASER_GUIDE_SLUGS_RU = [
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number]
 
+export type VendorFact = {
+  vendor: string
+  source: `https://${string}`
+  featureSource?: `https://${string}`
+  checked: `${number}-${number}-${number}`
+  price: string | null
+  currency: string | null
+  trialDays: number | null
+  details: Record<Locale, {
+    unit: string | null
+    hardware: string | null
+    features: string
+  }>
+}
+
 export type GuideCopy = {
   slug: GuideSlug
   shortTitle: string
@@ -101,6 +117,7 @@ export type GuideCopy = {
     title: string
     paragraphs: string[]
     bullets?: string[]
+    comparison?: { venue: 'gaming' | 'billiards'; vendors: VendorFact[] }
     /** Optional comparison / feature table rendered under paragraphs and bullets */
     table?: {
       headers: string[]

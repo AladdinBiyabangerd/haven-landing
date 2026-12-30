@@ -13,7 +13,7 @@ import {
 } from '@/data/guides'
 import { ruAnticafeStopCheckExample, ruPsOpeningLinks } from '@/data/guides/gapEducationalGuides'
 import { getSolution } from '@/data/solutions'
-import { applyCatalogPricesDeep } from '@/lib/catalogCopy'
+import { applyCatalogPricesDeep, catalogPriceVars } from '@/lib/catalogCopy'
 import { formatDate } from '@/lib/format'
 import { FOUNDER, localePath, trialSignupUrl } from '@/lib/site'
 import { contactPath, pricingPath } from '@/lib/journey'
@@ -38,7 +38,46 @@ if (!guideRaw) {
 }
 const guide = applyCatalogPricesDeep(guideRaw, locale)
 const sectionLinks = locale === 'ru' && slug === 'how-to-open-playstation-club' ? ruPsOpeningLinks : undefined
-const sections = guide.sections.map(section => ({ section, link: sectionLinks?.[section.id] }))
+const labels = {
+  az: {
+    source: 'Proqram və mənbə', cost: 'Qiymət və vahid', setup: 'Avadanlıq və imkanlar',
+    unknown: 'Məlum deyil', currency: 'Valyuta', price: 'Qiymət', unit: 'Vahid', hardwareLabel: 'Avadanlıq', featureLink: 'Funksiyalar', trial: 'Sınaq', days: 'gün',
+    gaming: 'Məkan / ay · stansiya sayına görə', billiards: 'Məkan / ay · masa sayına görə',
+    hardware: 'Brauzerli kompüter və ya planşet', features: 'Bron, seans vaxtı, bar və kassa növbələri',
+  },
+  en: {
+    source: 'Product and source', cost: 'Price and unit', setup: 'Hardware and features',
+    unknown: 'Not specified', currency: 'Currency', price: 'Price', unit: 'Unit', hardwareLabel: 'Hardware', featureLink: 'Features', trial: 'Trial', days: 'days',
+    gaming: 'Venue / month by station count', billiards: 'Venue / month by table count',
+    hardware: 'Computer or tablet with a browser', features: 'Bookings, session timing, bar orders and cash shifts',
+  },
+  ru: {
+    source: 'Программа и источник', cost: 'Цена и единица расчёта', setup: 'Оборудование и функции',
+    unknown: 'Не указано', currency: 'Валюта', price: 'Цена', unit: 'Единица', hardwareLabel: 'Оборудование', featureLink: 'Функции', trial: 'Тест', days: 'дн.',
+    gaming: 'Заведение в месяц по числу станций', billiards: 'Заведение в месяц по числу столов',
+    hardware: 'Компьютер или планшет с браузером', features: 'Бронь, учёт времени, бар и кассовые смены',
+  },
+}[locale]
+
+const sections = guide.sections.map(section => {
+  const link = sectionLinks?.[section.id]
+  if (!section.comparison) return { section, link }
+  const { venue, vendors } = section.comparison
+  const fees = catalogPriceVars(locale)
+  const facts = vendors.map(({ details, ...fact }) => ({ ...fact, ...details[locale] }))
+  facts.push({
+    vendor: 'Heselo',
+    source: `https://heselo.online/${locale}/pricing/`,
+    checked: '2026-12-30',
+    price: `${fees[venue]}–${fees[venue === 'gaming' ? 'gamingHigh' : 'billiardsHigh']}`,
+    currency: fees.currency,
+    trialDays: 2,
+    unit: labels[venue],
+    hardware: labels.hardware,
+    features: labels.features,
+  })
+  return { section, link, facts }
+})
 
 const authorLabel = { az: 'Müəllif', en: 'Author', ru: 'Автор' }[locale]
 const related = guide.relatedSolutions
@@ -97,7 +136,7 @@ const faqMessages = {
       </header>
 
       {
-        sections.map(({ section, link }) => (
+        sections.map(({ section, link, facts }) => (
           <section aria-labelledby={section.id}>
             <h2 id={section.id} class="sub">
               {section.title}
@@ -119,6 +158,38 @@ const faqMessages = {
                 ))}
               </ul>
             ) : null}
+            {facts && (
+              <table class="guide-table facts" aria-labelledby={section.id} role="table">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    {[labels.source, labels.cost, labels.setup].map(label => (
+                      <th scope="col" role="columnheader">{label}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody role="rowgroup">
+                  {facts.map(fact => (
+                    <tr role="row">
+                      <th scope="row" role="rowheader">
+                        <a class="link-inline" href={fact.source}>{fact.vendor}</a>
+                        {fact.featureSource && <a class="link-inline" href={fact.featureSource}>{labels.featureLink}</a>}
+                        <time datetime={fact.checked}>{fact.checked}</time>
+                      </th>
+                      <td role="cell">
+                        <strong>{fact.price ?? `${labels.price} · ${labels.unknown}`}</strong>
+                        {fact.currency ? ` ${fact.currency}` : <span>{labels.currency} · {labels.unknown}</span>}
+                        <span>{fact.unit ?? `${labels.unit} · ${labels.unknown}`}</span>
+                        <span>{labels.trial} · {fact.trialDays ? `${fact.trialDays} ${labels.days}` : labels.unknown}</span>
+                      </td>
+                      <td role="cell" data-label={labels.setup}>
+                        <span>{fact.hardware ?? `${labels.hardwareLabel} · ${labels.unknown}`}</span>
+                        <span>{fact.features}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
             {section.table ? (
               <div class="table-wrap">
                 <table class="guide-table">
@@ -331,6 +402,59 @@ const faqMessages = {
     color: var(--ink);
     font-weight: 500;
     white-space: nowrap;
+  }
+  .facts {
+    min-width: 0;
+    margin-top: var(--gap);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .facts thead {
+    background: var(--bg-soft);
+  }
+  .facts th a,
+  .facts time,
+  .facts span {
+    display: block;
+  }
+  .facts time {
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+  .facts td:nth-child(2) {
+    width: 34%;
+  }
+  .facts tbody tr:last-child th {
+    border-bottom: none;
+  }
+  @media (max-width: 759px) {
+    .facts thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .facts, .facts tbody, .facts tr, .facts td, .facts th {
+      display: block;
+    }
+    .facts tbody th {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      background: var(--bg-soft);
+      border: none;
+    }
+    .facts td:nth-child(2) {
+      width: auto;
+      border: none;
+      padding-bottom: 0;
+    }
+    .facts td:last-child::before {
+      content: attr(data-label);
+      font-weight: 600;
+    }
   }
   .related {
     margin-top: 2.5rem;

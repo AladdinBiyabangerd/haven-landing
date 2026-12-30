@@ -1,8 +1,8 @@
 import type { Locale } from '@/i18n/config'
-import type { GuideCopy } from './types'
+import type { GuideCopy, VendorFact } from './types'
 
 const PUBLISHED = '2026-10-08'
-const MODIFIED = '2026-10-08'
+const MODIFIED = '2026-12-30'
 
 const relatedSolutions: GuideCopy['relatedSolutions'] = [
   'gaming',
@@ -10,6 +10,58 @@ const relatedSolutions: GuideCopy['relatedSolutions'] = [
   'pos',
   'inventory',
 ]
+
+export const gameClubWork: VendorFact = {
+  vendor: 'GameClub · gameclub.work',
+  source: 'https://gameclub.work/',
+  checked: '2026-12-30',
+  price: '10',
+  currency: 'USD',
+  trialDays: 30,
+  details: {
+    az: {
+      unit: 'Kabinə / ay',
+      hardware: 'Brauzer. TV kilidi üçün ağıllı rozetka və ya Android TV tətbiqi',
+      features: 'Bron, bar sifarişləri və növbə hesabatı',
+    },
+    en: {
+      unit: 'Booth / month',
+      hardware: 'Browser. TV lock uses a smart plug or Android TV app',
+      features: 'Booking, bar orders and shift reports',
+    },
+    ru: {
+      unit: 'Кабинка в месяц',
+      hardware: 'Браузер. Для блокировки ТВ нужна умная розетка или приложение Android TV',
+      features: 'Бронирование, заказы бара и отчёты по сменам',
+    },
+  },
+}
+
+export const gmclb: VendorFact = {
+  vendor: 'GameClub · gmclb.ru',
+  source: 'https://gmclb.ru/pricing',
+  checked: '2026-12-30',
+  price: '1 000',
+  currency: 'RUB',
+  trialDays: 30,
+  details: {
+    az: {
+      unit: 'Kabinə / ay',
+      hardware: 'TV kilidi üçün ağıllı rozetka və ya Android TV tətbiqi',
+      features: 'Bron, bar və kassa növbələri. İlk ödənişli klublar üçün abunə aktiv qaldıqca 500 RUB',
+    },
+    en: {
+      unit: 'Booth / month',
+      hardware: 'TV lock uses a smart plug or Android TV app',
+      features: 'Booking, bar and shifts. Early paying clubs keep the 500 RUB rate while subscribed',
+    },
+    ru: {
+      unit: 'Кабинка в месяц',
+      hardware: 'Для блокировки ТВ нужна умная розетка или приложение Android TV',
+      features: 'Бронь, бар и смены. Для первых платящих клубов действует ставка 500 RUB при непрерывной подписке',
+    },
+  },
+}
 
 const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateModified' | 'relatedSolutions'>> =
   {
@@ -63,7 +115,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
           title: 'GameClub nə vaxt uyğundur?',
           paragraphs: [
             'Konsola üstünlük verən interfeys, kabin sessiyaları, pult icarəsi və qarışıq PC+konsol (PC infrastrukturuna toxunmur) GameClub-un güclü tərəfidir. Beynəlxalq launj operatorları üçün tanış SaaS modelidir.',
-            'PC diskless klub üçün GameClub özü də PC-ə üstünlük verən proqram tövsiyə etmir — bu LANGAME/IZI kateqoriyasıdır.',
+            'Diskless PC klubları üçün GameClub ixtisaslaşmış kompüter proqramından istifadə etməyi tövsiyə edir.',
           ],
           bullets: [
             'PS/Xbox launj əsas ssenaridir',
@@ -77,25 +129,9 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
           id: 'comparison',
           title: 'GameClub və Heselo — müqayisə',
           paragraphs: [
-            'GameClub qiyməti abunə modelindən asılıdır — burada uydurma rəqəm yoxdur.',
+            'gameclub.work və gmclb.ru qiymətləri fərqli valyutalarda göstərilir. Aylıq xərci hər saytın öz tarifi ilə hesablayın.',
           ],
-          table: {
-            headers: ['Aspekt', 'GameClub', 'Heselo'],
-            rows: [
-              ['Əsas fokus', 'Konsola üstünlük verən launj SaaS', 'Otaq-vaxt klub paneli (AZ)'],
-              ['Rezervasiya', 'Onlayn bron / PWA', 'Otaq və stansiya təqvimi'],
-              ['Vaxt hesabı', 'Kabin sessiyası, tarif', 'Canlı sessiya, uzadılma, tarif'],
-              ['Bar / POS', 'Sessiyaya bağlı sifariş', 'Sessiya satışı + anbar'],
-              ['PC diskless', 'Əvəz etmir (özləri də deyir)', 'Əvəz etmir'],
-              ['Qiymət', 'Abunə (sayt/sorğu)', 'Açıq: {low} {currency}/aydan'],
-              ['Dillər', 'EN fokus', 'AZ, EN, RU'],
-              [
-                'Ən yaxşı uyğunluq',
-                'PS/Xbox launj, beynəlxalq',
-                'AZ otaq-vaxt klubu, çox tip məkan',
-              ],
-            ],
-          },
+          comparison: { venue: 'gaming', vendors: [gameClubWork, gmclb] },
         },
 
         {
@@ -144,7 +180,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         },
         {
           q: 'GameClub PC klub üçündürmü?',
-          a: 'Əsasən konsola üstünlük verir; böyük diskless PC üçün özləri ixtisaslaşmış PC proqramı tövsiyə edir (LANGAME/IZI sinfi).',
+          a: 'Əsasən konsola üstünlük verir; böyük diskless PC üçün özləri ixtisaslaşmış PC proqramı tövsiyə edir.',
         },
         {
           q: 'Heselo qiyməti?',
@@ -152,7 +188,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         },
         {
           q: 'GameClub qiymətini necə müqayisə etməliyəm?',
-          a: 'Rəsmi abunə təklifi ilə — burada uydurma rəqəm yoxdur.',
+          a: 'Kabinə sayını gameclub.work üçün 10 USD, gmclb.ru standart tarifi üçün 1 000 RUB ilə vurun. Endirim şərtlərini ayrıca yoxlayın.',
         },
         {
           q: 'Karaoke və bilyard?',
@@ -225,7 +261,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
           title: 'When does GameClub fit?',
           paragraphs: [
             'Console-first UX, booth sessions, controller rentals and mixed PC+console (PC stack untouched) are GameClub’s strengths. Familiar SaaS model for international lounge operators.',
-            'For diskless PC clubs, GameClub itself points away from console-first tools — that is LANGAME/IZI territory.',
+            'For diskless PC clubs, GameClub recommends specialised PC software.',
           ],
           bullets: [
             'PS/Xbox lounge is the primary scenario',
@@ -239,25 +275,9 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
           id: 'comparison',
           title: 'GameClub vs Heselo — comparison',
           paragraphs: [
-            'GameClub pricing depends on subscription model — no invented figures here.',
+            'gameclub.work and gmclb.ru quote different currencies. Calculate each monthly total using the rate on its own site.',
           ],
-          table: {
-            headers: ['Aspect', 'GameClub', 'Heselo'],
-            rows: [
-              ['Primary focus', 'Console-first lounge SaaS', 'Room-time club panel (AZ)'],
-              ['Bookings', 'Online booking / PWA', 'Room and station calendar'],
-              ['Time billing', 'Booth session, tariffs', 'Live session, extension, rates'],
-              ['Bar / POS', 'Orders on sessions', 'Session sales + stock'],
-              ['PC diskless', 'Does not replace (they say so)', 'Does not replace'],
-              ['Pricing', 'Subscription (site/quote)', 'Public: from {low} {currency}/month'],
-              ['Languages', 'EN focus', 'AZ, EN, RU'],
-              [
-                'Best fit',
-                'PS/Xbox lounge, international',
-                'AZ room-time club, multi venue types',
-              ],
-            ],
-          },
+          comparison: { venue: 'gaming', vendors: [gameClubWork, gmclb] },
         },
 
         {
@@ -306,7 +326,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         },
         {
           q: 'Is GameClub for PC clubs?',
-          a: 'Console-first; for large diskless PC they recommend specialised PC software (LANGAME/IZI class).',
+          a: 'Console-first; for large diskless PC they recommend specialised PC software.',
         },
         {
           q: 'Heselo pricing?',
@@ -314,7 +334,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         },
         {
           q: 'How to compare GameClub pricing?',
-          a: 'Official subscription quotes — no invented figures here.',
+          a: 'Multiply your booth count by 10 USD on gameclub.work or by the standard 1,000 RUB on gmclb.ru. Check eligibility for discounts separately.',
         },
         {
           q: 'Karaoke and billiards?',
@@ -387,7 +407,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
           title: 'Когда подходит GameClub?',
           paragraphs: [
             'Console-first UX, booth-сеансы, аренда геймпадов и mixed PC+console (PC-стек не трогают) — сила GameClub. Привычная SaaS-модель для международных lounge-операторов.',
-            'Для diskless PC-клубов сам GameClub указывает на специализированный PC-софт — категория LANGAME/IZI.',
+            'Для клубов с бездисковыми ПК GameClub рекомендует специализированное ПО.',
           ],
           bullets: [
             'PS/Xbox lounge — основной сценарий',
@@ -401,25 +421,9 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
           id: 'comparison',
           title: 'GameClub и Heselo — сравнение',
           paragraphs: [
-            'Цена GameClub зависит от модели подписки — выдуманных цифр здесь нет.',
+            'На gameclub.work и gmclb.ru указаны разные валюты. Для расчёта используйте тариф конкретного сайта.',
           ],
-          table: {
-            headers: ['Аспект', 'GameClub', 'Heselo'],
-            rows: [
-              ['Основной фокус', 'Console-first lounge SaaS', 'Клубная панель времени комнат (AZ)'],
-              ['Бронирование', 'Онлайн-бронь / PWA', 'Календарь комнат и станций'],
-              ['Учёт времени', 'Booth-сеанс, тарифы', 'Живой сеанс, продление, тариф'],
-              ['Бар / POS', 'Заказы к сеансу', 'Продажи в сеансе + склад'],
-              ['PC diskless', 'Не заменяет (сами так пишут)', 'Не заменяет'],
-              ['Цена', 'Подписка (сайт/КП)', 'Открыто: от {low} {currency}/мес.'],
-              ['Языки', 'Фокус EN', 'AZ, EN, RU'],
-              [
-                'Лучшее соответствие',
-                'PS/Xbox lounge, международный',
-                'AZ клуб времени комнат, разные типы',
-              ],
-            ],
-          },
+          comparison: { venue: 'gaming', vendors: [gameClubWork, gmclb] },
         },
 
         {
@@ -468,7 +472,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         },
         {
           q: 'GameClub для PC-клубов?',
-          a: 'Console-first; для крупного diskless PC рекомендуют специализированный PC-софт (класс LANGAME/IZI).',
+          a: 'Console-first; для крупного diskless PC рекомендуют специализированный PC-софт.',
         },
         {
           q: 'Цена Heselo?',
@@ -476,7 +480,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         },
         {
           q: 'Как сравнить цену GameClub?',
-          a: 'По официальной подписке — без выдуманных цифр.',
+          a: 'Умножьте число кабинок на 10 USD для gameclub.work или на стандартные 1 000 RUB для gmclb.ru. Условия скидки проверьте отдельно.',
         },
         {
           q: 'Караоке и бильярд?',

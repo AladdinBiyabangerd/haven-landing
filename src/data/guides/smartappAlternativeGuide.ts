@@ -1,8 +1,8 @@
 import type { Locale } from '@/i18n/config'
-import type { GuideCopy } from './types'
+import type { GuideCopy, VendorFact } from './types'
 
 const PUBLISHED = '2026-10-08'
-const MODIFIED = '2026-10-08'
+const MODIFIED = '2026-12-30'
 
 const relatedSolutions: GuideCopy['relatedSolutions'] = [
   'gaming',
@@ -10,6 +10,33 @@ const relatedSolutions: GuideCopy['relatedSolutions'] = [
   'pos',
   'inventory',
 ]
+
+const smartApp: VendorFact = {
+  vendor: 'SmartApp.az',
+  source: 'https://smartapp.az/az/pricing',
+  featureSource: 'https://smartapp.az/az',
+  checked: '2026-12-30',
+  price: '39.99',
+  currency: 'AZN',
+  trialDays: 14,
+  details: {
+    az: {
+      unit: 'Smart Plan / ay',
+      hardware: null,
+      features: 'Oyun zalı rejimində PC, Xbox və PlayStation üçün tariflər və QR menyudan sifariş',
+    },
+    en: {
+      unit: 'Smart Plan / month',
+      hardware: null,
+      features: 'Gaming mode includes PC, Xbox and PlayStation rates and QR menu orders',
+    },
+    ru: {
+      unit: 'Smart Plan в месяц',
+      hardware: null,
+      features: 'Режим игрового зала поддерживает тарифы для ПК, Xbox и PlayStation и заказы по QR-меню',
+    },
+  },
+}
 
 const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateModified' | 'relatedSolutions'>> =
   {
@@ -29,7 +56,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         'Heselo',
       ],
       intro:
-        'SmartApp.az axtarışında bulud biznes platforması gözlənilir: POS, masa/sifariş, anbar, personal, QR menyu və analitika — həmçinin PC/Xbox/PlayStation otaq tarifləri, vaxt izləmə və depozit. Heselo otaq-vaxt klub paneli kimi bron, canlı sessiya və kassa növbəsinə fokuslanır; tam restoran+KDS əvəzi deyil. Bu bələdçi SmartApp tipli geniş platformanı otaq-vaxt paneli ilə müqayisə edir.',
+        'SmartApp.az axtarışında bulud biznes platforması gözlənilir: POS, masa/sifariş, anbar, personal, QR menyu və analitika — həmçinin PC/Xbox/PlayStation otaq tarifləri, vaxt uçotu. Heselo otaq-vaxt klub paneli kimi bron, canlı sessiya və kassa növbəsinə fokuslanır; tam restoran+KDS əvəzi deyil. Bu bələdçi SmartApp tipli geniş platformanı otaq-vaxt paneli ilə müqayisə edir.',
       sections: [
         {
           id: 'when-heselo-fits',
@@ -77,25 +104,9 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
           id: 'comparison',
           title: 'SmartApp.az və Heselo — müqayisə',
           paragraphs: [
-            'SmartApp qiyməti paket müddətindən asılıdır — burada uydurma rəqəm yoxdur.',
+            'Smart Plan aylıq abunədir. Bir neçə filial üçün ödəniş qaydasını ayrıca dəqiqləşdirin.',
           ],
-          table: {
-            headers: ['Aspekt', 'SmartApp.az', 'Heselo'],
-            rows: [
-              ['Əsas fokus', 'Restoran platforması + gaming hall', 'Otaq/stansiya vaxtı + klub əməliyyatı'],
-              ['QR / loyalty', 'Platformada güclü', 'Əsas fokus deyil'],
-              ['Rezervasiya', 'Platforma asılı', 'Otaq və stansiya təqvimi'],
-              ['Vaxt hesabı', 'Oyun zalı tarif/depozit', 'Canlı sessiya, uzadılma, tarif'],
-              ['Kassa', 'POS prosesi', 'Klub növbəsi + sessiya satışı'],
-              ['Qiymət', 'Paket abunə (sayt)', 'Açıq: {low} {currency}/aydan'],
-              ['Dillər', 'AZ fokus', 'AZ, EN, RU'],
-              [
-                'Ən yaxşı uyğunluq',
-                'Restoran + qarışıq gaming',
-                'Fokuslu otaq-vaxt klubu',
-              ],
-            ],
-          },
+          comparison: { venue: 'gaming', vendors: [smartApp] },
         },
 
         {
@@ -144,7 +155,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         },
         {
           q: 'SmartApp gaming hall dəstəkləyir?',
-          a: 'Bəli — tarif, vaxt, depozit və QR sifariş reklam olunur. Otaq-vaxt əsas biznesdirsə fokuslu paneli də yoxlayın.',
+          a: 'Bəli — tarif, vaxt və QR sifariş reklam olunur. Otaq-vaxt əsas biznesdirsə fokuslu paneli də yoxlayın.',
         },
         {
           q: 'Heselo qiyməti?',
@@ -152,7 +163,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         },
         {
           q: 'SmartApp qiymətini necə müqayisə etməliyəm?',
-          a: 'Rəsmi paket səhifəsi və təkliflə — burada uydurma rəqəm yoxdur.',
+          a: 'Smart Plan üçün bir ay 39,99 AZN, bir il 399,99 AZN-dir. Hər iki proqramı eyni müddət və məkan sayı üzrə müqayisə edin.',
         },
         {
           q: 'Mətbəx/KDS?',
@@ -190,7 +201,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         'Heselo',
       ],
       intro:
-        'Searches for SmartApp.az expect a cloud business platform: POS, tables/orders, inventory, staff, QR menu and analytics — plus PC/Xbox/PlayStation room tariffs, time tracking and deposits. Heselo is a room-time club panel focused on booking, live sessions and cash shifts; not a full restaurant+KDS replacement. This guide compares a SmartApp-style broad platform with a room-time panel.',
+        'Searches for SmartApp.az expect a cloud business platform: POS, tables/orders, inventory, staff, QR menu and analytics — plus PC/Xbox/PlayStation room tariffs, time tracking. Heselo is a room-time club panel focused on booking, live sessions and cash shifts; not a full restaurant+KDS replacement. This guide compares a SmartApp-style broad platform with a room-time panel.',
       sections: [
         {
           id: 'when-heselo-fits',
@@ -238,25 +249,9 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
           id: 'comparison',
           title: 'SmartApp.az vs Heselo — comparison',
           paragraphs: [
-            'SmartApp pricing depends on package term — no invented figures here.',
+            'The table shows the monthly Smart Plan. Confirm how the fee applies to multiple locations.',
           ],
-          table: {
-            headers: ['Aspect', 'SmartApp.az', 'Heselo'],
-            rows: [
-              ['Primary focus', 'Restaurant platform + gaming hall', 'Room/station time + club ops'],
-              ['QR / loyalty', 'Strong on platform', 'Not the main focus'],
-              ['Bookings', 'Platform-dependent', 'Room and station calendar'],
-              ['Time billing', 'Gaming-hall tariff/deposit', 'Live session, extension, rates'],
-              ['Cash', 'POS contour', 'Club shift + session sales'],
-              ['Pricing', 'Package subscription (site)', 'Public: from {low} {currency}/month'],
-              ['Languages', 'AZ focus', 'AZ, EN, RU'],
-              [
-                'Best fit',
-                'Restaurant + mixed gaming',
-                'Focused room-time club',
-              ],
-            ],
-          },
+          comparison: { venue: 'gaming', vendors: [smartApp] },
         },
 
         {
@@ -305,7 +300,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         },
         {
           q: 'Does SmartApp support gaming halls?',
-          a: 'Yes — tariffs, time, deposits and QR ordering are marketed. If room-time is the core business, also evaluate a focused panel.',
+          a: 'Yes — tariffs, time and QR ordering are marketed. If room-time is the core business, also evaluate a focused panel.',
         },
         {
           q: 'Heselo pricing?',
@@ -313,7 +308,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         },
         {
           q: 'How to compare SmartApp pricing?',
-          a: 'Official package page and quotes — no invented figures here.',
+          a: 'Smart Plan costs 39.99 AZN monthly or 399.99 AZN annually. Compare the same term and number of locations.',
         },
         {
           q: 'Kitchen/KDS?',
@@ -351,7 +346,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         'Heselo',
       ],
       intro:
-        'Поиск SmartApp.az подразумевает облачную бизнес-платформу: POS, столы/заказы, склад, персонал, QR-меню и аналитика — плюс тарифы комнат PC/Xbox/PlayStation, учёт времени и депозиты. Heselo — клубная панель времени комнат с фокусом на бронь, живые сеансы и кассовые смены; не полная замена ресторана+KDS. Это руководство сравнивает широкую платформу в духе SmartApp с панелью времени комнат.',
+        'Поиск SmartApp.az подразумевает облачную бизнес-платформу: POS, столы/заказы, склад, персонал, QR-меню и аналитика — плюс тарифы комнат PC/Xbox/PlayStation, учёт времени. Heselo — клубная панель времени комнат с фокусом на бронь, живые сеансы и кассовые смены; не полная замена ресторана+KDS. Это руководство сравнивает широкую платформу в духе SmartApp с панелью времени комнат.',
       sections: [
         {
           id: 'when-heselo-fits',
@@ -399,25 +394,9 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
           id: 'comparison',
           title: 'SmartApp.az и Heselo — сравнение',
           paragraphs: [
-            'Цена SmartApp зависит от срока пакета — выдуманных цифр здесь нет.',
+            'В таблице указана месячная подписка Smart Plan. Уточните условия оплаты для нескольких филиалов.',
           ],
-          table: {
-            headers: ['Аспект', 'SmartApp.az', 'Heselo'],
-            rows: [
-              ['Основной фокус', 'Ресторанная платформа + gaming-зал', 'Время комнаты/станции + операции клуба'],
-              ['QR / loyalty', 'Сильно на платформе', 'Не главный фокус'],
-              ['Бронирование', 'Зависит от платформы', 'Календарь комнат и станций'],
-              ['Учёт времени', 'Тариф/депозит gaming-зала', 'Живой сеанс, продление, тариф'],
-              ['Касса', 'Контур POS', 'Клубная смена + продажи в сеансе'],
-              ['Цена', 'Пакетная подписка (сайт)', 'Открыто: от {low} {currency}/мес.'],
-              ['Языки', 'Фокус AZ', 'AZ, EN, RU'],
-              [
-                'Лучшее соответствие',
-                'Ресторан + смешанный gaming',
-                'Сфокусированный клуб времени комнат',
-              ],
-            ],
-          },
+          comparison: { venue: 'gaming', vendors: [smartApp] },
         },
 
         {
@@ -466,7 +445,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         },
         {
           q: 'SmartApp поддерживает gaming-залы?',
-          a: 'Да — тарифы, время, депозиты и QR-заказ в маркетинге. Если время комнат — ядро бизнеса, оцените и сфокусированную панель.',
+          a: 'Да — тарифы, время и QR-заказ в маркетинге. Если время комнат — ядро бизнеса, оцените и сфокусированную панель.',
         },
         {
           q: 'Цена Heselo?',
@@ -474,7 +453,7 @@ const guides: Record<Locale, Omit<GuideCopy, 'slug' | 'datePublished' | 'dateMod
         },
         {
           q: 'Как сравнить цену SmartApp?',
-          a: 'По официальной странице пакетов и КП — без выдуманных цифр.',
+          a: 'Smart Plan стоит 39,99 AZN в месяц или 399,99 AZN в год. Сравните цены за одинаковый срок для одного и того же числа заведений.',
         },
         {
           q: 'Кухня/KDS?',

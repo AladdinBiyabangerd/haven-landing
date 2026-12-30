@@ -144,7 +144,12 @@ const faqMessages = {
         {
           productShotId ? (
             <div class="sol-hero__visual">
-              <ProductShot messages={messages} locale={locale} id={productShotId} />
+              <ProductShot
+                messages={messages}
+                locale={locale}
+                id={productShotId}
+                priority={locale === 'az' && slug === 'billiards' && productShotId === 'live-floor'}
+              />
             </div>
           ) : null
         }

@@ -1,15 +1,89 @@
 import type { Locale } from '@/i18n/config'
-import type { GuideCopy } from './types'
+import type { GuideCopy, VendorFact } from './types'
+import { biliardo } from './biliardoKzAlternativeGuide'
 
 const PUBLISHED = '2026-10-17'
-const MODIFIED = '2026-12-24'
+const MODIFIED = '2026-12-30'
 const relatedSolutions: GuideCopy['relatedSolutions'] = ['billiards', 'reservations', 'pos']
 
-/**
- * Sources checked 18 Oct 2026 (public vendor pages / Microsoft Store).
- * Competitor cells are paraphrased from those pages — not affiliate.
- * Heselo prices come from the public catalog API via {billiards}/{billiardsHigh}/{currency}.
- */
+const cueDesk: VendorFact = {
+  vendor: 'CueDesk',
+  source: 'https://cuedesk.app/pricing',
+  checked: '2026-12-30',
+  price: null,
+  currency: null,
+  trialDays: 7,
+  details: {
+    az: {
+      unit: '50 masayadək paket / 30 gün',
+      hardware: null,
+      features: '2 filialadək satış, çeklər və maliyyə hesabatları',
+    },
+    en: {
+      unit: 'Up to 50 tables / 30 days',
+      hardware: null,
+      features: 'Retail, receipts and financial reports for up to 2 branches',
+    },
+    ru: {
+      unit: 'Пакет до 50 столов на 30 дней',
+      hardware: null,
+      features: 'Продажи, чеки и финансовые отчёты для двух филиалов',
+    },
+  },
+}
+
+const billiardPos: VendorFact = {
+  vendor: 'BilliardPOS',
+  source: 'https://billiardpos.net/en/',
+  checked: '2026-12-30',
+  price: '39 / 69 / 99',
+  currency: 'USD',
+  trialDays: 7,
+  details: {
+    az: {
+      unit: '8 / 16 / 24 masayadək aylıq paket',
+      hardware: 'İşıq relesi ayrıca satılır',
+      features: 'Masa tarifləri, satış və kassa növbələri',
+    },
+    en: {
+      unit: 'Monthly plans for up to 8 / 16 / 24 tables',
+      hardware: 'Optional lighting relay sold separately',
+      features: 'Table rates, sales and cash shifts',
+    },
+    ru: {
+      unit: 'Пакеты до 8 / 16 / 24 столов в месяц',
+      hardware: 'Реле освещения продаётся отдельно',
+      features: 'Тарифы столов, продажи и кассовые смены',
+    },
+  },
+}
+
+const bcms: VendorFact = {
+  vendor: 'BCMS',
+  source: 'https://appagg.com/windows/utilitiesandtools/bcms-billiards-club-management-system-31406588.html?hl=en',
+  checked: '2026-12-30',
+  price: null,
+  currency: null,
+  trialDays: null,
+  details: {
+    az: {
+      unit: null,
+      hardware: 'Windows kompüteri',
+      features: 'AppAgg kataloquna görə masa, menyu və gəlir uçotu. Bron barədə məlumat yoxdur',
+    },
+    en: {
+      unit: null,
+      hardware: 'Windows PC',
+      features: 'AppAgg lists table, menu and revenue management. Booking is not specified',
+    },
+    ru: {
+      unit: null,
+      hardware: 'ПК с Windows',
+      features: 'По данным каталога AppAgg, есть учёт столов, меню и выручки. Бронь не указана',
+    },
+  },
+}
+
 const guides: Record<
   Locale,
   Omit<GuideCopy, 'slug' | 'datePublished' | 'dateModified' | 'relatedSolutions'>
@@ -34,7 +108,7 @@ const guides: Record<
         id: 'how-to-read',
         title: 'Cədvəli necə oxumaq',
         paragraphs: [
-          '«Bəli» o deməkdir ki, vendorun açıq materiallarında funksiya təsdiqlənir. «Xeyr» Heselo üçün dürüst mənfi cavabdır (işıq relye). Rəqib qiymətləri onların saytındakı açıq rəqəmlərdir (yoxlanıb: 18.10.2026); Heselo tariflərini qiymətlər səhifəsində yoxlaya bilərsiniz. Marka adları müvafiq sahiblərinə aiddir — əlaqə və ya təsdiq yoxdur.',
+          'Məlum deyil qeydi açıq mənbədə həmin şərtin təsdiqlənmədiyini bildirir. Funksiyanı demo zamanı yoxlayın.',
         ],
       },
       {
@@ -48,47 +122,22 @@ const guides: Record<
         id: 'table',
         title: 'Əsas funksiyaların müqayisəsi',
         paragraphs: [
-          'Mənbələr: cuedesk.app, billiardpos.net, biliardo.kz, Microsoft Store BCMS (yoxlama: 18.10.2026). Paket limitləri dəyişə bilər. Seçim etməzdən əvvəl onları xidmət təminatçısı ilə dəqiqləşdirin. Heselo Kiçik planı — 6 masa həddi; limitlər qiymətlər səhifəsindədir.',
+          'Aylıq məbləği müqayisə edərkən paketdəki masa sayını və işıq avadanlığının xərcini nəzərə alın.',
         ],
-        table: {
-          headers: ['Xüsusiyyət', 'Heselo', 'CueDesk', 'BilliardPOS', 'BCMS', 'Biliardo.kz'],
-          rows: [
-            ['Masa taymeri / tarif', 'Bəli', 'Bəli', 'Bəli', 'Bəli', 'Bəli'],
-            ['Rezervasiya + canlı sessiya', 'Bəli', 'Bəli*', 'Bəli*', 'Açıq siyahıda yox*', 'Bəli*'],
-            ['Bar / kafe sessiya hesabına', 'Bəli', 'Bəli (tək plan)*', 'Bəli', 'Bəli*', 'Bəli'],
-            ['Platforma', 'Web/bulud', 'Web + iOS/Android', 'Web/bulud', 'Windows', 'Windows + web kabinet'],
-            ['İşıq relye', 'Xeyr', 'Qeyd olunmayıb*', 'Bəli (ESP32 IP)*', 'Qeyd olunmayıb*', 'Bəli (USB dəst)*'],
-            [
-              'Qiymət',
-              '{billiards}–{billiardsHigh} {currency}',
-              'Açıq tək plan, 7 gün trial*',
-              '$39 / $69 / $99 (masa qrupu)*',
-              'Pulsuz yükləmə + abunə*',
-              '1000–2500 ₸/masa/ay*',
-            ],
-            ['AZ / RU dil', 'Bəli', 'Açıq deyil*', 'Vendor*', 'Xeyr (Microsoft Store)', 'RU, KZ*'],
-          ],
-        },
+        comparison: { venue: 'billiards', vendors: [cueDesk, billiardPos, bcms, biliardo] },
       },
       {
         id: 'notes',
         title: 'Cədvəl qeydləri',
         paragraphs: [
-          'Ulduz (*) — funksiya və ya qiymət açıq materialda göstərilib; paketdən asılı ola bilər. İşıq relye həm desktop, həm bulud məhsullarında olur: BilliardPOS ESP32 IP relay, Biliardo.kz USB işıq dəsti reklam edir. Heselo relye inteqrasiyası təklif etmir — lampa avtomatlaşdırması ayrıca avadanlıqdır. BCMS Store səhifəsində masa, işçi, qiymət, yemək-içki və gəlir yazılıb; ayrıca «bron» sözü yoxdur.',
-        ],
-        bullets: [
-          'CueDesk — mobil app, QR üzvlük və tək açıq plan üçün ayrıca baxın',
-          'BilliardPOS — ESP32 işıq, TV taymer və API/webhook üçün ayrıca baxın',
-          'BCMS — tək Windows PC + Store abunə modeli üçün',
-          'Biliardo.kz — KZ dəstək, oflayn Windows və açıq ₸ tariflər üçün',
-          'Heselo — AZ/EN/RU interfeys, otaq+masa+bar+kassa bir bulud hesabında; qarışıq məkan (bilyard+PS+karaoke)',
+          'BilliardPOS və Biliardo.kz işıq avadanlığını ayrıca satır. Heselo işıq relesini idarə etmir.',
         ],
       },
       {
         id: 'sources',
         title: 'Mənbələr',
         paragraphs: [
-          'CueDesk: cuedesk.app (why-us, pricing). BilliardPOS: billiardpos.net/en. Biliardo.kz: biliardo.kz. BCMS: Microsoft Store «Billiards Club Management System». Heselo qiyməti: heselo.online qiymətlər səhifəsi. Yoxlama tarixi: 18.10.2026.',
+          'Məhsul adları yoxlanmış səhifələrə aparır. BCMS üçün ikinci mənbə olan AppAgg kataloqundan istifadə etdik.',
         ],
       },
       {
@@ -135,7 +184,7 @@ const guides: Record<
         id: 'how-to-read',
         title: 'How to read the table',
         paragraphs: [
-          '“Yes” means the feature is confirmed in the vendor’s public materials. “No” for Heselo is an honest negative (light relay). Competitor prices are the figures published on their sites (checked 18 Oct 2026); See the Heselo pricing page for current plans. Brand names belong to their owners — no affiliation.',
+          'Not specified means the linked source did not confirm the detail. Check it during a demo.',
         ],
       },
       {
@@ -149,47 +198,22 @@ const guides: Record<
         id: 'table',
         title: 'Feature comparison',
         paragraphs: [
-          'Sources: cuedesk.app, billiardpos.net, biliardo.kz, Microsoft Store BCMS (checked 18 Oct 2026). Package limits change — ask the vendor before you decide. Heselo Small plan caps at 6 tables; limits are on the pricing page.',
+          'Compare monthly fees for the same table count and include any lighting hardware.',
         ],
-        table: {
-          headers: ['Feature', 'Heselo', 'CueDesk', 'BilliardPOS', 'BCMS', 'Biliardo.kz'],
-          rows: [
-            ['Table timer / rates', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes'],
-            ['Booking + live session', 'Yes', 'Yes*', 'Yes*', 'Not listed*', 'Yes*'],
-            ['Bar on session bill', 'Yes', 'Yes (single plan)*', 'Yes', 'Yes*', 'Yes'],
-            ['Platform', 'Web/cloud', 'Web + iOS/Android', 'Web/cloud', 'Windows', 'Windows + web cabinet'],
-            ['Light relay', 'No', 'Not listed*', 'Yes (ESP32 IP)*', 'Not listed*', 'Yes (USB kit)*'],
-            [
-              'Price',
-              '{billiards}–{billiardsHigh} {currency}',
-              'Public single plan, 7-day trial*',
-              '$39 / $69 / $99 (table bands)*',
-              'Free download + subscription*',
-              '1000–2500 ₸/table/mo*',
-            ],
-            ['AZ / RU language', 'Yes', 'Not stated*', 'Vendor*', 'No (Microsoft Store)', 'RU, KZ*'],
-          ],
-        },
+        comparison: { venue: 'billiards', vendors: [cueDesk, billiardPos, bcms, biliardo] },
       },
       {
         id: 'notes',
         title: 'Table notes',
         paragraphs: [
-          'An asterisk (*) means the feature or price is stated in public materials and may depend on the package. Light relays exist in both cloud and desktop products: BilliardPOS advertises an ESP32 IP relay; Biliardo.kz sells a USB light kit. Heselo does not offer relay integration — lamp automation is separate hardware. The BCMS Store listing names tables, staff, prices, food and drinks, and revenue; it does not list booking as a named feature.',
-        ],
-        bullets: [
-          'CueDesk — look closer for mobile apps, QR membership, and a single public plan',
-          'BilliardPOS — look closer for ESP32 lights, TV timers, and API/webhooks',
-          'BCMS — simple path for a single Windows PC with a Store subscription',
-          'Biliardo.kz — for KZ support, offline Windows, and published ₸ pricing',
-          'Heselo — AZ/EN/RU UI, room+table+bar+cash in one cloud account; mixed venues (billiards+PS+karaoke)',
+          'BilliardPOS and Biliardo.kz sell lighting hardware separately. Heselo does not control table lights.',
         ],
       },
       {
         id: 'sources',
         title: 'Sources',
         paragraphs: [
-          'CueDesk: cuedesk.app (why-us, pricing). BilliardPOS: billiardpos.net/en. Biliardo.kz: biliardo.kz. BCMS: Microsoft Store “Billiards Club Management System”. Heselo pricing: heselo.online pricing page. Checked: 18 Oct 2026.',
+          'Product names link to the checked pages. The BCMS listing on AppAgg is a secondary source.',
         ],
       },
       {
@@ -236,7 +260,7 @@ const guides: Record<
         id: 'how-to-read',
         title: 'Как читать таблицу',
         paragraphs: [
-          '«Да» — функция подтверждена в открытых материалах вендора. «Нет» у Heselo — честный отказ (реле света). Цены конкурентов — цифры с их сайтов (проверка 18.10.2026); тарифы Heselo указаны на странице цен. Товарные знаки принадлежат владельцам — аффилиации нет.',
+          'Пометка «Не указано» означает, что источник не подтверждает условие. Уточните его на демонстрации.',
         ],
       },
       {
@@ -250,47 +274,22 @@ const guides: Record<
         id: 'table',
         title: 'Сравнение возможностей',
         paragraphs: [
-          'Источники: cuedesk.app, billiardpos.net, biliardo.kz, Microsoft Store BCMS (проверка 18.10.2026). Лимиты пакетов меняются — перед решением спросите вендора. План «Старт» Heselo — до 6 столов; лимиты на странице цен.',
+          'Сравнивайте месячную стоимость для одинакового числа столов с учётом затрат на оборудование для света.',
         ],
-        table: {
-          headers: ['Возможность', 'Heselo', 'CueDesk', 'BilliardPOS', 'BCMS', 'Biliardo.kz'],
-          rows: [
-            ['Таймер / тарифы', 'Да', 'Да', 'Да', 'Да', 'Да'],
-            ['Бронь + живой сеанс', 'Да', 'Да*', 'Да*', 'Не указано*', 'Да*'],
-            ['Бар в счёт сеанса', 'Да', 'Да (один план)*', 'Да', 'Да*', 'Да'],
-            ['Платформа', 'Web/облако', 'Web + iOS/Android', 'Web/облако', 'Windows', 'Windows + web-кабинет'],
-            ['Реле света', 'Нет', 'Не указано*', 'Да (ESP32 IP)*', 'Не указано*', 'Да (USB-комплект)*'],
-            [
-              'Цена',
-              '{billiards}–{billiardsHigh} {currency}',
-              'Открытый один план, trial 7 дней*',
-              '$39 / $69 / $99 (по числу столов)*',
-              'Бесплатная загрузка + подписка*',
-              '1000–2500 ₸/стол/мес*',
-            ],
-            ['Языки AZ / RU', 'Да', 'Не указано*', 'Vendor*', 'Нет (Microsoft Store)', 'RU, KZ*'],
-          ],
-        },
+        comparison: { venue: 'billiards', vendors: [cueDesk, billiardPos, bcms, biliardo] },
       },
       {
         id: 'notes',
         title: 'Пояснения к таблице',
         paragraphs: [
-          'Звёздочка (*) — функция или цена заявлена в открытых материалах и может зависеть от пакета. Реле света бывает и в облаке, и в desktop: BilliardPOS заявляет ESP32 IP-реле; Biliardo.kz продаёт USB-комплект света. Heselo реле не интегрирует — автоматизация ламп отдельное оборудование. В карточке BCMS в Store указаны столы, персонал, цены, еда/напитки и выручка; отдельного пункта «бронь» нет.',
-        ],
-        bullets: [
-          'CueDesk — отдельно смотрите мобильные приложения, QR-членство и один открытый план',
-          'BilliardPOS — отдельно ESP32-свет, TV-таймеры и API/webhooks',
-          'BCMS — простой путь для одного Windows-ПК с подпиской из Store',
-          'Biliardo.kz — для поддержки KZ, офлайн Windows и открытых тарифов в ₸',
-          'Heselo — интерфейс AZ/EN/RU, комната+стол+бар+касса в одном облачном аккаунте; смешанные заведения (бильярд+PS+караоке)',
+          'BilliardPOS и Biliardo.kz продают оборудование для света отдельно. Heselo не управляет реле освещения.',
         ],
       },
       {
         id: 'sources',
         title: 'Источники',
         paragraphs: [
-          'CueDesk: cuedesk.app (why-us, pricing). BilliardPOS: billiardpos.net/en. Biliardo.kz: biliardo.kz. BCMS: Microsoft Store «Billiards Club Management System». Цены Heselo: страница цен heselo.online. Проверка: 18.10.2026.',
+          'Названия программ ведут на проверенные страницы. Для BCMS использован вторичный источник — каталог AppAgg.',
         ],
       },
       {
